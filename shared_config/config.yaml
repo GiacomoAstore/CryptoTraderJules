@@ -76,6 +76,14 @@ strategies:
 consensus:
   threshold: 3
 
+# Filtro Random Forest sul segnale di acquisto (signal_engine/ml_filter).
+# Un modello per regime di mercato: il regime si imposta a mano finche' il test
+# manuale non conferma la strategia.  Attivo solo con enabled: true e regime scelto.
+ml_filter:
+  enabled: false
+  regime: ""            # laterale_calmo | alta_volatilita | rialzo_pulito | ribasso_violento
+  threshold: 0.5
+
 risk:
   max_open_positions: 2
   max_exposure_per_symbol_usdt: 500.0

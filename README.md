@@ -11,7 +11,7 @@ The system is built as a microservice architecture using Docker Compose:
 | Service | Role |
 |---------|------|
 | `data_ingestion` | Crypto.com WebSocket → normalized ticks on Redis |
-| `signal_engine` | Multi-strategy consensus + A/B variants |
+| `signal_engine` | Multi-strategy consensus + A/B variants (+ optional Random-Forest buy filter in `ml_filter/`) |
 | `risk_manager` | Sizing, circuit breaker, fee checks |
 | `order_executor` | Paper fill engine (SL/TP/timeout) |
 | `api_gateway` | REST + WebSocket + DB migrations (Alembic) |
@@ -81,6 +81,24 @@ Smoke test API (stack running):
 ```bash
 python test_apis.py
 ```
+
+## ML buy filter (optional)
+
+`signal_engine/ml_filter/` holds `RandomForestTrainer`, `ModelStore`, `RandomForestPredictor`
+and the live wiring (`LiveMLFilter`); one Random Forest per market regime, trained only on the
+first dataset (one month per regime, 60m candles, features from EMA 5/13 and trend, label = next
+hour direction). The filter vetoes a BUY when the regime model predicts a down hour
+(`P(up) < ml_filter.threshold`); SELL signals always pass.
+
+```bash
+python scripts/train_rf_filter.py                                  # trains the 4 regime models (first dataset only)
+python scripts/eval_rf_filter.py --split train                     # backtest on the training set
+python scripts/eval_rf_filter.py --split validation                # inference-only backtest on the second set
+```
+
+Configured in `shared_config/config.yaml` under `ml_filter` (`enabled`, `regime`, `threshold`).
+Disabled by default: the validation test did not confirm the filter (see
+`reports/EVAL_STORY_2026-12.md` §11).
 
 ## Important Note
 

@@ -18,6 +18,28 @@
   * `signal_engine/strategy.py`: Implementazione di `EMACrossoverStrategy`, `MomentumBurstStrategy`, `OrderBookImbalanceStrategy` (disattivata), `MicroStructureBreakoutStrategy` (disattivata).
   * `signal_engine/market_filters.py`: Filtri di spread massimo, atr minimo e chop ratio.
   * `signal_engine/indicators.py`: Calcolo vettoriale di EMA, ATR, RSI, ChOP.
+  * `signal_engine/ml_filter/`: filtro Random Forest sul segnale BUY, un modello per regime di mercato (dettagli in §1.1).
+
+### 1.1 `signal_engine/ml_filter` — filtro Random Forest sul BUY
+
+Modulo Python del servizio `signal_engine`, attivo solo se `ml_filter.enabled: true` e
+`ml_filter.regime` e' una delle quattro chiavi di regime in `config.yaml`; oggi in config e'
+**disattivato** (il test di validazione non ha confermato il filtro, vedi
+`reports/EVAL_STORY_2026-12.md` §11). Dipendenze aggiunte a `signal_engine/requirements.txt`:
+`numpy`, `scikit-learn`.
+
+| File | Responsabilita' |
+| --- | --- |
+| `features.py` | feature dalle candele 60m: `ema_fast_bps`, `ema_slow_bps`, `sep_bps`, `trend`, `ema_fast_slope_bps`, `ema_slow_slope_bps` (EMA 5/13 sul close orario, nessun dato futuro) |
+| `regimes.py` | i 4 regimi e la mappa mese → regime: `TRAIN_MONTHS` (primo set) e `VALIDATION_MONTHS` (secondo set), con risolutori separati che rifiutano i mesi dell'altro set |
+| `dataset.py` | set di addestramento: `training_dataset(regime)` legge SOLO il mese di addestramento del regime (17 coppie, 1m → 60m, etichetta = rialzo dell'ora successiva) |
+| `trainer.py` | `RandomForestTrainer`: addestra e salva un `RandomForestClassifier` per regime (300 alberi, profondita' 6, `min_samples_leaf` 100), con tenuta interna cronologica (ultimo 30% delle ore per coppia) |
+| `model_store.py` | `ModelStore`: `<regime>.joblib` + `<regime>.json` (metadati, versione sklearn) in `ml_filter/models/` |
+| `predictor.py` | `RandomForestPredictor`: sola inferenza. `decide()` lascia sempre passare i SELL, ferma il BUY se P(rialzo prossima ora) < soglia (0.5), si astiene senza regime o senza storia |
+| `live.py` | `CloseSeries` (close orarie dal flusso di tick), `LiveMLFilter` (per `main.py`: `observe()` a ogni tick, `veto()` sul BUY), `MLFilteredStrategy` (decoratore di strategia per i test offline, con close orarie vere via `bar_closes`) |
+
+Addestramento: `python scripts/train_rf_filter.py` (legge solo il primo set, un mese per regime).
+Test con e senza filtro: `python scripts/eval_rf_filter.py --split train|validation`.
 
 ### `risk_manager`
 * **Responsabilità**: Validazione del rischio, Circuit Breaker (perdita max giornaliera e 3 perdite consecutive), Position Sizing e cap sul *Free Available Balance*.

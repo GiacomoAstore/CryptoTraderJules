@@ -99,6 +99,26 @@ class SignalEngineConfig(BaseModel):
         return value
 
 
+class MLFilterConfig(BaseModel):
+    """Filtro Random Forest sul segnale BUY (signal_engine/ml_filter)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    # chiave del regime scelto a mano fra quelle di signal_engine/ml_filter/regimes.py;
+    # vuoto = filtro inattivo anche se enabled
+    regime: str = ""
+    threshold: float = Field(default=0.5, gt=0, le=1)
+
+    @field_validator("regime")
+    @classmethod
+    def validate_regime(cls, value: str) -> str:
+        allowed = {"", "laterale_calmo", "alta_volatilita", "rialzo_pulito", "ribasso_violento"}
+        if value not in allowed:
+            raise ValueError(f"ml_filter.regime '{value}' non valido. Valori: {sorted(allowed - {''})}")
+        return value
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -108,6 +128,7 @@ class AppConfig(BaseModel):
     min_consensus: Optional[int] = Field(default=None, ge=1, le=20)
     signal_filters: Optional[SignalFiltersConfig] = None
     signal_engine: Optional[SignalEngineConfig] = None
+    ml_filter: Optional[MLFilterConfig] = None
 
 
 def validate_config_dict(data: dict[str, Any]) -> AppConfig:

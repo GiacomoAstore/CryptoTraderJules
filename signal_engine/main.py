@@ -13,6 +13,7 @@ import redis.asyncio as redis
 import strategy
 from breakout_1m import Breakout1mEngine
 from market_filters import FilterParams, build_snapshot, passes_market_filters
+from ml_filter import LiveMLFilter, RandomForestPredictor
 from regime_filter import EmaTrendRegime
 
 sys.path.insert(0, "/app/shared_config")
@@ -80,6 +81,7 @@ class SignalEngine:
             "breakout_enabled": True,
         }
         self.breakout_engine: Breakout1mEngine | None = None
+        self.ml_filter: LiveMLFilter | None = None
         self.setup_strategies()
 
     def setup_strategies(self):
@@ -89,6 +91,7 @@ class SignalEngine:
 
         ema_variants: dict[str, dict] = {}
         momentum_entries: list[tuple[str, dict, Decimal]] = []
+        cfg: dict | None = None
 
         if os.path.exists(config_path):
             try:
@@ -221,7 +224,34 @@ class SignalEngine:
             self.ema_min_separation_bps,
             self.max_signals_per_hour_per_symbol,
         )
+        self._setup_ml_filter(cfg)
         self._ensure_breakout_engine()
+
+    def _setup_ml_filter(self, cfg: dict | None) -> None:
+        """Filtro Random Forest sul BUY: modello per regime, scelto a mano in config."""
+        self.ml_filter = None
+        ml = (cfg or {}).get("ml_filter") or {}
+        if not ml.get("enabled"):
+            logger.info("ML filter: disabled")
+            return
+        regime = str(ml.get("regime") or "").strip()
+        if not regime:
+            logger.warning("ML filter enabled but ml_filter.regime is empty - filter inactive")
+            return
+        try:
+            predictor = RandomForestPredictor()
+            predictor.model(regime)  # fail fast se il modello del regime manca
+        except Exception as e:  # noqa: BLE001
+            logger.error("ML filter: model '%s' unavailable (%s) - filter inactive", regime, e)
+            return
+        self.ml_filter = LiveMLFilter(
+            predictor, regime, threshold=float(ml.get("threshold", 0.5))
+        )
+        logger.info(
+            "ML filter active: regime=%s threshold=%.2f",
+            regime,
+            self.ml_filter.threshold,
+        )
 
     def _ensure_breakout_engine(self):
         if self.breakout_engine is None:
@@ -306,6 +336,9 @@ class SignalEngine:
                     "ask_qty": Decimal(str(tick_raw.get("ask_qty", 0))),
                 }
 
+                if self.ml_filter is not None:
+                    self.ml_filter.observe(symbol, tick["price"], tick["timestamp_ms"])
+
                 current_time_ms = int(time.time() * 1000)
                 if current_time_ms - self.last_signal_time[symbol] < MIN_SIGNAL_INTERVAL_MS:
                     continue
@@ -361,6 +394,20 @@ class SignalEngine:
                             float(sep_bps),
                         )
                         continue
+
+                    if self.ml_filter is not None and sig.direction == "BUY":
+                        decision = self.ml_filter.veto(
+                            symbol, sig.direction, tick["price"], tick["timestamp_ms"]
+                        )
+                        if not decision.allowed:
+                            logger.info(
+                                "ML filter veto %s %s (regime=%s p_up=%.3f)",
+                                symbol,
+                                lane.variant,
+                                self.ml_filter.regime,
+                                float(decision.prob_up or 0.0),
+                            )
+                            continue
 
                     if not self._hourly_cap_ok(symbol, current_time_ms):
                         logger.debug(

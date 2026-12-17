@@ -1,0 +1,62 @@
+{
+ "label": "Rialzo pulito",
+ "train_month": "2026-08",
+ "symbols": 17,
+ "rows_per_pair": {
+  "ADAUSDT": 730,
+  "APTUSDT": 730,
+  "ATOMUSDT": 730,
+  "AVAXUSDT": 730,
+  "BCHUSDT": 730,
+  "BTCUSDT": 730,
+  "DOGEUSDT": 730,
+  "DOTUSDT": 730,
+  "ETHUSDT": 730,
+  "LINKUSDT": 730,
+  "LTCUSDT": 730,
+  "NEARUSDT": 730,
+  "SOLUSDT": 730,
+  "TRXUSDT": 730,
+  "UNIUSDT": 730,
+  "XLMUSDT": 730,
+  "XRPUSDT": 730
+ },
+ "rows": 12410,
+ "up_rate": 0.4883,
+ "features": [
+  "ema_fast_bps",
+  "ema_slow_bps",
+  "sep_bps",
+  "trend",
+  "ema_fast_slope_bps",
+  "ema_slow_slope_bps"
+ ],
+ "params": {
+  "n_estimators": 300,
+  "max_depth": 6,
+  "min_samples_leaf": 100,
+  "max_features": "sqrt",
+  "random_state": 42
+ },
+ "timeframe_minutes": 60,
+ "fast_period": 5,
+ "slow_period": 13,
+ "holdout": {
+  "rows": 3740,
+  "accuracy": 0.5072192513368984,
+  "balanced_accuracy": 0.5083173503563965,
+  "up_rate": 0.4839572192513369,
+  "auc": 0.5171343715111786
+ },
+ "feature_importances": {
+  "ema_fast_bps": 0.18869,
+  "ema_slow_bps": 0.21176,
+  "sep_bps": 0.20755,
+  "trend": 0.00283,
+  "ema_fast_slope_bps": 0.17363,
+  "ema_slow_slope_bps": 0.21554
+ },
+ "regime": "rialzo_pulito",
+ "sklearn_version": "1.9.0",
+ "saved_at": "2026-12-17T19:54:47+00:00"
+}

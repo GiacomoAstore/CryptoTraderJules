@@ -1,0 +1,62 @@
+{
+ "label": "Alta volatilita'",
+ "train_month": "2026-02",
+ "symbols": 17,
+ "rows_per_pair": {
+  "ADAUSDT": 658,
+  "APTUSDT": 658,
+  "ATOMUSDT": 658,
+  "AVAXUSDT": 658,
+  "BCHUSDT": 658,
+  "BTCUSDT": 658,
+  "DOGEUSDT": 658,
+  "DOTUSDT": 658,
+  "ETHUSDT": 658,
+  "LINKUSDT": 658,
+  "LTCUSDT": 658,
+  "NEARUSDT": 658,
+  "SOLUSDT": 658,
+  "TRXUSDT": 658,
+  "UNIUSDT": 658,
+  "XLMUSDT": 658,
+  "XRPUSDT": 658
+ },
+ "rows": 11186,
+ "up_rate": 0.4695,
+ "features": [
+  "ema_fast_bps",
+  "ema_slow_bps",
+  "sep_bps",
+  "trend",
+  "ema_fast_slope_bps",
+  "ema_slow_slope_bps"
+ ],
+ "params": {
+  "n_estimators": 300,
+  "max_depth": 6,
+  "min_samples_leaf": 100,
+  "max_features": "sqrt",
+  "random_state": 42
+ },
+ "timeframe_minutes": 60,
+ "fast_period": 5,
+ "slow_period": 13,
+ "holdout": {
+  "rows": 3366,
+  "accuracy": 0.5234699940582294,
+  "balanced_accuracy": 0.5089503419565864,
+  "up_rate": 0.4741532976827095,
+  "auc": 0.4956524432550302
+ },
+ "feature_importances": {
+  "ema_fast_bps": 0.20909,
+  "ema_slow_bps": 0.2052,
+  "sep_bps": 0.18628,
+  "trend": 0.00225,
+  "ema_fast_slope_bps": 0.20888,
+  "ema_slow_slope_bps": 0.1883
+ },
+ "regime": "alta_volatilita",
+ "sklearn_version": "1.9.0",
+ "saved_at": "2026-12-17T19:54:38+00:00"
+}

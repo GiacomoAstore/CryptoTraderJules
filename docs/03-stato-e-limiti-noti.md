@@ -51,3 +51,28 @@ Il gate `NotImplementedError` in `order_executor/live_engine.py` e `order_execut
 2. **`VolatilityExpansionStrategy` (Varianti A e B)**: Rimosso ($PF = 0.31$). Incorreva in un fee drag insostenibile entrando a fine movimento.
 3. **`BollingerMeanReversionStrategy`**: Rimosso ($PF = 0.48$). Operava contro l'inerzia dei micro-trend reali.
 4. **`llm_optimizer/legacy_apply.py`**: Modulo legacy di riscrittura a runtime del file `config.yaml`, rimosso e sostituito da `advisor.py` (read-only).
+
+---
+
+## 5. Filtro Random Forest per regime di mercato (`signal_engine/ml_filter`) — dicembre 2026
+
+Filtro opzionale sul segnale **BUY**: quattro `RandomForestClassifier`, uno per regime di
+mercato, addestrati ciascuno su un mese del primo set (2025-09, 2026-02, 2026-08, 2026-11) x 17
+coppie, candele 60m (~12.000 righe per modello). Feature: distanza del prezzo dalla EMA corta (5)
+e lunga (13) in bps, separazione con segno, tendenza, pendenza delle EMA; etichetta: direzione
+del prezzo nell'ora successiva. Il BUY viene scartato se il modello del regime da' P(rialzo) < 0,5.
+
+* **Isolamento dei set**: il secondo set (validazione: 2025-07, 2024-04, 2023-10, 2022-06) non e'
+  raggiungibile dall'addestramento: `regimes.py` ha risolutori separati che rifiutano i mesi
+  dell'altro set e `training_dataset(regime)` non accetta un mese come parametro.
+* **Tenuta interna** (ultimo 30% delle ore di ogni coppia dello stesso mese): accuratezza
+  49,9-53,1%, AUC 0,50-0,54 — al limite del caso.
+* **Test sulla strategia B-60m sep30** (17 coppie, fee 0,10%/lato + 2 bps slip):
+  * primo set, con addestramento: 107 → 51 trade, E +18,85 → **+30,15 bps**, somma +2017 → +1538 bps
+    (63 BUY scartati su 95);
+  * secondo set, sola inferenza: 213 → 133 trade, E −9,88 → **−59,78 bps**, somma −2103 → −7951 bps
+    (87 BUY scartati su 173).
+* **Verdetto**: il filtro migliora il risultato in campione e lo peggiora fuori campione.
+  **Non confermato**: in `config.yaml` `ml_filter.enabled: false`, regime da scegliere a mano.
+  Dettagli e numeri per mese: `reports/EVAL_STORY_2026-12.md` §11.
+

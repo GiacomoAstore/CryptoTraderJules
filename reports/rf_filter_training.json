@@ -1,0 +1,177 @@
+{
+ "params": {
+  "data_dir": "C:\\Users\\matti\\projects\\cryptotraderjules\\data\\market\\1m",
+  "models_dir": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models",
+  "set": "primo set (un mese per regime)"
+ },
+ "models": [
+  {
+   "label": "Laterale calmo",
+   "train_month": "2025-09",
+   "symbols": 17,
+   "rows": 12002,
+   "up_rate": 0.4862,
+   "features": [
+    "ema_fast_bps",
+    "ema_slow_bps",
+    "sep_bps",
+    "trend",
+    "ema_fast_slope_bps",
+    "ema_slow_slope_bps"
+   ],
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 100,
+    "max_features": "sqrt",
+    "random_state": 42
+   },
+   "timeframe_minutes": 60,
+   "fast_period": 5,
+   "slow_period": 13,
+   "holdout": {
+    "rows": 3604,
+    "accuracy": 0.49916759156492785,
+    "balanced_accuracy": 0.5077253403440568,
+    "up_rate": 0.44589345172031075,
+    "auc": 0.5161471204940579
+   },
+   "feature_importances": {
+    "ema_fast_bps": 0.20125,
+    "ema_slow_bps": 0.18722,
+    "sep_bps": 0.21907,
+    "trend": 0.0047,
+    "ema_fast_slope_bps": 0.21035,
+    "ema_slow_slope_bps": 0.17741
+   },
+   "regime": "laterale_calmo",
+   "path": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models\\laterale_calmo.joblib"
+  },
+  {
+   "label": "Alta volatilita'",
+   "train_month": "2026-02",
+   "symbols": 17,
+   "rows": 11186,
+   "up_rate": 0.4695,
+   "features": [
+    "ema_fast_bps",
+    "ema_slow_bps",
+    "sep_bps",
+    "trend",
+    "ema_fast_slope_bps",
+    "ema_slow_slope_bps"
+   ],
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 100,
+    "max_features": "sqrt",
+    "random_state": 42
+   },
+   "timeframe_minutes": 60,
+   "fast_period": 5,
+   "slow_period": 13,
+   "holdout": {
+    "rows": 3366,
+    "accuracy": 0.5234699940582294,
+    "balanced_accuracy": 0.5089503419565864,
+    "up_rate": 0.4741532976827095,
+    "auc": 0.4956524432550302
+   },
+   "feature_importances": {
+    "ema_fast_bps": 0.20909,
+    "ema_slow_bps": 0.2052,
+    "sep_bps": 0.18628,
+    "trend": 0.00225,
+    "ema_fast_slope_bps": 0.20888,
+    "ema_slow_slope_bps": 0.1883
+   },
+   "regime": "alta_volatilita",
+   "path": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models\\alta_volatilita.joblib"
+  },
+  {
+   "label": "Rialzo pulito",
+   "train_month": "2026-08",
+   "symbols": 17,
+   "rows": 12410,
+   "up_rate": 0.4883,
+   "features": [
+    "ema_fast_bps",
+    "ema_slow_bps",
+    "sep_bps",
+    "trend",
+    "ema_fast_slope_bps",
+    "ema_slow_slope_bps"
+   ],
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 100,
+    "max_features": "sqrt",
+    "random_state": 42
+   },
+   "timeframe_minutes": 60,
+   "fast_period": 5,
+   "slow_period": 13,
+   "holdout": {
+    "rows": 3740,
+    "accuracy": 0.5072192513368984,
+    "balanced_accuracy": 0.5083173503563965,
+    "up_rate": 0.4839572192513369,
+    "auc": 0.5171343715111786
+   },
+   "feature_importances": {
+    "ema_fast_bps": 0.18869,
+    "ema_slow_bps": 0.21176,
+    "sep_bps": 0.20755,
+    "trend": 0.00283,
+    "ema_fast_slope_bps": 0.17363,
+    "ema_slow_slope_bps": 0.21554
+   },
+   "regime": "rialzo_pulito",
+   "path": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models\\rialzo_pulito.joblib"
+  },
+  {
+   "label": "Ribasso violento",
+   "train_month": "2026-11",
+   "symbols": 17,
+   "rows": 12002,
+   "up_rate": 0.4518,
+   "features": [
+    "ema_fast_bps",
+    "ema_slow_bps",
+    "sep_bps",
+    "trend",
+    "ema_fast_slope_bps",
+    "ema_slow_slope_bps"
+   ],
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 100,
+    "max_features": "sqrt",
+    "random_state": 42
+   },
+   "timeframe_minutes": 60,
+   "fast_period": 5,
+   "slow_period": 13,
+   "holdout": {
+    "rows": 3604,
+    "accuracy": 0.5310765815760267,
+    "balanced_accuracy": 0.5085134821013482,
+    "up_rate": 0.4694783573806881,
+    "auc": 0.5409141406273184
+   },
+   "feature_importances": {
+    "ema_fast_bps": 0.23466,
+    "ema_slow_bps": 0.16593,
+    "sep_bps": 0.2023,
+    "trend": 0.00799,
+    "ema_fast_slope_bps": 0.23397,
+    "ema_slow_slope_bps": 0.15516
+   },
+   "regime": "ribasso_violento",
+   "path": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models\\ribasso_violento.joblib"
+  }
+ ]
+}

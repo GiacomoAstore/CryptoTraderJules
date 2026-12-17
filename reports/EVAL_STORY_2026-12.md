@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 11 (filtro Random Forest per regime) e, prima, la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -381,4 +381,114 @@ python scripts/monthly_portfolio_breakdown.py --months 2025-09,2026-02,2026-08,2
 
 Dati di questa sezione: i 67 zip in `data/market/1m/<COPPIA>/` (mesi 2025-07, 2024-04,
 2023-10, 2022-06) sono esclusi da Git come il resto di `data/market/`.
+
+## 11. Filtro Random Forest per regime di mercato
+
+### 11.1 Obiettivo
+
+Provare un **filtro sul segnale di acquisto**: quattro `RandomForestClassifier`, uno per
+regime di mercato, addestrati ciascuno su **un solo mese del primo set** (17 coppie, candele
+60m).  Il modello impara dalle medie (corta 5, lunga 13) e dalla tendenza e predice la
+**direzione del prezzo nell'ora successiva**: se il segnale B-60m dice BUY ma il modello del
+regime dice «prossima ora in ribasso», l'acquisto viene evitato.  I SELL non si filtrano.
+
+Il **secondo set** (i 4 mesi di validazione di §10.7) e' tenuto **fuori da ogni contatto con
+l'addestramento**: il risolutore dei mesi di training rifiuta i mesi di validazione, il dataset
+di addestramento non ha un parametro per passargli un mese, e il test di validazione esegue
+**sola inferenza** con gli stessi quattro modelli.
+
+### 11.2 Metodologia
+
+* **Dati**: primo set = 2025-09 (laterale calmo), 2026-02 (alta volatilita'), 2026-08 (rialzo
+  pulito), 2026-11 (ribasso violento); secondo set = 2025-07, 2024-04, 2023-10, 2022-06.
+  Candele 1m dai 135 zip di `data/market/1m/`, aggregate a 60m (close = ultimo close 1m del bucket).
+* **Feature** (6, sul close dell'ora chiusa, EMA 5/13): distanza del prezzo dalla EMA corta e
+  dalla lunga in bps, separazione con segno fra le due, `trend` (1 se EMA corta > lunga),
+  pendenza di ciascuna EMA in bps.  Nessun dato futuro: la feature della barra t usa i close 0..t.
+* **Etichetta**: 1 se il close dell'ora successiva e' maggiore di quello della barra t
+  (rialzo), 0 se minore o uguale.
+* **Modello**: `RandomForestClassifier` (300 alberi, profondita' 6, `min_samples_leaf` 100,
+  `max_features` sqrt, `random_state` 42).  Un modello per regime, ~12.000 righe ciascuno.
+* **Tenuta interna** (non e' la validazione): per ogni coppia si addestra sul primo 70% delle
+  ore del mese e si prova sull'ultimo 30%.
+* **Regola del filtro**: il BUY si scarta se P(rialzo prossima ora) < 0,5 (classe prevista =
+  ribasso); con meno di 13 ore di storia il filtro si astiene e il segnale passa.
+* **Test**: strategia B-60m sep30 (EMA 5/13 su close 60m), SL 1,8 ATR, TP 3,5 ATR, EOD, fee
+  0,10%/lato + 2 bps di slippage, 17 coppie, mesi separati (`eval_p1_candles` risponde agli stessi
+  numeri di base: 107 trade e 213 trade).  Le feature del filtro nel backtest usano il **close
+  vero** della candela oraria (`bar_closes`), non l'ultimo tick sintetico.
+* **Soglia**: 0,5 unico, nessuna taratura.
+
+### 11.3 I quattro modelli
+
+| Regime | Mese (primo set) | Righe | Coppie | Quota rialzo | Tenuta interna acc. | AUC |
+|---|---|---:|---:|---:|---:|---:|
+| laterale_calmo | 2025-09 | 12.002 | 17 | 48,6% | 49,9% | 0,516 |
+| alta_volatilita | 2026-02 | 11.186 | 17 | 46,9% | 52,3% | 0,496 |
+| rialzo_pulito | 2026-08 | 12.410 | 17 | 48,8% | 50,7% | 0,517 |
+| ribasso_violento | 2026-11 | 12.002 | 17 | 45,2% | 53,1% | 0,541 |
+
+Sul mese di addestramento (in campione) l'accuratezza su tutte le ore e' 52,8-55,8% (AUC
+0,53-0,59); sui mesi di validazione (sola inferenza) 50,6-52,6% con AUC 0,502-0,537.  Le
+probabilita' restano in una banda stretta (0,44-0,54): il modello distingue poco.
+
+### 11.4 Primo test — primo set, con addestramento
+
+| Mese | Regime | Base trade | Base E [bps] | Base Win % | Base somma [bps] | Filtro trade | Filtro E [bps] | Filtro Win % | Filtro somma [bps] | BUY vetati |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2025-09 | laterale_calmo | 15 | +22,29 | 40,0 | +334,3 | 7 | -168,66 | 14,3 | -1.180,6 | 11/15 |
+| 2026-02 | alta_volatilita | 39 | +2,95 | 35,9 | +114,9 | 11 | +40,16 | 36,4 | +441,8 | 29/35 |
+| 2026-08 | rialzo_pulito | 25 | +33,70 | 44,0 | +842,6 | 8 | +113,41 | 50,0 | +907,3 | 20/20 |
+| 2026-11 | ribasso_violento | 28 | +25,91 | 46,4 | +725,4 | 25 | +54,76 | 52,0 | +1.369,1 | 3/25 |
+| **Totale** | | **107** | **+18,85** | **41,1** | **+2.017,2** | **51** | **+30,15** | **43,1** | **+1.537,6** | **63/95** |
+
+63 BUY scartati su 95 (piu' 4 astensioni per storia corta).  L'expectancy sale di 11,3 bps ma
+i trade si dimezzano: la somma cala da +20,2% a +15,4%.  Tre mesi su quattro migliorano in
+expectancy, `2025-09` peggiora (7 trade, -168,66 bps).
+
+### 11.5 Secondo test — secondo set, SOLA INFERENZA
+
+| Mese | Regime | Base trade | Base E [bps] | Base Win % | Base somma [bps] | Filtro trade | Filtro E [bps] | Filtro Win % | Filtro somma [bps] | BUY vetati |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2022-06 | ribasso_violento | 79 | -31,56 | 34,2 | -2.493,5 | 70 | -35,99 | 34,3 | -2.519,2 | 11/75 |
+| 2023-10 | rialzo_pulito | 36 | -82,12 | 33,3 | -2.956,3 | 14 | -224,47 | 14,3 | -3.142,6 | 21/22 |
+| 2024-04 | alta_volatilita | 58 | +98,17 | 50,0 | +5.693,6 | 28 | +90,51 | 42,9 | +2.534,3 | 35/55 |
+| 2025-07 | laterale_calmo | 40 | -58,68 | 32,5 | -2.347,2 | 21 | -229,69 | 9,5 | -4.823,5 | 20/21 |
+| **Totale** | | **213** | **-9,88** | **38,0** | **-2.103,4** | **133** | **-59,78** | **30,1** | **-7.951,0** | **87/173** |
+
+I numeri di base sono gli stessi di §10.7 (213 trade, E -9,87).  Con il filtro: E **-59,78 bps**
+e somma **-7.951 bps** contro -2.103 bps; i mesi che erano positivi perdono di piu' (`2024-04`
++5.693 -> +2.534 bps) e i mesi negativi peggiorano (`2025-07` -2.347 -> -4.823 bps).  Il filtro
+scarta 87 BUY su 173 e sbaglia: i BUY scartati erano in prevalenza vincenti.
+
+### 11.6 Lettura dei numeri
+
+- **In campione** il filtro sembra migliorare (E +18,85 -> +30,15 bps), ma e' lo stesso mese su
+  cui il modello ha imparato: 63 BUY su 95 non superano la prova, e il taglio dei trade dimezza
+  comunque il risultato complessivo.
+- **Fuori campione** il filtro **peggiora tutto**: E -9,88 -> -59,78 bps, somma -2.103 ->
+  -7.951 bps.  L'accuratezza del modello sulle ore del secondo set e' ~51% con AUC ~0,52:
+  nessun vantaggio stabile, e sui punti dove il BUY scatta il «ribasso» previsto e' sbagliato
+  piu' spesso che giusto.
+- Il filtro **non e' confermato**: resta nel codice (`signal_engine/ml_filter/`, disattivato in
+  `config.yaml`: `ml_filter.enabled: false`) e non va acceso sul bot.
+
+### 11.7 Riproducibilita' (sezione 11)
+
+```
+cd C:\Users\matti\projects\cryptotraderjules
+# addestramento dei 4 modelli (solo primo set) -> signal_engine/ml_filter/models/*.joblib|json
+python scripts/train_rf_filter.py
+# primo test (primo set, con addestramento)
+python scripts/eval_rf_filter.py --split train --workers 16 --out reports/eval_rf_filter.json --fresh
+# test di validazione (secondo set, sola inferenza; senza --fresh conserva il primo)
+python scripts/eval_rf_filter.py --split validation --workers 16 --out reports/eval_rf_filter.json
+# test del modulo (14 prove)
+python -m pytest tests/test_ml_filter.py -q
+```
+
+Uscite: `reports/rf_filter_training.json` (modelli e tenuta interna), `reports/eval_rf_filter.json`
+(per coppia, mese e split), modelli in `signal_engine/ml_filter/models/`.  Tempo: addestramento
+36 s, primo test ~92 s, validazione ~103 s con 16 processi.
+
 

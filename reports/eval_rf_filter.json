@@ -1,0 +1,4883 @@
+{
+ "params": {
+  "split": "train",
+  "months": [
+   "2025-09",
+   "2026-02",
+   "2026-08",
+   "2026-11"
+  ],
+  "timeframe_min": 60,
+  "sep": "30",
+  "fee": "0.0010",
+  "slip": "2",
+  "threshold": 0.5,
+  "models_dir": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models"
+ },
+ "splits": {
+  "train": {
+   "months": {
+    "2025-09": {
+     "regime": "laterale_calmo",
+     "per_symbol": {
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -400.94,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -400.9,
+        "gross_win": 0.0,
+        "gross_loss": 400.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -400.94,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -400.9,
+        "gross_win": 0.0,
+        "gross_loss": 400.9
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.6,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -393.18,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -393.2,
+        "gross_win": 0.0,
+        "gross_loss": 393.2
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -393.18,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -393.2,
+        "gross_win": 0.0,
+        "gross_loss": 393.2
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.6,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.3,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 87.16,
+        "win_rate": 50.0,
+        "profit_factor": 1.98,
+        "sharpe": 0.46,
+        "sum_pnl_bps": 174.3,
+        "gross_win": 353.1,
+        "gross_loss": 178.7
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 87.16,
+        "win_rate": 50.0,
+        "profit_factor": 1.98,
+        "sharpe": 0.46,
+        "sum_pnl_bps": 174.3,
+        "gross_win": 353.1,
+        "gross_loss": 178.7
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.3,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 7.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -262.04,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -262.0,
+        "gross_win": 0.0,
+        "gross_loss": 262.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -262.04,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -262.0,
+        "gross_win": 0.0,
+        "gross_loss": 262.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 7.9,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.3,
+       "baseline": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 473.19,
+        "win_rate": 100.0,
+        "profit_factor": 946.38,
+        "sharpe": 70.19,
+        "sum_pnl_bps": 946.4,
+        "gross_win": 946.4,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 3,
+        "vetoed": 2,
+        "abstain": 1
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -189.37,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -189.4,
+        "gross_win": 0.0,
+        "gross_loss": 189.4
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 7.7,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 308.33,
+        "win_rate": 100.0,
+        "profit_factor": 308.33,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 308.3,
+        "gross_win": 308.3,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 207.11,
+        "win_rate": 66.7,
+        "profit_factor": 3.34,
+        "sharpe": 1.07,
+        "sum_pnl_bps": 621.3,
+        "gross_win": 887.3,
+        "gross_loss": 266.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 7.8,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -168.05,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -64.71,
+        "sum_pnl_bps": -336.1,
+        "gross_win": 0.0,
+        "gross_loss": 336.1
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -164.37,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -164.4,
+        "gross_win": 0.0,
+        "gross_loss": 164.4
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 1
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 3.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -134.42,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -134.4,
+        "gross_win": 0.0,
+        "gross_loss": 134.4
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -134.42,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -134.4,
+        "gross_win": 0.0,
+        "gross_loss": 134.4
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 15,
+       "expectancy_bps": 22.29,
+       "win_rate": 40.0,
+       "profit_factor": 1.15,
+       "sum_pnl_bps": 334.3
+      },
+      "filtered": {
+       "trades": 7,
+       "expectancy_bps": -168.66,
+       "win_rate": 14.3,
+       "profit_factor": 0.23,
+       "sum_pnl_bps": -1180.6
+      },
+      "signals": {
+       "signals": 21,
+       "buy": 15,
+       "vetoed": 11,
+       "abstain": 4
+      }
+     }
+    },
+    "2026-02": {
+     "regime": "alta_volatilita",
+     "per_symbol": {
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 6.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.0,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 188.3,
+        "win_rate": 66.7,
+        "profit_factor": 3.33,
+        "sharpe": 1.01,
+        "sum_pnl_bps": 564.9,
+        "gross_win": 807.2,
+        "gross_loss": 242.3
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 147.13,
+        "win_rate": 50.0,
+        "profit_factor": 2.21,
+        "sharpe": 0.53,
+        "sum_pnl_bps": 294.3,
+        "gross_win": 536.5,
+        "gross_loss": 242.3
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.6,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -4.72,
+        "win_rate": 33.3,
+        "profit_factor": 0.98,
+        "sharpe": -0.02,
+        "sum_pnl_bps": -14.2,
+        "gross_win": 617.5,
+        "gross_loss": 631.6
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.9,
+       "baseline": {
+        "trades": 4,
+        "wins": 2,
+        "expectancy_bps": 48.97,
+        "win_rate": 50.0,
+        "profit_factor": 1.26,
+        "sharpe": 0.22,
+        "sum_pnl_bps": 195.9,
+        "gross_win": 958.6,
+        "gross_loss": 762.7
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 105.22,
+        "win_rate": 50.0,
+        "profit_factor": 1.52,
+        "sharpe": 0.29,
+        "sum_pnl_bps": 210.4,
+        "gross_win": 614.3,
+        "gross_loss": 403.9
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 3,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 110.89,
+        "win_rate": 50.0,
+        "profit_factor": 1.57,
+        "sharpe": 0.31,
+        "sum_pnl_bps": 221.8,
+        "gross_win": 612.4,
+        "gross_loss": 390.6
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 195.6,
+        "win_rate": 50.0,
+        "profit_factor": 2.77,
+        "sharpe": 0.66,
+        "sum_pnl_bps": 391.2,
+        "gross_win": 612.4,
+        "gross_loss": 221.2
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 8.8,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.0,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 106.32,
+        "win_rate": 50.0,
+        "profit_factor": 1.57,
+        "sharpe": 0.31,
+        "sum_pnl_bps": 212.6,
+        "gross_win": 585.1,
+        "gross_loss": 372.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -372.47,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -372.5,
+        "gross_win": 0.0,
+        "gross_loss": 372.5
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 8.9,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -226.68,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -38.48,
+        "sum_pnl_bps": -453.4,
+        "gross_win": 0.0,
+        "gross_loss": 453.4
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -218.35,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -218.4,
+        "gross_win": 0.0,
+        "gross_loss": 218.4
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 273.83,
+        "win_rate": 66.7,
+        "profit_factor": 4.45,
+        "sharpe": 1.26,
+        "sum_pnl_bps": 821.5,
+        "gross_win": 1059.6,
+        "gross_loss": 238.1
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.0,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -313.74,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.83,
+        "sum_pnl_bps": -627.5,
+        "gross_win": 0.0,
+        "gross_loss": 627.5
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.0,
+       "baseline": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -231.52,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.75,
+        "sum_pnl_bps": -694.5,
+        "gross_win": 0.0,
+        "gross_loss": 694.5
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 8.9,
+       "baseline": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 441.7,
+        "win_rate": 100.0,
+        "profit_factor": 883.4,
+        "sharpe": 15.9,
+        "sum_pnl_bps": 883.4,
+        "gross_win": 883.4,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.3,
+       "baseline": {
+        "trades": 5,
+        "wins": 2,
+        "expectancy_bps": 80.67,
+        "win_rate": 40.0,
+        "profit_factor": 1.48,
+        "sharpe": 0.4,
+        "sum_pnl_bps": 403.3,
+        "gross_win": 1250.1,
+        "gross_loss": 846.8
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 591.23,
+        "win_rate": 100.0,
+        "profit_factor": 591.23,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 591.2,
+        "gross_win": 591.2,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 4,
+        "vetoed": 3,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -311.07,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -12.02,
+        "sum_pnl_bps": -1244.3,
+        "gross_win": 0.0,
+        "gross_loss": 1244.3
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -306.76,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -306.8,
+        "gross_win": 0.0,
+        "gross_loss": 306.8
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 5,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 9.2,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 91.07,
+        "win_rate": 50.0,
+        "profit_factor": 1.77,
+        "sharpe": 0.39,
+        "sum_pnl_bps": 182.1,
+        "gross_win": 420.1,
+        "gross_loss": 238.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 4,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 672,
+       "files": 1,
+       "seconds": 5.1,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -168.34,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -11.47,
+        "sum_pnl_bps": -336.7,
+        "gross_win": 0.0,
+        "gross_loss": 336.7
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -147.58,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -147.6,
+        "gross_win": 0.0,
+        "gross_loss": 147.6
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 39,
+       "expectancy_bps": 2.95,
+       "win_rate": 35.9,
+       "profit_factor": 1.02,
+       "sum_pnl_bps": 114.9
+      },
+      "filtered": {
+       "trades": 11,
+       "expectancy_bps": 40.16,
+       "win_rate": 36.4,
+       "profit_factor": 1.23,
+       "sum_pnl_bps": 441.8
+      },
+      "signals": {
+       "signals": 50,
+       "buy": 35,
+       "vetoed": 29,
+       "abstain": 0
+      }
+     }
+    },
+    "2026-08": {
+     "regime": "rialzo_pulito",
+     "per_symbol": {
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 6.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 6.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 6.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.7,
+       "baseline": {
+        "trades": 3,
+        "wins": 3,
+        "expectancy_bps": 436.49,
+        "win_rate": 100.0,
+        "profit_factor": 1309.47,
+        "sharpe": 3.26,
+        "sum_pnl_bps": 1309.5,
+        "gross_win": 1309.5,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 567.56,
+        "win_rate": 100.0,
+        "profit_factor": 1135.12,
+        "sharpe": 4.7,
+        "sum_pnl_bps": 1135.1,
+        "gross_win": 1135.1,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -273.17,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -273.2,
+        "gross_win": 0.0,
+        "gross_loss": 273.2
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -242.33,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -31.68,
+        "sum_pnl_bps": -484.7,
+        "gross_win": 0.0,
+        "gross_loss": 484.7
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -253.14,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -253.1,
+        "gross_win": 0.0,
+        "gross_loss": 253.1
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 198.32,
+        "win_rate": 66.7,
+        "profit_factor": 2.69,
+        "sharpe": 0.88,
+        "sum_pnl_bps": 595.0,
+        "gross_win": 947.4,
+        "gross_loss": 352.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 435.13,
+        "win_rate": 100.0,
+        "profit_factor": 435.13,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 435.1,
+        "gross_win": 435.1,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 3,
+        "vetoed": 3,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.7,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -202.15,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -202.2,
+        "gross_win": 0.0,
+        "gross_loss": 202.2
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -259.96,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -179.69,
+        "sum_pnl_bps": -519.9,
+        "gross_win": 0.0,
+        "gross_loss": 519.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -257.92,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -257.9,
+        "gross_win": 0.0,
+        "gross_loss": 257.9
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -187.83,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -187.8,
+        "gross_win": 0.0,
+        "gross_loss": 187.8
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.9,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 113.91,
+        "win_rate": 50.0,
+        "profit_factor": 2.2,
+        "sharpe": 0.53,
+        "sum_pnl_bps": 227.8,
+        "gross_win": 417.7,
+        "gross_loss": 189.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 417.74,
+        "win_rate": 100.0,
+        "profit_factor": 417.74,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 417.7,
+        "gross_win": 417.7,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -309.88,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -309.9,
+        "gross_win": 0.0,
+        "gross_loss": 309.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -242.04,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -242.0,
+        "gross_win": 0.0,
+        "gross_loss": 242.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.9,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 7.83,
+        "win_rate": 33.3,
+        "profit_factor": 1.04,
+        "sharpe": 0.03,
+        "sum_pnl_bps": 23.5,
+        "gross_win": 574.6,
+        "gross_loss": 551.1
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -327.57,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -327.6,
+        "gross_win": 0.0,
+        "gross_loss": 327.6
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 8.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 143.51,
+        "win_rate": 66.7,
+        "profit_factor": 2.56,
+        "sharpe": 0.81,
+        "sum_pnl_bps": 430.5,
+        "gross_win": 707.1,
+        "gross_loss": 276.5
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.1,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 77.99,
+        "win_rate": 66.7,
+        "profit_factor": 2.01,
+        "sharpe": 0.61,
+        "sum_pnl_bps": 234.0,
+        "gross_win": 466.2,
+        "gross_loss": 232.2
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 3.7,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 25,
+       "expectancy_bps": 33.7,
+       "win_rate": 44.0,
+       "profit_factor": 1.24,
+       "sum_pnl_bps": 842.6
+      },
+      "filtered": {
+       "trades": 8,
+       "expectancy_bps": 113.41,
+       "win_rate": 50.0,
+       "profit_factor": 1.84,
+       "sum_pnl_bps": 907.3
+      },
+      "signals": {
+       "signals": 32,
+       "buy": 20,
+       "vetoed": 20,
+       "abstain": 0
+      }
+     }
+    },
+    "2026-11": {
+     "regime": "ribasso_violento",
+     "per_symbol": {
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 197.88,
+        "win_rate": 100.0,
+        "profit_factor": 197.88,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 197.9,
+        "gross_win": 197.9,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 197.88,
+        "win_rate": 100.0,
+        "profit_factor": 197.88,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 197.9,
+        "gross_win": 197.9,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 237.48,
+        "win_rate": 100.0,
+        "profit_factor": 237.48,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 237.5,
+        "gross_win": 237.5,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 237.48,
+        "win_rate": 100.0,
+        "profit_factor": 237.48,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 237.5,
+        "gross_win": 237.5,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.2,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.1,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.2,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 586.23,
+        "win_rate": 100.0,
+        "profit_factor": 586.23,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 586.2,
+        "gross_win": 586.2,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 586.23,
+        "win_rate": 100.0,
+        "profit_factor": 586.23,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 586.2,
+        "gross_win": 586.2,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -376.49,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -376.5,
+        "gross_win": 0.0,
+        "gross_loss": 376.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -376.49,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -376.5,
+        "gross_win": 0.0,
+        "gross_loss": 376.5
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 161.6,
+        "win_rate": 50.0,
+        "profit_factor": 2.42,
+        "sharpe": 0.59,
+        "sum_pnl_bps": 323.2,
+        "gross_win": 551.4,
+        "gross_loss": 228.2
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 161.6,
+        "win_rate": 50.0,
+        "profit_factor": 2.42,
+        "sharpe": 0.59,
+        "sum_pnl_bps": 323.2,
+        "gross_win": 551.4,
+        "gross_loss": 228.2
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 107.71,
+        "win_rate": 66.7,
+        "profit_factor": 3.79,
+        "sharpe": 0.88,
+        "sum_pnl_bps": 323.1,
+        "gross_win": 438.8,
+        "gross_loss": 115.7
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 107.71,
+        "win_rate": 66.7,
+        "profit_factor": 3.79,
+        "sharpe": 0.88,
+        "sum_pnl_bps": 323.1,
+        "gross_win": 438.8,
+        "gross_loss": 115.7
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 3,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.6,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -166.95,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -167.0,
+        "gross_win": 0.0,
+        "gross_loss": 167.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -166.95,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -167.0,
+        "gross_win": 0.0,
+        "gross_loss": 167.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.3,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -189.54,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -189.5,
+        "gross_win": 0.0,
+        "gross_loss": 189.5
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 168.17,
+        "win_rate": 50.0,
+        "profit_factor": 3.05,
+        "sharpe": 0.72,
+        "sum_pnl_bps": 336.3,
+        "gross_win": 500.7,
+        "gross_loss": 164.4
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 168.17,
+        "win_rate": 50.0,
+        "profit_factor": 3.05,
+        "sharpe": 0.72,
+        "sum_pnl_bps": 336.3,
+        "gross_win": 500.7,
+        "gross_loss": 164.4
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -316.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -58.81,
+        "sum_pnl_bps": -632.1,
+        "gross_win": 0.0,
+        "gross_loss": 632.1
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -316.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -58.81,
+        "sum_pnl_bps": -632.1,
+        "gross_win": 0.0,
+        "gross_loss": 632.1
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -196.32,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -196.3,
+        "gross_win": 0.0,
+        "gross_loss": 196.3
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 7.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -217.91,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -217.9,
+        "gross_win": 0.0,
+        "gross_loss": 217.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -217.91,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -217.9,
+        "gross_win": 0.0,
+        "gross_loss": 217.9
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.2,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -117.64,
+        "win_rate": 33.3,
+        "profit_factor": 0.44,
+        "sharpe": -0.7,
+        "sum_pnl_bps": -352.9,
+        "gross_win": 281.0,
+        "gross_loss": 633.9
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -117.64,
+        "win_rate": 33.3,
+        "profit_factor": 0.44,
+        "sharpe": -0.7,
+        "sum_pnl_bps": -352.9,
+        "gross_win": 281.0,
+        "gross_loss": 633.9
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 3,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 8.9,
+       "baseline": {
+        "trades": 7,
+        "wins": 4,
+        "expectancy_bps": 57.39,
+        "win_rate": 57.1,
+        "profit_factor": 1.48,
+        "sharpe": 0.51,
+        "sum_pnl_bps": 401.7,
+        "gross_win": 1246.3,
+        "gross_loss": 844.5
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 4,
+        "expectancy_bps": 109.93,
+        "win_rate": 66.7,
+        "profit_factor": 2.12,
+        "sharpe": 0.92,
+        "sum_pnl_bps": 659.6,
+        "gross_win": 1246.3,
+        "gross_loss": 586.7
+       },
+       "filter": {
+        "signals": 9,
+        "buy": 7,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 4.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 451.68,
+        "win_rate": 100.0,
+        "profit_factor": 451.68,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 451.7,
+        "gross_win": 451.7,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 451.68,
+        "win_rate": 100.0,
+        "profit_factor": 451.68,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 451.7,
+        "gross_win": 451.7,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 28,
+       "expectancy_bps": 25.91,
+       "win_rate": 46.4,
+       "profit_factor": 1.19,
+       "sum_pnl_bps": 725.4
+      },
+      "filtered": {
+       "trades": 25,
+       "expectancy_bps": 54.76,
+       "win_rate": 52.0,
+       "profit_factor": 1.44,
+       "sum_pnl_bps": 1369.1
+      },
+      "signals": {
+       "signals": 34,
+       "buy": 25,
+       "vetoed": 3,
+       "abstain": 0
+      }
+     }
+    }
+   },
+   "aggregate": {
+    "baseline": {
+     "trades": 107,
+     "expectancy_bps": 18.85,
+     "win_rate": 41.1,
+     "profit_factor": 1.12,
+     "sum_pnl_bps": 2017.2
+    },
+    "filtered": {
+     "trades": 51,
+     "expectancy_bps": 30.15,
+     "win_rate": 43.1,
+     "profit_factor": 1.2,
+     "sum_pnl_bps": 1537.6
+    },
+    "signals": {
+     "signals": 137,
+     "buy": 95,
+     "vetoed": 63,
+     "abstain": 4
+    }
+   }
+  },
+  "validation": {
+   "months": {
+    "2022-06": {
+     "regime": "ribasso_violento",
+     "per_symbol": {
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 0,
+       "files": 0,
+       "seconds": 0.0
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -274.57,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -274.6,
+        "gross_win": 0.0,
+        "gross_loss": 274.6
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -274.57,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -274.6,
+        "gross_win": 0.0,
+        "gross_loss": 274.6
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.8,
+       "baseline": {
+        "trades": 7,
+        "wins": 5,
+        "expectancy_bps": 279.88,
+        "win_rate": 71.4,
+        "profit_factor": 4.59,
+        "sharpe": 1.92,
+        "sum_pnl_bps": 1959.2,
+        "gross_win": 2505.3,
+        "gross_loss": 546.2
+       },
+       "filtered": {
+        "trades": 5,
+        "wins": 4,
+        "expectancy_bps": 306.33,
+        "win_rate": 80.0,
+        "profit_factor": 7.59,
+        "sharpe": 2.24,
+        "sum_pnl_bps": 1531.6,
+        "gross_win": 1764.2,
+        "gross_loss": 232.5
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 5,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 265.08,
+        "win_rate": 66.7,
+        "profit_factor": 3.48,
+        "sharpe": 1.09,
+        "sum_pnl_bps": 795.2,
+        "gross_win": 1115.6,
+        "gross_loss": 320.4
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 265.08,
+        "win_rate": 66.7,
+        "profit_factor": 3.48,
+        "sharpe": 1.09,
+        "sum_pnl_bps": 795.2,
+        "gross_win": 1115.6,
+        "gross_loss": 320.4
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 4,
+        "vetoed": 0,
+        "abstain": 1
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.8,
+       "baseline": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -10.71,
+        "win_rate": 33.3,
+        "profit_factor": 0.95,
+        "sharpe": -0.06,
+        "sum_pnl_bps": -64.3,
+        "gross_win": 1119.6,
+        "gross_loss": 1183.8
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -10.71,
+        "win_rate": 33.3,
+        "profit_factor": 0.95,
+        "sharpe": -0.06,
+        "sum_pnl_bps": -64.3,
+        "gross_win": 1119.6,
+        "gross_loss": 1183.8
+       },
+       "filter": {
+        "signals": 9,
+        "buy": 4,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.5,
+       "baseline": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -123.31,
+        "win_rate": 16.7,
+        "profit_factor": 0.47,
+        "sharpe": -0.86,
+        "sum_pnl_bps": -739.9,
+        "gross_win": 651.6,
+        "gross_loss": 1391.4
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -123.31,
+        "win_rate": 16.7,
+        "profit_factor": 0.47,
+        "sharpe": -0.86,
+        "sum_pnl_bps": -739.9,
+        "gross_win": 651.6,
+        "gross_loss": 1391.4
+       },
+       "filter": {
+        "signals": 12,
+        "buy": 5,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.3,
+       "baseline": {
+        "trades": 7,
+        "wins": 1,
+        "expectancy_bps": -198.97,
+        "win_rate": 14.3,
+        "profit_factor": 0.25,
+        "sharpe": -1.85,
+        "sum_pnl_bps": -1392.8,
+        "gross_win": 476.1,
+        "gross_loss": 1868.9
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -185.42,
+        "win_rate": 16.7,
+        "profit_factor": 0.3,
+        "sharpe": -1.49,
+        "sum_pnl_bps": -1112.5,
+        "gross_win": 476.1,
+        "gross_loss": 1588.6
+       },
+       "filter": {
+        "signals": 11,
+        "buy": 5,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.4,
+       "baseline": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -110.74,
+        "win_rate": 25.0,
+        "profit_factor": 0.53,
+        "sharpe": -0.62,
+        "sum_pnl_bps": -443.0,
+        "gross_win": 506.4,
+        "gross_loss": 949.4
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -110.74,
+        "win_rate": 25.0,
+        "profit_factor": 0.53,
+        "sharpe": -0.62,
+        "sum_pnl_bps": -443.0,
+        "gross_win": 506.4,
+        "gross_loss": 949.4
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 3,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.6,
+       "baseline": {
+        "trades": 7,
+        "wins": 1,
+        "expectancy_bps": -160.59,
+        "win_rate": 14.3,
+        "profit_factor": 0.33,
+        "sharpe": -1.43,
+        "sum_pnl_bps": -1124.1,
+        "gross_win": 554.3,
+        "gross_loss": 1678.4
+       },
+       "filtered": {
+        "trades": 5,
+        "wins": 1,
+        "expectancy_bps": -91.66,
+        "win_rate": 20.0,
+        "profit_factor": 0.55,
+        "sharpe": -0.63,
+        "sum_pnl_bps": -458.3,
+        "gross_win": 554.3,
+        "gross_loss": 1012.6
+       },
+       "filter": {
+        "signals": 13,
+        "buy": 6,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.4,
+       "baseline": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -67.28,
+        "win_rate": 33.3,
+        "profit_factor": 0.71,
+        "sharpe": -0.41,
+        "sum_pnl_bps": -403.7,
+        "gross_win": 989.5,
+        "gross_loss": 1393.1
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -67.28,
+        "win_rate": 33.3,
+        "profit_factor": 0.71,
+        "sharpe": -0.41,
+        "sum_pnl_bps": -403.7,
+        "gross_win": 989.5,
+        "gross_loss": 1393.1
+       },
+       "filter": {
+        "signals": 12,
+        "buy": 3,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.7,
+       "baseline": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -207.0,
+        "win_rate": 25.0,
+        "profit_factor": 0.26,
+        "sharpe": -1.44,
+        "sum_pnl_bps": -828.0,
+        "gross_win": 290.4,
+        "gross_loss": 1118.4
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -207.0,
+        "win_rate": 25.0,
+        "profit_factor": 0.26,
+        "sharpe": -1.44,
+        "sum_pnl_bps": -828.0,
+        "gross_win": 290.4,
+        "gross_loss": 1118.4
+       },
+       "filter": {
+        "signals": 11,
+        "buy": 4,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 79.98,
+        "win_rate": 50.0,
+        "profit_factor": 1.52,
+        "sharpe": 0.29,
+        "sum_pnl_bps": 160.0,
+        "gross_win": 464.9,
+        "gross_loss": 304.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 464.89,
+        "win_rate": 100.0,
+        "profit_factor": 464.89,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 464.9,
+        "gross_win": 464.9,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 4,
+        "vetoed": 1,
+        "abstain": 1
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.3,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 238.8,
+        "win_rate": 100.0,
+        "profit_factor": 238.8,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 238.8,
+        "gross_win": 238.8,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 238.8,
+        "win_rate": 100.0,
+        "profit_factor": 238.8,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 238.8,
+        "gross_win": 238.8,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 3,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.4,
+       "baseline": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -191.36,
+        "win_rate": 16.7,
+        "profit_factor": 0.32,
+        "sharpe": -1.43,
+        "sum_pnl_bps": -1148.2,
+        "gross_win": 532.6,
+        "gross_loss": 1680.8
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -191.36,
+        "win_rate": 16.7,
+        "profit_factor": 0.32,
+        "sharpe": -1.43,
+        "sum_pnl_bps": -1148.2,
+        "gross_win": 532.6,
+        "gross_loss": 1680.8
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 4,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.9,
+       "baseline": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -65.98,
+        "win_rate": 33.3,
+        "profit_factor": 0.67,
+        "sharpe": -0.48,
+        "sum_pnl_bps": -395.9,
+        "gross_win": 814.1,
+        "gross_loss": 1210.1
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 2,
+        "expectancy_bps": -65.98,
+        "win_rate": 33.3,
+        "profit_factor": 0.67,
+        "sharpe": -0.48,
+        "sum_pnl_bps": -395.9,
+        "gross_win": 814.1,
+        "gross_loss": 1210.1
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 5,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.0,
+       "baseline": {
+        "trades": 8,
+        "wins": 4,
+        "expectancy_bps": 120.57,
+        "win_rate": 50.0,
+        "profit_factor": 1.94,
+        "sharpe": 0.86,
+        "sum_pnl_bps": 964.5,
+        "gross_win": 1995.5,
+        "gross_loss": 1030.9
+       },
+       "filtered": {
+        "trades": 7,
+        "wins": 3,
+        "expectancy_bps": 54.69,
+        "win_rate": 42.9,
+        "profit_factor": 1.37,
+        "sharpe": 0.38,
+        "sum_pnl_bps": 382.8,
+        "gross_win": 1413.8,
+        "gross_loss": 1030.9
+       },
+       "filter": {
+        "signals": 19,
+        "buy": 9,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 12.2,
+       "baseline": {
+        "trades": 5,
+        "wins": 2,
+        "expectancy_bps": 40.67,
+        "win_rate": 40.0,
+        "profit_factor": 1.21,
+        "sharpe": 0.2,
+        "sum_pnl_bps": 203.3,
+        "gross_win": 1164.7,
+        "gross_loss": 961.3
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -21.36,
+        "win_rate": 33.3,
+        "profit_factor": 0.91,
+        "sharpe": -0.08,
+        "sum_pnl_bps": -64.1,
+        "gross_win": 638.5,
+        "gross_loss": 702.6
+       },
+       "filter": {
+        "signals": 14,
+        "buy": 10,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 79,
+       "expectancy_bps": -31.56,
+       "win_rate": 34.2,
+       "profit_factor": 0.84,
+       "sum_pnl_bps": -2493.5
+      },
+      "filtered": {
+       "trades": 70,
+       "expectancy_bps": -35.99,
+       "win_rate": 34.3,
+       "profit_factor": 0.82,
+       "sum_pnl_bps": -2519.2
+      },
+      "signals": {
+       "signals": 146,
+       "buy": 75,
+       "vetoed": 11,
+       "abstain": 2
+      }
+     }
+    },
+    "2023-10": {
+     "regime": "rialzo_pulito",
+     "per_symbol": {
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -384.89,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -407.99,
+        "sum_pnl_bps": -769.8,
+        "gross_win": 0.0,
+        "gross_loss": 769.8
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -384.89,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -407.99,
+        "sum_pnl_bps": -769.8,
+        "gross_win": 0.0,
+        "gross_loss": 769.8
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -285.02,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -285.0,
+        "gross_win": 0.0,
+        "gross_loss": 285.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -285.02,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -285.0,
+        "gross_win": 0.0,
+        "gross_loss": 285.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -369.95,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -369.9,
+        "gross_win": 0.0,
+        "gross_loss": 369.9
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -369.95,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -369.9,
+        "gross_win": 0.0,
+        "gross_loss": 369.9
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 6.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -385.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -385.0,
+        "gross_win": 0.0,
+        "gross_loss": 385.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -385.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -385.0,
+        "gross_win": 0.0,
+        "gross_loss": 385.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -268.88,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -4.14,
+        "sum_pnl_bps": -537.8,
+        "gross_win": 0.0,
+        "gross_loss": 537.8
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 306.97,
+        "win_rate": 100.0,
+        "profit_factor": 306.97,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 307.0,
+        "gross_win": 307.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -165.62,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -165.6,
+        "gross_win": 0.0,
+        "gross_loss": 165.6
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -316.9,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -8.03,
+        "sum_pnl_bps": -633.8,
+        "gross_win": 0.0,
+        "gross_loss": 633.8
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -261.11,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -261.1,
+        "gross_win": 0.0,
+        "gross_loss": 261.1
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -330.96,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -331.0,
+        "gross_win": 0.0,
+        "gross_loss": 331.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 5,
+        "wins": 1,
+        "expectancy_bps": -109.7,
+        "win_rate": 20.0,
+        "profit_factor": 0.57,
+        "sharpe": -0.58,
+        "sum_pnl_bps": -548.5,
+        "gross_win": 728.1,
+        "gross_loss": 1276.6
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -319.14,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -15.1,
+        "sum_pnl_bps": -1276.6,
+        "gross_win": 0.0,
+        "gross_loss": 1276.6
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.6,
+       "baseline": {
+        "trades": 6,
+        "wins": 3,
+        "expectancy_bps": 10.44,
+        "win_rate": 50.0,
+        "profit_factor": 1.08,
+        "sharpe": 0.09,
+        "sum_pnl_bps": 62.7,
+        "gross_win": 885.7,
+        "gross_loss": 823.1
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 19.0,
+        "win_rate": 50.0,
+        "profit_factor": 1.17,
+        "sharpe": 0.11,
+        "sum_pnl_bps": 38.0,
+        "gross_win": 263.4,
+        "gross_loss": 225.4
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.7,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -30.64,
+        "win_rate": 33.3,
+        "profit_factor": 0.8,
+        "sharpe": -0.18,
+        "sum_pnl_bps": -91.9,
+        "gross_win": 370.3,
+        "gross_loss": 462.3
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 3,
+        "vetoed": 3,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.7,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -60.65,
+        "win_rate": 33.3,
+        "profit_factor": 0.66,
+        "sharpe": -0.35,
+        "sum_pnl_bps": -182.0,
+        "gross_win": 360.3,
+        "gross_loss": 542.3
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 360.32,
+        "win_rate": 100.0,
+        "profit_factor": 360.32,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 360.3,
+        "gross_win": 360.3,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 3,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.8,
+       "baseline": {
+        "trades": 4,
+        "wins": 3,
+        "expectancy_bps": 214.02,
+        "win_rate": 75.0,
+        "profit_factor": 5.42,
+        "sharpe": 1.63,
+        "sum_pnl_bps": 856.1,
+        "gross_win": 1049.6,
+        "gross_loss": 193.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -193.48,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -193.5,
+        "gross_win": 0.0,
+        "gross_loss": 193.5
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 5.8,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 39.39,
+        "win_rate": 66.7,
+        "profit_factor": 1.49,
+        "sharpe": 0.29,
+        "sum_pnl_bps": 118.2,
+        "gross_win": 359.6,
+        "gross_loss": 241.4
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 3,
+        "vetoed": 3,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 36,
+       "expectancy_bps": -82.12,
+       "win_rate": 33.3,
+       "profit_factor": 0.58,
+       "sum_pnl_bps": -2956.3
+      },
+      "filtered": {
+       "trades": 14,
+       "expectancy_bps": -224.47,
+       "win_rate": 14.3,
+       "profit_factor": 0.17,
+       "sum_pnl_bps": -3142.6
+      },
+      "signals": {
+       "signals": 38,
+       "buy": 22,
+       "vetoed": 21,
+       "abstain": 0
+      }
+     }
+    },
+    "2024-04": {
+     "regime": "alta_volatilita",
+     "per_symbol": {
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 6.9,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.1,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 322.39,
+        "win_rate": 66.7,
+        "profit_factor": 6.52,
+        "sharpe": 1.52,
+        "sum_pnl_bps": 967.2,
+        "gross_win": 1142.5,
+        "gross_loss": 175.3
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 571.24,
+        "win_rate": 100.0,
+        "profit_factor": 1142.48,
+        "sharpe": 6.21,
+        "sum_pnl_bps": 1142.5,
+        "gross_win": 1142.5,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 9.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -171.92,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -171.9,
+        "gross_win": 0.0,
+        "gross_loss": 171.9
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 9.9,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.3,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": -22.85,
+        "win_rate": 50.0,
+        "profit_factor": 0.88,
+        "sharpe": -0.09,
+        "sum_pnl_bps": -45.7,
+        "gross_win": 348.7,
+        "gross_loss": 394.4
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.9,
+       "baseline": {
+        "trades": 5,
+        "wins": 2,
+        "expectancy_bps": -4.31,
+        "win_rate": 40.0,
+        "profit_factor": 0.97,
+        "sharpe": -0.03,
+        "sum_pnl_bps": -21.5,
+        "gross_win": 818.0,
+        "gross_loss": 839.5
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -301.19,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.98,
+        "sum_pnl_bps": -602.4,
+        "gross_win": 0.0,
+        "gross_loss": 602.4
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 4,
+        "vetoed": 3,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.3,
+       "baseline": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 357.93,
+        "win_rate": 100.0,
+        "profit_factor": 715.86,
+        "sharpe": 18.51,
+        "sum_pnl_bps": 715.9,
+        "gross_win": 715.9,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.5,
+       "baseline": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -73.78,
+        "win_rate": 25.0,
+        "profit_factor": 0.65,
+        "sharpe": -0.4,
+        "sum_pnl_bps": -295.1,
+        "gross_win": 551.8,
+        "gross_loss": 846.9
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -282.3,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -5.82,
+        "sum_pnl_bps": -846.9,
+        "gross_win": 0.0,
+        "gross_loss": 846.9
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 3,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 9.7,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -140.11,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -140.1,
+        "gross_win": 0.0,
+        "gross_loss": 140.1
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -140.11,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -140.1,
+        "gross_win": 0.0,
+        "gross_loss": 140.1
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.0,
+       "baseline": {
+        "trades": 4,
+        "wins": 3,
+        "expectancy_bps": 263.48,
+        "win_rate": 75.0,
+        "profit_factor": 3.88,
+        "sharpe": 1.41,
+        "sum_pnl_bps": 1053.9,
+        "gross_win": 1420.2,
+        "gross_loss": 366.3
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 529.44,
+        "win_rate": 100.0,
+        "profit_factor": 1058.89,
+        "sharpe": 9.52,
+        "sum_pnl_bps": 1058.9,
+        "gross_win": 1058.9,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 9,
+        "buy": 4,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.3,
+       "baseline": {
+        "trades": 4,
+        "wins": 3,
+        "expectancy_bps": 363.94,
+        "win_rate": 75.0,
+        "profit_factor": 7.47,
+        "sharpe": 1.97,
+        "sum_pnl_bps": 1455.7,
+        "gross_win": 1680.6,
+        "gross_loss": 224.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 2,
+        "expectancy_bps": 671.92,
+        "win_rate": 100.0,
+        "profit_factor": 1343.84,
+        "sharpe": 13.35,
+        "sum_pnl_bps": 1343.8,
+        "gross_win": 1343.8,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 4,
+        "vetoed": 2,
+        "abstain": 1
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.1,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 52.68,
+        "win_rate": 33.3,
+        "profit_factor": 1.27,
+        "sharpe": 0.18,
+        "sum_pnl_bps": 158.0,
+        "gross_win": 739.0,
+        "gross_loss": 581.0
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 161.46,
+        "win_rate": 50.0,
+        "profit_factor": 1.78,
+        "sharpe": 0.4,
+        "sum_pnl_bps": 322.9,
+        "gross_win": 739.0,
+        "gross_loss": 416.1
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 3,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 10.4,
+       "baseline": {
+        "trades": 4,
+        "wins": 2,
+        "expectancy_bps": 104.8,
+        "win_rate": 50.0,
+        "profit_factor": 2.26,
+        "sharpe": 0.7,
+        "sum_pnl_bps": 419.2,
+        "gross_win": 751.8,
+        "gross_loss": 332.6
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 8,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.0,
+       "baseline": {
+        "trades": 6,
+        "wins": 3,
+        "expectancy_bps": 182.38,
+        "win_rate": 50.0,
+        "profit_factor": 2.51,
+        "sharpe": 1.03,
+        "sum_pnl_bps": 1094.3,
+        "gross_win": 1820.4,
+        "gross_loss": 726.1
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 368.33,
+        "win_rate": 66.7,
+        "profit_factor": 5.23,
+        "sharpe": 1.43,
+        "sum_pnl_bps": 1105.0,
+        "gross_win": 1366.3,
+        "gross_loss": 261.3
+       },
+       "filter": {
+        "signals": 10,
+        "buy": 7,
+        "vetoed": 3,
+        "abstain": 1
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.1,
+       "baseline": {
+        "trades": 8,
+        "wins": 5,
+        "expectancy_bps": 93.07,
+        "win_rate": 62.5,
+        "profit_factor": 1.91,
+        "sharpe": 0.91,
+        "sum_pnl_bps": 744.5,
+        "gross_win": 1565.2,
+        "gross_loss": 820.7
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 72.7,
+        "win_rate": 50.0,
+        "profit_factor": 1.57,
+        "sharpe": 0.31,
+        "sum_pnl_bps": 145.4,
+        "gross_win": 402.7,
+        "gross_loss": 257.3
+       },
+       "filter": {
+        "signals": 12,
+        "buy": 7,
+        "vetoed": 5,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 11.1,
+       "baseline": {
+        "trades": 9,
+        "wins": 4,
+        "expectancy_bps": 50.41,
+        "win_rate": 44.4,
+        "profit_factor": 1.32,
+        "sharpe": 0.39,
+        "sum_pnl_bps": 453.7,
+        "gross_win": 1885.0,
+        "gross_loss": 1431.3
+       },
+       "filtered": {
+        "trades": 8,
+        "wins": 2,
+        "expectancy_bps": -76.96,
+        "win_rate": 25.0,
+        "profit_factor": 0.68,
+        "sharpe": -0.52,
+        "sum_pnl_bps": -615.7,
+        "gross_win": 1284.7,
+        "gross_loss": 1900.4
+       },
+       "filter": {
+        "signals": 17,
+        "buy": 9,
+        "vetoed": 5,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 720,
+       "files": 1,
+       "seconds": 5.7,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -347.26,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -15.4,
+        "sum_pnl_bps": -694.5,
+        "gross_win": 0.0,
+        "gross_loss": 694.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -379.15,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -379.1,
+        "gross_win": 0.0,
+        "gross_loss": 379.1
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 58,
+       "expectancy_bps": 98.17,
+       "win_rate": 50.0,
+       "profit_factor": 1.74,
+       "sum_pnl_bps": 5693.6
+      },
+      "filtered": {
+       "trades": 28,
+       "expectancy_bps": 90.51,
+       "win_rate": 42.9,
+       "profit_factor": 1.53,
+       "sum_pnl_bps": 2534.3
+      },
+      "signals": {
+       "signals": 98,
+       "buy": 55,
+       "vetoed": 35,
+       "abstain": 2
+      }
+     }
+    },
+    "2025-07": {
+     "regime": "laterale_calmo",
+     "per_symbol": {
+      "AVAXUSDT": {
+       "symbol": "AVAXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -176.44,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -176.4,
+        "gross_win": 0.0,
+        "gross_loss": 176.4
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -176.44,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -176.4,
+        "gross_win": 0.0,
+        "gross_loss": 176.4
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "BTCUSDT": {
+       "symbol": "BTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.2,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "LTCUSDT": {
+       "symbol": "LTCUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -311.22,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -311.2,
+        "gross_win": 0.0,
+        "gross_loss": 311.2
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -311.22,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -311.2,
+        "gross_win": 0.0,
+        "gross_loss": 311.2
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "TRXUSDT": {
+       "symbol": "TRXUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 7.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      },
+      "APTUSDT": {
+       "symbol": "APTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.6,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -45.13,
+        "win_rate": 33.3,
+        "profit_factor": 0.77,
+        "sharpe": -0.22,
+        "sum_pnl_bps": -135.4,
+        "gross_win": 466.1,
+        "gross_loss": 601.5
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -300.75,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -22.17,
+        "sum_pnl_bps": -601.5,
+        "gross_win": 0.0,
+        "gross_loss": 601.5
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ATOMUSDT": {
+       "symbol": "ATOMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.6,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -55.49,
+        "win_rate": 33.3,
+        "profit_factor": 0.71,
+        "sharpe": -0.29,
+        "sum_pnl_bps": -166.5,
+        "gross_win": 408.4,
+        "gross_loss": 574.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -287.44,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -10.43,
+        "sum_pnl_bps": -574.9,
+        "gross_win": 0.0,
+        "gross_loss": 574.9
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "BCHUSDT": {
+       "symbol": "BCHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 127.35,
+        "win_rate": 66.7,
+        "profit_factor": 2.29,
+        "sharpe": 0.73,
+        "sum_pnl_bps": 382.1,
+        "gross_win": 678.7,
+        "gross_loss": 296.6
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 11.56,
+        "win_rate": 50.0,
+        "profit_factor": 1.08,
+        "sharpe": 0.05,
+        "sum_pnl_bps": 23.1,
+        "gross_win": 319.8,
+        "gross_loss": 296.6
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 1
+       }
+      },
+      "ADAUSDT": {
+       "symbol": "ADAUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 10.0,
+       "baseline": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -279.93,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -9.53,
+        "sum_pnl_bps": -1119.7,
+        "gross_win": 0.0,
+        "gross_loss": 1119.7
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -234.42,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -8.45,
+        "sum_pnl_bps": -468.8,
+        "gross_win": 0.0,
+        "gross_loss": 468.8
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "DOTUSDT": {
+       "symbol": "DOTUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 193.52,
+        "win_rate": 66.7,
+        "profit_factor": 2.75,
+        "sharpe": 0.89,
+        "sum_pnl_bps": 580.5,
+        "gross_win": 912.9,
+        "gross_loss": 332.3
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -332.32,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -332.3,
+        "gross_win": 0.0,
+        "gross_loss": 332.3
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "NEARUSDT": {
+       "symbol": "NEARUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 40.84,
+        "win_rate": 50.0,
+        "profit_factor": 1.24,
+        "sharpe": 0.15,
+        "sum_pnl_bps": 81.7,
+        "gross_win": 416.8,
+        "gross_loss": 335.1
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -335.11,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -335.1,
+        "gross_win": 0.0,
+        "gross_loss": 335.1
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "LINKUSDT": {
+       "symbol": "LINKUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.5,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -120.35,
+        "win_rate": 33.3,
+        "profit_factor": 0.39,
+        "sharpe": -0.83,
+        "sum_pnl_bps": -361.0,
+        "gross_win": 227.2,
+        "gross_loss": 588.2
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": -3.74,
+        "win_rate": 50.0,
+        "profit_factor": 0.97,
+        "sharpe": -0.02,
+        "sum_pnl_bps": -7.5,
+        "gross_win": 227.2,
+        "gross_loss": 234.6
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "DOGEUSDT": {
+       "symbol": "DOGEUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.7,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 68.75,
+        "win_rate": 66.7,
+        "profit_factor": 1.69,
+        "sharpe": 0.45,
+        "sum_pnl_bps": 206.2,
+        "gross_win": 505.3,
+        "gross_loss": 299.0
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -259.52,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -9.29,
+        "sum_pnl_bps": -519.0,
+        "gross_win": 0.0,
+        "gross_loss": 519.0
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "SOLUSDT": {
+       "symbol": "SOLUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -327.01,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -327.0,
+        "gross_win": 0.0,
+        "gross_loss": 327.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       }
+      },
+      "ETHUSDT": {
+       "symbol": "ETHUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 184.5,
+        "win_rate": 50.0,
+        "profit_factor": 3.95,
+        "sharpe": 0.84,
+        "sum_pnl_bps": 369.0,
+        "gross_win": 494.1,
+        "gross_loss": 125.1
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "XLMUSDT": {
+       "symbol": "XLMUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.4,
+       "baseline": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -107.1,
+        "win_rate": 16.7,
+        "profit_factor": 0.52,
+        "sharpe": -0.73,
+        "sum_pnl_bps": -642.6,
+        "gross_win": 695.9,
+        "gross_loss": 1338.6
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -288.28,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -15.43,
+        "sum_pnl_bps": -864.8,
+        "gross_win": 0.0,
+        "gross_loss": 864.8
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       }
+      },
+      "UNIUSDT": {
+       "symbol": "UNIUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 9.9,
+       "baseline": {
+        "trades": 5,
+        "wins": 1,
+        "expectancy_bps": -145.37,
+        "win_rate": 20.0,
+        "profit_factor": 0.45,
+        "sharpe": -0.87,
+        "sum_pnl_bps": -726.9,
+        "gross_win": 599.5,
+        "gross_loss": 1326.3
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -327.56,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -16.63,
+        "sum_pnl_bps": -655.1,
+        "gross_win": 0.0,
+        "gross_loss": 655.1
+       },
+       "filter": {
+        "signals": 10,
+        "buy": 5,
+        "vetoed": 5,
+        "abstain": 0
+       }
+      },
+      "XRPUSDT": {
+       "symbol": "XRPUSDT",
+       "bars": 744,
+       "files": 1,
+       "seconds": 4.2,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 40,
+       "expectancy_bps": -58.68,
+       "win_rate": 32.5,
+       "profit_factor": 0.7,
+       "sum_pnl_bps": -2347.2
+      },
+      "filtered": {
+       "trades": 21,
+       "expectancy_bps": -229.69,
+       "win_rate": 9.5,
+       "profit_factor": 0.1,
+       "sum_pnl_bps": -4823.5
+      },
+      "signals": {
+       "signals": 51,
+       "buy": 21,
+       "vetoed": 20,
+       "abstain": 1
+      }
+     }
+    }
+   },
+   "aggregate": {
+    "baseline": {
+     "trades": 213,
+     "expectancy_bps": -9.88,
+     "win_rate": 38.0,
+     "profit_factor": 0.95,
+     "sum_pnl_bps": -2103.4
+    },
+    "filtered": {
+     "trades": 133,
+     "expectancy_bps": -59.78,
+     "win_rate": 30.1,
+     "profit_factor": 0.72,
+     "sum_pnl_bps": -7951.0
+    },
+    "signals": {
+     "signals": 333,
+     "buy": 173,
+     "vetoed": 87,
+     "abstain": 5
+    }
+   }
+  }
+ }
+}

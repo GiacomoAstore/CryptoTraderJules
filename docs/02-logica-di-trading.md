@@ -1,5 +1,30 @@
 # Logica di Trading e Gestione del Rischio
 
+## 0. Filtro Random Forest sul segnale di acquisto (opzionale, `ml_filter`)
+
+Prima del consenso, il `signal_engine` puo' applicare un filtro Random Forest addestrato per
+regime di mercato (`signal_engine/ml_filter/`).  Feature calcolate sui **close delle candele
+60m** appena chiuse: distanza del prezzo dalla EMA corta (5) e dalla EMA lunga (13) in bps,
+separazione con segno fra le due, `trend` (1 se EMA corta > EMA lunga), pendenza delle due EMA.
+Il modello prevede la **direzione della prossima ora** (close fra un'ora > close attuale).
+
+```text
+tick ──► CloseSeries (chiude un'ora al primo tick del bucket nuovo)
+           │  close delle ultime 240 ore
+           ▼
+   segnale BUY ──► RandomForestPredictor.decide(regime, "BUY", feature, soglia 0,5)
+           │            p(rialzo) >= 0,5 -> passa
+           │            p(rialzo) <  0,5 -> VETO (nessun ordine)
+     segnale SELL ──► passa sempre
+   senza regime / senza storia (< 13 ore) ──► astensione: passa
+```
+
+* **Quattro modelli, uno per regime**: `laterale_calmo` (addestrato su 2025-09), `alta_volatilita`
+  (2026-02), `rialzo_pulito` (2026-08), `ribasso_violento` (2026-11).  Il regime si imposta a mano
+  in `config.yaml` (`ml_filter.regime`); la scelta automatica non esiste ancora.
+* **Config**: `ml_filter: {enabled: false, regime: "", threshold: 0.5}` — oggi disattivato perche'
+  il test di validazione non ha confermato il filtro (`reports/EVAL_STORY_2026-12.md` §11).
+
 ## 1. Ciclo di Vita Completo di un Trade
 
 ```text
