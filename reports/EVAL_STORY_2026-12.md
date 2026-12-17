@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 11 (filtro Random Forest per regime) e, prima, la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 11 (filtro Random Forest per regime, con il conto dei trade bloccati) e, prima, la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -470,6 +470,19 @@ scarta 87 BUY su 173 e sbaglia: i BUY scartati erano in prevalenza vincenti.
   -7.951 bps.  L'accuratezza del modello sulle ore del secondo set e' ~51% con AUC ~0,52:
   nessun vantaggio stabile, e sui punti dove il BUY scatta il «ribasso» previsto e' sbagliato
   piu' spesso che giusto.
+- **Conto dei trade bloccati** (differenza fra base e filtro, stessi trade meno quelli scartati):
+
+  | Split | Trade bloccati | Di cui vincenti | Win % bloccati | E bloccati [bps] | Somma bloccata [bps] |
+  |---|---:|---:|---:|---:|---:|
+  | Primo set (in campione) | 56 | 22 | 39,3% | +8,6 | +479,6 |
+  | Secondo set (validazione) | 80 | 41 | 51,2% | +73,1 | +5.847,6 |
+
+  In campione il filtro toglie trade **sotto la media** (+8,6 contro +18,85 bps di base): e' il
+  meccanismo che fa salire l'expectancy da 18,85 a 30,15 bps, non una scelta di perdenti.
+  Fuori campione la selezione si ribalta: i bloccati sono **migliori** della base (51,2% di
+  vincenti contro 38,0%), e la loro somma (+5.848 bps) e' esattamente il peggioramento del
+  totale (-2.103,4 -> -7.951,0 bps).  Il filtro, insomma, non taglia il rumore: taglia i
+  guadagni.
 - Il filtro **non e' confermato**: resta nel codice (`signal_engine/ml_filter/`, disattivato in
   `config.yaml`: `ml_filter.enabled: false`) e non va acceso sul bot.
 
