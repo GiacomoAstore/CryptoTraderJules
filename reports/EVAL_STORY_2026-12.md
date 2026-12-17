@@ -2,6 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
+**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -141,8 +142,8 @@ una prova sulla strategia.
 
 ## 7. Limiti
 
-1. **Non c'e' la disaggregazione per regime**: i 4 mesi sono concatenati per coppia, quindi
-   il report non dice quale mese ha prodotto quale perdita.
+1. **Regime**: risolto nella sezione 10 (disaggregazione per mese e per regime, mesia separati).
+   Il report di questa sezione concatena invece i 4 mesi per coppia.
 2. **Tick sintetici** (12 per barra): non rappresentano il book vero; le strategie di
    microstruttura (MomentumBurst) non sono testate.
 3. **Nessun costo di funding/borrow** (spot), nesuna latenza reale, nessuna parzializzazione
@@ -175,3 +176,209 @@ Prossimi passi possibili:
 - ridurre il turnover (soglia di ingresso piu' alta) e misurare l'effetto su E lorda;
 - testare le strategie con dati tick veri (o finestra finestra adattata), perche'
   MomentumBurst non e' stata realmente valutata.
+
+## 10. Aggiornamento — Punto 1: turnover, portafoglio e verifica fuori campione
+
+### 10.1 Obiettivo
+
+Dalla sezione 6: la perdita e' pari ai costi (~28 bps per operazione) e il segnale lordo
+e' circa zero. Domanda del Punto 1: **esiste una configurazione con meno operazioni in cui
+il segnale lordo supera i costi?** Testata solo **EMACrossover B** (EMA 5/13) con due leve:
+
+- **soglia di separazione**: si apre solo se la distanza tra EMA veloce e lenta, in bps,
+  supera una soglia (5, 15, 30, ... bps);
+- **timeframe**: 1m (test online), 15m, 60m.
+
+Costi in tutti i test di questa sezione: fee **0,10% per lato** (taker spot OKX Europe) +
+slippage 2 bps per lato = **24 bps per operazione** (prima 28 bps, Crypto.com).
+
+Script nuovi, affiancati a `eval_story.py`: `eval_p1.py` (EMA su tick sintetici),
+`eval_p1_candles.py` (EMA su close di candele aggregate), `regime_breakdown.py`,
+`portfolio_sim.py`, `monthly_portfolio_breakdown.py`. Uscite in `reports/`.
+
+### 10.2 Timeframe e soglia — 4 mesi originali, 17 coppie
+
+EMA calcolate **tick per tick** (stesso generatore a 12 tick per barra):
+
+| Timeframe | Soglia [bps] | Trade | E [bps] | Win % |
+|---|---:|---:|---:|---:|
+| 15m (tick) | 5 | 15.414 | -35,80 | 28,2 |
+| 15m (tick) | 15 | 7.258 | -31,64 | 31,9 |
+| 15m (tick) | 30 | 2.326 | -27,66 | 33,2 |
+
+EMA calcolate **sul close delle candele** (una valutazione per candela chiusa, come in live):
+
+| Timeframe | Soglia [bps] | Trade | E [bps] | Win % | PF |
+|---|---:|---:|---:|---:|---:|
+| 15m (candele) | 5 | 3.232 | -23,06 | 34,2 | 0,70 |
+| 15m (candele) | 15 | 594 | -1,16 | 39,4 | 11,64 |
+| 15m (candele) | 30 | 79 | **+36,52** | 45,6 | 1,67 |
+| 60m (candele) | 5 | 1.333 | -13,93 | 37,3 | 0,89 |
+| 60m (candele) | 15 | 491 | -29,72 | 33,6 | 23,74 |
+| 60m (candele) | 30 | 109 | **+28,88** | 41,3 | 1,36 |
+
+Solo alzando la soglia (meno trade) la perdita si annulla: candidate 15m sep30 e 60m sep30.
+
+### 10.3 Controprove di stabilita'
+
+**Due meta' del periodo** (`--halves`):
+
+| Config | Meta' | Trade | E [bps] | Win % |
+|---|---|---:|---:|---:|
+| 15m sep30 | H1 | 47 | +111,79 | 57,4 |
+| 15m sep30 | H2 | 32 | -74,04 | 28,1 |
+| 60m sep30 | H1 | 57 | +23,66 | 38,6 |
+| 60m sep30 | H2 | 52 | +30,54 | 44,2 |
+
+Il 15m si ribalta da H1 a H2 (instabile); il **60m resta positivo in entrambe**.
+
+**Sensibilita' della soglia a 60m**:
+
+| Soglia [bps] | Trade | E [bps] | Win % |
+|---:|---:|---:|---:|
+| 10 | 811 | -22,21 | 35,5 |
+| 20 | 302 | -8,21 | 36,4 |
+| 25 | 172 | +13,48 | 39,0 |
+| 30 | 109 | +28,88 | 41,3 |
+| 35 | 78 | +45,31 | 43,6 |
+| 40 | 49 | +77,51 | 46,9 |
+| 50 | 25 | +148,02 | 56,0 |
+| 60 | 8 | -67,70 | 37,5 |
+
+Crescita monotona fino a 50 bps e poi crollo con 8 trade: tipico effetto "pochi trade,
+grande varianza". Configurazione scelta: **B-60m = EMA 5/13 su close 60m, soglia 30 bps**,
+SL 1,8 ATR, TP 3,5 ATR, EOD.
+
+### 10.4 Correzione: 2 trade fittizi nel run concatenato
+
+Il run con i 4 mesi in un'unica serie dava **109 trade, E +28,88, somma +31,5%**; rifacendo
+il test **un mese per volta** (EMA che riparte da zero) si ottengono **107 trade,
+E +18,86, somma +20,2%**. I 2 trade in piu' nascono dal salto di prezzo tra mesi non
+consecutivi (2025-09 -> 2026-02): con le EMA "trascinate" dal mese prima il salto crea
+segnali fittizi. **Tutti i numeri seguenti usano i mesi separati.**
+
+### 10.5 Per mese e per regime (B-60m, 4 mesi originali)
+
+| Mese | Dir | Vol | Eff | Trade | E [bps] | Win % |
+|---|---|---|---:|---:|---:|---:|
+| 2025-09 | rialzo | bassa | rumoroso | 15 | +22,29 | 40,0 |
+| 2026-02 | ribasso | alta | rumoroso | 39 | +2,95 | 35,9 |
+| 2026-08 | rialzo | bassa | efficiente | 25 | +33,71 | 44,0 |
+| 2026-11 | ribasso | alta | efficiente | 28 | +25,91 | 46,4 |
+
+Regime letto su BTC/USDT 60m: direzione = rendimento mensile (>= +5% rialzo, <= -5%
+ribasso), efficienza = |rendimento| / somma dei movimenti (>= 0,10 efficiente),
+volatilita' = dev. std dei rendimenti orari (soglia = mediana dei 4 mesi, 0,50%).
+
+| Raggruppamento | Trade | E [bps] | Win % |
+|---|---:|---:|---:|
+| rialzo | 40 | +29,4 | 42,5 |
+| ribasso | 67 | +12,5 | 40,3 |
+| efficiente | 53 | +29,6 | 45,3 |
+| rumoroso | 54 | +8,3 | 37,0 |
+
+Positivo in tutti i 4 mesi e in tutti i regimi, ma con 15-39 trade al mese il campione
+e' minuscolo.
+
+### 10.6 Portafoglio: 100 EUR unici, sovrapposizione dei segnali
+
+`portfolio_sim.py` ordina i trade per orario, tiene conto delle posizioni ancora aperte e
+salta il segnale se sono gia' aperte `max_open` posizioni; ogni posizione vale
+`equity / max_open`, con un unico capitale di 100 EUR. Senza limite le posizioni
+simultanee arrivano a **7 (media 1,85)**.
+
+| Max posizioni | Eseguiti | Saltati | Equity fine | Ritorno % | MaxDD % |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 48 | 59 | 119,28 | +19,28 | 19,24 |
+| 2 (config bot) | 73 | 34 | 105,56 | +5,56 | 14,08 |
+| 3 | 87 | 20 | 108,51 | +8,51 | 9,92 |
+| 5 | 102 | 5 | 104,47 | +4,47 | 7,63 |
+| 17 (nessun limite) | 107 | 0 | 101,14 | +1,14 | 2,59 |
+
+Il limite 1 vince perche' prende i primi 48 segnali in ordine di tempo (selezione
+arbitraria, DD 19%). Con il limite 2 del bot: **+5,6% in 4 mesi**, lordo.
+
+Capitale diviso per 20 (5 EUR a posizione, limite 20), mese per mese:
+
+| Mese | Equity fine | Ritorno % | MaxDD % |
+|---|---:|---:|---:|
+| 2025-09 | 100,17 | +0,17 | 0,3 |
+| 2026-02 | 100,03 | +0,03 | 1,9 |
+| 2026-08 | 100,42 | +0,42 | 1,1 |
+| 2026-11 | 100,36 | +0,36 | 0,7 |
+
+Con 20 slot ogni trade pesa 1/20 del capitale: **+0,98% in 4 mesi**.
+
+### 10.7 Verifica fuori campione — 4 mesi con gli stessi regimi
+
+**Selezione**: screening di 95 mesi di candele 1h di BTC/USDT (Binance Vision, 2019-01 ->
+2026-11, esclusi i 4 mesi originali e il mese in corso) con le stesse soglie (direzione 5%,
+efficienza 0,10, volatilita' 0,50%); per ciascuno dei 4 profili si prende il mese piu'
+vicino per rendimento, efficienza e volatilita' (distanza normalizzata):
+
+| Profilo | Originale | Nuovo (scelto) | Rend. | Eff | Vol |
+|---|---|---|---:|---:|---:|
+| rialzo, vol bassa, rumoroso | 2025-09 | **2025-07** | +7,8% | 0,042 | 0,331 |
+| ribasso, vol alta, rumoroso | 2026-02 | **2024-04** | -14,7% | 0,054 | 0,630 |
+| rialzo, vol bassa, efficiente | 2026-08 | **2023-10** | +28,3% | 0,128 | 0,444 |
+| ribasso, vol alta, efficiente | 2026-11 | **2022-06** | -37,6% | 0,110 | 0,989 |
+
+Dati scaricati: **67 file 1m** (4 mesi x 17 coppie; 2022-06 senza APT, non ancora quotata:
+16 coppie). 2022-06 e' l'unico candidato del suo profilo ed e' il mese del crollo
+Terra/Luna: piu' estremo dell'originale.
+
+**Risultato** (stesso test, mesi separati, 100 EUR per mese, limite 20):
+
+| Mese | Trade | E [bps] | Win % | Equity fine | Ritorno % | MaxDD % |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025-07 | 40 | -58,68 | 32,5 | 98,82 | -1,18 | 1,5 |
+| 2024-04 | 58 | +98,16 | 50,0 | 102,86 | +2,86 | 1,4 |
+| 2023-10 | 36 | -82,12 | 33,3 | 98,52 | -1,48 | 1,9 |
+| 2022-06 | 79 | -31,56 | 34,2 | 98,73 | -1,27 | 2,3 |
+| **Totale (mesi concatenati)** | **213** | **-9,87** | **38,0** | **98,88** | **-1,12** | **3,79** |
+
+| Regime | Trade | E [bps] | Win % |
+|---|---:|---:|---:|
+| rialzo | 76 | -69,79 | 32,9 |
+| ribasso | 137 | +23,36 | 40,9 |
+| efficiente | 115 | -47,39 | 33,9 |
+| rumoroso | 98 | +34,15 | 42,9 |
+
+Con gli altri limiti: max 1 -> +19,54% (DD 27,3) · max 2 -> -5,53% · max 3 -> -6,40% ·
+max 5 -> -4,79% · max 20 -> -1,12%.
+
+**Verdetto**: tre mesi su quattro in perdita, totale **-1,12% lordo** contro +0,98% dei
+mesi originali; con il limite 2 del bot **-5,53%** contro +5,56%. **L'edge non si conferma
+fuori campione**: stessa tipologia di mercato, risultato che si inverte. I 107 trade
+originali erano rumore: troppo pochi per distinguere 20 bps di vantaggio da zero.
+
+### 10.8 Conclusione aggiornata
+
+- EMACrossover B a 1m perde quanto i costi (sezione 5.2). Alzando soglia a 30 bps e
+  timeframe a 60m la expectancy passa a +18,9 bps per trade sui 4 mesi, ma **non tiene**
+  sui 4 mesi con gli stessi regimi: -9,9 bps.
+- **Non c'e' un vantaggio dimostrato**: 320 trade in totale (107 originali + 213 fuori
+  campione) e un risultato che dipende dalla soglia (sep50 +148 bps con 25 trade).
+- Il bot resta sulla configurazione originale; non va in live con questa strategia.
+
+Prossimi passi:
+- test su tutti i 95 mesi, un mese per volta, per misurare la distribuzione della E;
+- walk-forward: scegliere la soglia su un periodo e verificarla sul successivo;
+- allargare il campione di coppie.
+
+### 10.9 Riproducibilita' (sezione 10)
+
+```
+cd C:\Users\matti\projects\cryptotraderjules
+# un mese, B-60m sep30 (scrittura reports/eval_p1_month_<MESE>.json)
+python scripts/eval_p1_candles.py --months 2025-09 --tf 60 --sep 30 --workers 17 --out reports/eval_p1_month_2025-09.json
+# regime e risultato per mese
+python scripts/regime_breakdown.py --months 2025-09,2026-02,2026-08,2026-11 --out reports/regime_breakdown_60m_sep30.json
+# portafoglio (limiti a confronto) e ripartizione mensile
+python scripts/portfolio_sim.py --months 2025-09,2026-02,2026-08,2026-11 --tf 60 --sep 30 --capital 100 --limit 1,2,3,5,20 --out reports/portfolio_sim.json
+python scripts/monthly_portfolio_breakdown.py --months 2025-09,2026-02,2026-08,2026-11 --max-open 20 --out reports/monthly_portfolio_breakdown.json
+```
+
+Dati di questa sezione: i 67 zip in `data/market/1m/<COPPIA>/` (mesi 2025-07, 2024-04,
+2023-10, 2022-06) sono esclusi da Git come il resto di `data/market/`.
+

@@ -1,0 +1,352 @@
+{
+ "params": {
+  "months": [
+   "2026-08"
+  ],
+  "timeframe_min": 60,
+  "seps": [
+   "30"
+  ],
+  "fee": "0.0010",
+  "slip": "2"
+ },
+ "runs": {
+  "candle60m|0.0010|2|30": {
+   "APTUSDT": {
+    "symbol": "APTUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.9,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 3,
+      "expectancy_bps": 436.4915092872796,
+      "win_rate": 100.0,
+      "profit_factor": 1309.4745278618386,
+      "max_dd_bps": 0.0,
+      "sharpe": 3.2594555717248155,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "BCHUSDT": {
+    "symbol": "BCHUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 2,
+      "expectancy_bps": 113.91033679391573,
+      "win_rate": 50.0,
+      "profit_factor": 2.1995393450272887,
+      "max_dd_bps": 189.92346898187716,
+      "sharpe": 0.5302028284084946,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "DOTUSDT": {
+    "symbol": "DOTUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 2,
+      "expectancy_bps": -242.32629746476786,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 484.6525949295357,
+      "sharpe": -31.67991687935286,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "ATOMUSDT": {
+    "symbol": "ATOMUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 1,
+      "expectancy_bps": -273.16610274465785,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 273.16610274465785,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "LINKUSDT": {
+    "symbol": "LINKUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 0,
+      "expectancy_bps": 0,
+      "win_rate": 0,
+      "profit_factor": 0,
+      "max_dd_bps": 0,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "AVAXUSDT": {
+    "symbol": "AVAXUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 3,
+      "expectancy_bps": 7.8278174058853365,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 1.0426092132953102,
+      "max_dd_bps": 327.5664130689702,
+      "sharpe": 0.03364108041368492,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "ADAUSDT": {
+    "symbol": "ADAUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.9,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 3,
+      "expectancy_bps": 198.32116670429977,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 2.688023760239758,
+      "max_dd_bps": 352.46156726395475,
+      "sharpe": 0.8791194853932784,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "DOGEUSDT": {
+    "symbol": "DOGEUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.9,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 1,
+      "expectancy_bps": -202.15144236822255,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 202.15144236822255,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "NEARUSDT": {
+    "symbol": "NEARUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 3,
+      "expectancy_bps": 143.51438392833512,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 2.5570409612717557,
+      "max_dd_bps": 276.51369648833617,
+      "sharpe": 0.8117966948652525,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "LTCUSDT": {
+    "symbol": "LTCUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 2,
+      "expectancy_bps": -259.96417882246845,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 519.9283576449369,
+      "sharpe": -179.68899352170376,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "TRXUSDT": {
+    "symbol": "TRXUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.7,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 0,
+      "expectancy_bps": 0,
+      "win_rate": 0,
+      "profit_factor": 0,
+      "max_dd_bps": 0,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "BTCUSDT": {
+    "symbol": "BTCUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.9,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 0,
+      "expectancy_bps": 0,
+      "win_rate": 0,
+      "profit_factor": 0,
+      "max_dd_bps": 0,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "SOLUSDT": {
+    "symbol": "SOLUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.8,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 1,
+      "expectancy_bps": -309.8764708227217,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 309.8764708227217,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "ETHUSDT": {
+    "symbol": "ETHUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.9,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 0,
+      "expectancy_bps": 0,
+      "win_rate": 0,
+      "profit_factor": 0,
+      "max_dd_bps": 0,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "UNIUSDT": {
+    "symbol": "UNIUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.7,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 3,
+      "expectancy_bps": 77.98683678544604,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 2.00753711512631,
+      "max_dd_bps": 232.2103144825664,
+      "sharpe": 0.6140744562522886,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "XLMUSDT": {
+    "symbol": "XLMUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.7,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 1,
+      "expectancy_bps": -187.8297420882328,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd_bps": 187.8297420882328,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   },
+   "XRPUSDT": {
+    "symbol": "XRPUSDT",
+    "bars": 744,
+    "files": 1,
+    "seconds": 3.7,
+    "results": [
+     {
+      "name": "EMA_CANDLE_60_sep30",
+      "trades": 0,
+      "expectancy_bps": 0,
+      "win_rate": 0,
+      "profit_factor": 0,
+      "max_dd_bps": 0,
+      "sharpe": 0.0,
+      "key": "EMA_CANDLE_60_sep30",
+      "variant": "candle60m/sep30"
+     }
+    ]
+   }
+  }
+ },
+ "aggregate": {
+  "candle60m|0.0010|2|30": [
+   {
+    "key": "EMA_CANDLE_60_sep30",
+    "trades": 25,
+    "expectancy_bps": 33.71,
+    "win_rate": 44.0,
+    "profit_factor": 77.65,
+    "max_dd_bps": 3356.2801708840125
+   }
+  ]
+ }
+}

@@ -1,0 +1,657 @@
+{
+ "params": {
+  "months": [
+   "2025-09",
+   "2026-02",
+   "2026-08",
+   "2026-11"
+  ],
+  "timeframe": "1m",
+  "seps": [
+   "15",
+   "30"
+  ],
+  "fee": "0.0010",
+  "slip": "2"
+ },
+ "runs": {
+  "1m|0.0010|2|15,30": {
+   "TRXUSDT": {
+    "symbol": "TRXUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1533.5,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 14,
+      "expectancy_bps": -14.193234441788936,
+      "win_rate": 28.57142857142857,
+      "profit_factor": 0.801627296708207,
+      "max_dd_bps": 483.15423514366694,
+      "sharpe": -0.33009710529295905,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 4,
+      "gross_win": 802.9712533852894,
+      "gross_loss": 1001.6765355703345
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 5,
+      "expectancy_bps": 42.069927729659526,
+      "win_rate": 40.0,
+      "profit_factor": 1.5060169307268534,
+      "max_dd_bps": 301.5028971499714,
+      "sharpe": 0.38958012035103995,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 2,
+      "gross_win": 626.0464777760853,
+      "gross_loss": 415.6968391277877
+     }
+    ]
+   },
+   "APTUSDT": {
+    "symbol": "APTUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1541.8,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 406,
+      "expectancy_bps": -31.508974600180768,
+      "win_rate": 32.51231527093596,
+      "profit_factor": 0.523104314824094,
+      "max_dd_bps": 13096.423434310738,
+      "sharpe": -5.836294172201579,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 132,
+      "gross_win": 14032.18212922353,
+      "gross_loss": 26824.82581689692
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 40,
+      "expectancy_bps": -55.51584124747567,
+      "win_rate": 25.0,
+      "profit_factor": 0.5113618631490232,
+      "max_dd_bps": 2362.6816208275404,
+      "sharpe": -1.9994987745641088,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 10,
+      "gross_win": 2323.9024442541568,
+      "gross_loss": 4544.5360941531835
+     }
+    ]
+   },
+   "BCHUSDT": {
+    "symbol": "BCHUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1543.0,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 313,
+      "expectancy_bps": -34.3571660110053,
+      "win_rate": 31.309904153354633,
+      "profit_factor": 0.4924762428661582,
+      "max_dd_bps": 11117.172115420173,
+      "sharpe": -5.564489883860521,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 98,
+      "gross_win": 10434.954974563245,
+      "gross_loss": 21188.74793600792
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 48,
+      "expectancy_bps": -46.36201354844596,
+      "win_rate": 27.083333333333332,
+      "profit_factor": 0.5910382665659407,
+      "max_dd_bps": 2916.891149184709,
+      "sharpe": -1.601868849206734,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 13,
+      "gross_win": 3216.1511709670112,
+      "gross_loss": 5441.527821292419
+     }
+    ]
+   },
+   "ETHUSDT": {
+    "symbol": "ETHUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1545.9,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 281,
+      "expectancy_bps": -17.56092549847021,
+      "win_rate": 39.50177935943061,
+      "profit_factor": 0.7064748184037323,
+      "max_dd_bps": 6156.658215433369,
+      "sharpe": -2.5356662442176185,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 111,
+      "gross_win": 11876.953096163814,
+      "gross_loss": 16811.57316123395
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 42,
+      "expectancy_bps": -52.013612109952774,
+      "win_rate": 30.952380952380953,
+      "profit_factor": 0.528897396811907,
+      "max_dd_bps": 2184.5717086180166,
+      "sharpe": -1.9979510149781003,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 13,
+      "gross_win": 2452.574623909893,
+      "gross_loss": 4637.146332527909
+     }
+    ]
+   },
+   "ATOMUSDT": {
+    "symbol": "ATOMUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1549.1,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 265,
+      "expectancy_bps": -35.309305536487074,
+      "win_rate": 29.81132075471698,
+      "profit_factor": 0.4608631170487586,
+      "max_dd_bps": 9356.965967169072,
+      "sharpe": -5.737125473921808,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 79,
+      "gross_win": 7998.489137198735,
+      "gross_loss": 17355.455104367808
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 28,
+      "expectancy_bps": -15.551310089601758,
+      "win_rate": 35.714285714285715,
+      "profit_factor": 0.846885502513798,
+      "max_dd_bps": 1189.6311536697474,
+      "sharpe": -0.38636689413395664,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 10,
+      "gross_win": 2408.42650260913,
+      "gross_loss": 2843.8631851179794
+     }
+    ]
+   },
+   "LTCUSDT": {
+    "symbol": "LTCUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1549.3,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 204,
+      "expectancy_bps": -34.98536647678438,
+      "win_rate": 30.88235294117647,
+      "profit_factor": 0.46389270597393006,
+      "max_dd_bps": 7137.014761264014,
+      "sharpe": -5.193296019137168,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 63,
+      "gross_win": 6175.646418303809,
+      "gross_loss": 13312.661179567824
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 19,
+      "expectancy_bps": -48.453575464601684,
+      "win_rate": 31.57894736842105,
+      "profit_factor": 0.5893912015430219,
+      "max_dd_bps": 1474.7238172244147,
+      "sharpe": -1.0736055072908226,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 6,
+      "gross_win": 1321.4624533610822,
+      "gross_loss": 2242.080387188514
+     }
+    ]
+   },
+   "AVAXUSDT": {
+    "symbol": "AVAXUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1549.9,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 366,
+      "expectancy_bps": -25.564681589284465,
+      "win_rate": 33.60655737704918,
+      "profit_factor": 0.5917463301543259,
+      "max_dd_bps": 10219.938253196648,
+      "sharpe": -4.36104010892537,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 123,
+      "gross_win": 13562.100214539118,
+      "gross_loss": 22918.773676217235
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 46,
+      "expectancy_bps": -25.229856296853438,
+      "win_rate": 39.130434782608695,
+      "profit_factor": 0.7436667777950452,
+      "max_dd_bps": 1949.3771764974222,
+      "sharpe": -0.9589500024998442,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 18,
+      "gross_win": 3367.0230712018747,
+      "gross_loss": 4527.596460857133
+     }
+    ]
+   },
+   "SOLUSDT": {
+    "symbol": "SOLUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1551.2,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 314,
+      "expectancy_bps": -22.775752193259397,
+      "win_rate": 35.98726114649681,
+      "profit_factor": 0.6274027273169793,
+      "max_dd_bps": 7511.900665291586,
+      "sharpe": -3.6125204566931504,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 113,
+      "gross_win": 12042.290720790097,
+      "gross_loss": 19193.876909473547
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 37,
+      "expectancy_bps": -52.16852803876076,
+      "win_rate": 35.13513513513514,
+      "profit_factor": 0.5495102875130673,
+      "max_dd_bps": 2246.6718354787754,
+      "sharpe": -1.7402565240910486,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 13,
+      "gross_win": 2354.5138895355926,
+      "gross_loss": 4284.749426969741
+     }
+    ]
+   },
+   "ADAUSDT": {
+    "symbol": "ADAUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1552.6,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 365,
+      "expectancy_bps": -28.697195770224788,
+      "win_rate": 34.52054794520548,
+      "profit_factor": 0.5444710138266475,
+      "max_dd_bps": 10790.388836575978,
+      "sharpe": -5.234578340390878,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 126,
+      "gross_win": 12519.617825600373,
+      "gross_loss": 22994.094281732425
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 43,
+      "expectancy_bps": -52.087060660999995,
+      "win_rate": 27.906976744186046,
+      "profit_factor": 0.4943185367520865,
+      "max_dd_bps": 2410.650116951893,
+      "sharpe": -2.2486428392863793,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 12,
+      "gross_win": 2189.4154001700267,
+      "gross_loss": 4429.159008593027
+     }
+    ]
+   },
+   "DOGEUSDT": {
+    "symbol": "DOGEUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1552.9,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 359,
+      "expectancy_bps": -24.801917508721104,
+      "win_rate": 35.37604456824512,
+      "profit_factor": 0.6101275518348768,
+      "max_dd_bps": 9100.76259649668,
+      "sharpe": -3.939542678790796,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 127,
+      "gross_win": 13934.063943485235,
+      "gross_loss": 22837.952329116113
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 40,
+      "expectancy_bps": -33.68109570573464,
+      "win_rate": 35.0,
+      "profit_factor": 0.706597345158366,
+      "max_dd_bps": 1912.6366390272196,
+      "sharpe": -0.9403545716736447,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 14,
+      "gross_win": 3244.547711477607,
+      "gross_loss": 4591.791539706993
+     }
+    ]
+   },
+   "NEARUSDT": {
+    "symbol": "NEARUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1553.8,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 513,
+      "expectancy_bps": -24.21018322538486,
+      "win_rate": 35.08771929824561,
+      "profit_factor": 0.6017078549513591,
+      "max_dd_bps": 12498.824936022922,
+      "sharpe": -5.117770661285035,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 180,
+      "gross_win": 18762.87480830195,
+      "gross_loss": 31182.698802924384
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 54,
+      "expectancy_bps": -27.66401238385174,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 0.7191949568076994,
+      "max_dd_bps": 2061.613544031291,
+      "sharpe": -1.136903417358453,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 18,
+      "gross_win": 3826.050166794801,
+      "gross_loss": 5319.906835522795
+     }
+    ]
+   },
+   "UNIUSDT": {
+    "symbol": "UNIUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1554.1,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 547,
+      "expectancy_bps": -29.98103334980398,
+      "win_rate": 30.712979890310788,
+      "profit_factor": 0.5452724193257632,
+      "max_dd_bps": 16877.45225478717,
+      "sharpe": -6.09509557773849,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 168,
+      "gross_win": 19665.09996747761,
+      "gross_loss": 36064.7252098204
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 69,
+      "expectancy_bps": -21.076478091579542,
+      "win_rate": 36.231884057971016,
+      "profit_factor": 0.7886080458300152,
+      "max_dd_bps": 2451.018184236085,
+      "sharpe": -0.9078984748742982,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 25,
+      "gross_win": 5425.251582335944,
+      "gross_loss": 6879.528570654932
+     }
+    ]
+   },
+   "XLMUSDT": {
+    "symbol": "XLMUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1554.6,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 261,
+      "expectancy_bps": -19.558922257582463,
+      "win_rate": 36.39846743295019,
+      "profit_factor": 0.6812895435905502,
+      "max_dd_bps": 5410.792457868723,
+      "sharpe": -2.5733465384560774,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 95,
+      "gross_win": 10912.414123707553,
+      "gross_loss": 16017.292832936579
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 31,
+      "expectancy_bps": -87.72962025676273,
+      "win_rate": 19.35483870967742,
+      "profit_factor": 0.32463582494412335,
+      "max_dd_bps": 2774.45175596509,
+      "sharpe": -2.9524955608450245,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 6,
+      "gross_win": 1307.2732306147395,
+      "gross_loss": 4026.8914585743846
+     }
+    ]
+   },
+   "DOTUSDT": {
+    "symbol": "DOTUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1555.3,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 403,
+      "expectancy_bps": -32.37482108387881,
+      "win_rate": 32.00992555831266,
+      "profit_factor": 0.5058975329732924,
+      "max_dd_bps": 13871.107510891681,
+      "sharpe": -6.251656291042199,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 129,
+      "gross_win": 13358.508231670085,
+      "gross_loss": 26405.56112847325
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 42,
+      "expectancy_bps": -68.53263339144436,
+      "win_rate": 23.809523809523807,
+      "profit_factor": 0.4203190047514297,
+      "max_dd_bps": 2914.249780809544,
+      "sharpe": -2.753544998231271,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 10,
+      "gross_win": 2087.0683649113766,
+      "gross_loss": 4965.438967352041
+     }
+    ]
+   },
+   "LINKUSDT": {
+    "symbol": "LINKUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1556.8,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 309,
+      "expectancy_bps": -30.65487232929698,
+      "win_rate": 32.68608414239482,
+      "profit_factor": 0.5243703414127636,
+      "max_dd_bps": 9738.16605843134,
+      "sharpe": -5.180352375277644,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 101,
+      "gross_win": 10443.045810811082,
+      "gross_loss": 19915.401360563847
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 42,
+      "expectancy_bps": -58.88054081072695,
+      "win_rate": 28.57142857142857,
+      "profit_factor": 0.5191521590687498,
+      "max_dd_bps": 2914.8170785769203,
+      "sharpe": -1.8284653208069284,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 12,
+      "gross_win": 2669.9804097125816,
+      "gross_loss": 5142.963123763113
+     }
+    ]
+   },
+   "BTCUSDT": {
+    "symbol": "BTCUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1559.9,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 118,
+      "expectancy_bps": -10.087052713173131,
+      "win_rate": 42.3728813559322,
+      "profit_factor": 0.8003131407702645,
+      "max_dd_bps": 1557.242683265799,
+      "sharpe": -1.1563727360488265,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 50,
+      "gross_win": 4770.4215618287235,
+      "gross_loss": 5960.693781983154
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 8,
+      "expectancy_bps": 74.49678891707218,
+      "win_rate": 62.5,
+      "profit_factor": 2.534644760375732,
+      "max_dd_bps": 263.64576533109533,
+      "sharpe": 1.3273483130428427,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 5,
+      "gross_win": 984.3210654027516,
+      "gross_loss": 388.34675406617436
+     }
+    ]
+   },
+   "XRPUSDT": {
+    "symbol": "XRPUSDT",
+    "bars": 171360,
+    "files": 4,
+    "seconds": 1563.9,
+    "results": [
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 357,
+      "expectancy_bps": -25.36576894574795,
+      "win_rate": 35.01400560224089,
+      "profit_factor": 0.5954151036571027,
+      "max_dd_bps": 9321.299997795177,
+      "sharpe": -4.468142159020702,
+      "key": "EMA_B_1m_sep15",
+      "variant": "B",
+      "wins": 125,
+      "gross_win": 13326.816852338981,
+      "gross_loss": 22382.396365971
+     },
+     {
+      "name": "EMACrossoverStrategy",
+      "trades": 44,
+      "expectancy_bps": -8.781066379028903,
+      "win_rate": 38.63636363636363,
+      "profit_factor": 0.907499525584784,
+      "max_dd_bps": 1495.1023822722996,
+      "sharpe": -0.29935703639876793,
+      "key": "EMA_B_1m_sep30",
+      "variant": "B",
+      "wins": 17,
+      "gross_win": 3790.551339686981,
+      "gross_loss": 4176.918260364253
+     }
+    ]
+   }
+  }
+ },
+ "aggregate": {
+  "1m|0.0010|2|15,30": [
+   {
+    "key": "EMA_B_1m_sep15",
+    "name": "EMACrossoverStrategy B",
+    "trades": 5395,
+    "expectancy_bps": -27.38646067534151,
+    "win_rate": 33.809082483781275,
+    "profit_factor": 0.5684474601745285,
+    "sharpe": 0.0,
+    "max_dd_bps": 16877.45225478717
+   },
+   {
+    "key": "EMA_B_1m_sep30",
+    "name": "EMACrossoverStrategy B",
+    "trades": 638,
+    "expectancy_bps": -39.59808959421746,
+    "win_rate": 31.974921630094045,
+    "profit_factor": 0.6331068371863642,
+    "sharpe": 0.0,
+    "max_dd_bps": 2916.891149184709
+   }
+  ]
+ }
+}

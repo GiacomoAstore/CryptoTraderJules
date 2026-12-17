@@ -1,0 +1,82 @@
+{
+ "params": {
+  "capital": 100.0,
+  "max_open": 20,
+  "sim": "C:\\Users\\matti\\projects\\cryptotraderjules\\reports\\portfolio_sim.json",
+  "regime": "C:\\Users\\matti\\projects\\cryptotraderjules\\reports\\regime_breakdown_60m_sep30.json"
+ },
+ "months": [
+  {
+   "month": "2025-09",
+   "dir": "rialzo",
+   "vol": "vol_bassa",
+   "eff": "rumoroso",
+   "btc_ret": 5.383877658565406,
+   "btc_er": 0.036795787722982795,
+   "btc_vol": 0.2993919843904467,
+   "max_open": 20,
+   "taken": 15,
+   "skipped": 0,
+   "final_equity": 100.17,
+   "pnl_eur": 0.17,
+   "ret_pct": 0.17,
+   "max_dd_pct": 0.35,
+   "pnl_bps_sum": 334.3,
+   "win_rate": 40.0
+  },
+  {
+   "month": "2026-02",
+   "dir": "ribasso",
+   "vol": "vol_alta",
+   "eff": "rumoroso",
+   "btc_ret": -15.118758880443428,
+   "btc_er": 0.05274423864791032,
+   "btc_vol": 0.6956976783027861,
+   "max_open": 20,
+   "taken": 39,
+   "skipped": 0,
+   "final_equity": 100.03,
+   "pnl_eur": 0.03,
+   "ret_pct": 0.03,
+   "max_dd_pct": 1.86,
+   "pnl_bps_sum": 115.0,
+   "win_rate": 35.9
+  },
+  {
+   "month": "2026-08",
+   "dir": "rialzo",
+   "vol": "vol_bassa",
+   "eff": "efficiente",
+   "btc_ret": 24.855059764361776,
+   "btc_er": 0.12704434347276813,
+   "btc_vol": 0.39681030319625615,
+   "max_open": 20,
+   "taken": 25,
+   "skipped": 0,
+   "final_equity": 100.42,
+   "pnl_eur": 0.42,
+   "ret_pct": 0.42,
+   "max_dd_pct": 1.11,
+   "pnl_bps_sum": 842.6,
+   "win_rate": 44.0
+  },
+  {
+   "month": "2026-11",
+   "dir": "ribasso",
+   "vol": "vol_alta",
+   "eff": "efficiente",
+   "btc_ret": -23.26883073470716,
+   "btc_er": 0.10139013968251238,
+   "btc_vol": 0.6117086587031367,
+   "max_open": 20,
+   "taken": 28,
+   "skipped": 0,
+   "final_equity": 100.36,
+   "pnl_eur": 0.36,
+   "ret_pct": 0.36,
+   "max_dd_pct": 0.67,
+   "pnl_bps_sum": 725.5,
+   "win_rate": 46.4
+  }
+ ]
+}

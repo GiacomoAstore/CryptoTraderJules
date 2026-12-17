@@ -1,0 +1,80 @@
+=== eval_p1_candles  EMA su close candele 15m  sep=['5', '15', '30']  fee=0.0010/lato  slip=2bps  coppie=17  da fare=17 ===
+[TRXUSDT] 11424 candele 15m, 266.1s
+  EMA_CANDLE_15_sep5             27   -24.14   25.9   0.50   -1.56    891.1
+  EMA_CANDLE_15_sep15             1   181.68  100.0 181.68    0.00      0.0
+  EMA_CANDLE_15_sep30             0     0.00    0.0   0.00    0.00      0.0
+[ATOMUSDT] 11424 candele 15m, 266.8s
+  EMA_CANDLE_15_sep5            231   -23.31   34.2   0.68   -2.50   5751.5
+  EMA_CANDLE_15_sep15            36     0.45   41.7   1.00    0.01   1020.1
+  EMA_CANDLE_15_sep30             4    92.88   50.0   1.92    0.63    402.6
+[XLMUSDT] 11424 candele 15m, 266.3s
+  EMA_CANDLE_15_sep5            209   -46.43   26.3   0.44   -5.21   9703.0
+  EMA_CANDLE_15_sep15            27   -67.86   29.6   0.49   -1.73   1928.5
+  EMA_CANDLE_15_sep30             3  -104.33   33.3   0.51   -0.59    638.0
+[APTUSDT] 11424 candele 15m, 267.4s
+  EMA_CANDLE_15_sep5            261   -18.21   37.5   0.77   -1.84   5989.3
+  EMA_CANDLE_15_sep15            52    17.19   48.1   1.18    0.55   1460.6
+  EMA_CANDLE_15_sep30             7  -211.06   14.3   0.15   -2.71   1477.4
+[ETHUSDT] 11424 candele 15m, 267.2s
+  EMA_CANDLE_15_sep5            155   -24.05   34.8   0.70   -1.91   4793.9
+  EMA_CANDLE_15_sep15            30   -28.63   33.3   0.74   -0.75   2074.7
+  EMA_CANDLE_15_sep30             3    45.41   33.3   1.37    0.24    192.2
+[NEARUSDT] 11424 candele 15m, 267.1s
+  EMA_CANDLE_15_sep5            291   -25.20   34.4   0.71   -2.47   7334.7
+  EMA_CANDLE_15_sep15            63   -27.76   34.9   0.77   -0.94   2723.1
+  EMA_CANDLE_15_sep30             9    23.85   44.4   1.20    0.26    617.6
+[ADAUSDT] 11424 candele 15m, 267.7s
+  EMA_CANDLE_15_sep5            215   -25.96   32.6   0.67   -2.53   5581.7
+  EMA_CANDLE_15_sep15            30   -29.53   36.7   0.74   -0.76   1060.0
+  EMA_CANDLE_15_sep30             5   -20.58   40.0   0.88   -0.14    475.8
+[UNIUSDT] 11424 candele 15m, 267.0s
+  EMA_CANDLE_15_sep5            269   -18.79   34.9   0.78   -1.72   6648.7
+  EMA_CANDLE_15_sep15            57    61.61   50.9   1.75    1.87   1010.7
+  EMA_CANDLE_15_sep30            10   254.94   70.0   5.42    2.56    343.7
+[DOGEUSDT] 11424 candele 15m, 267.6s
+  EMA_CANDLE_15_sep5            185   -14.97   34.1   0.82   -1.14   4774.9
+  EMA_CANDLE_15_sep15            39    -0.87   35.9   0.99   -0.02   2122.1
+  EMA_CANDLE_15_sep30             5    -5.98   40.0   0.95   -0.05    644.1
+[DOTUSDT] 11424 candele 15m, 267.7s
+  EMA_CANDLE_15_sep5            221   -21.79   36.2   0.71   -2.07   5520.8
+  EMA_CANDLE_15_sep15            34    11.70   38.2   1.11    0.27   1496.5
+  EMA_CANDLE_15_sep30             6    39.59   33.3   1.26    0.24    666.7
+[BTCUSDT] 11424 candele 15m, 267.9s
+  EMA_CANDLE_15_sep5             88    -7.23   35.2   0.88   -0.51   1735.2
+  EMA_CANDLE_15_sep15            15    49.75   60.0   1.72    0.97    826.7
+  EMA_CANDLE_15_sep30             2   -55.98   50.0   0.69   -0.26    363.7
+[AVAXUSDT] 11424 candele 15m, 268.0s
+  EMA_CANDLE_15_sep5            205   -20.25   37.1   0.74   -1.88   5821.4
+  EMA_CANDLE_15_sep15            46   -13.33   32.6   0.88   -0.40   2124.9
+  EMA_CANDLE_15_sep30             4   204.31   75.0   6.27    1.79    155.1
+[BCHUSDT] 11424 candele 15m, 268.1s
+  EMA_CANDLE_15_sep5            160   -20.86   33.1   0.73   -1.65   4292.6
+  EMA_CANDLE_15_sep15            28   -16.20   35.7   0.85   -0.36    728.3
+  EMA_CANDLE_15_sep30             5    31.81   40.0   1.21    0.19    558.4
+[XRPUSDT] 11424 candele 15m, 267.5s
+  EMA_CANDLE_15_sep5            179   -27.57   30.2   0.67   -2.21   5497.0
+  EMA_CANDLE_15_sep15            33    24.58   42.4   1.23    0.54    981.6
+  EMA_CANDLE_15_sep30             6   -19.04   33.3   0.87   -0.16    677.8
+[SOLUSDT] 11424 candele 15m, 268.2s
+  EMA_CANDLE_15_sep5            185   -26.87   33.0   0.67   -2.30   5419.9
+  EMA_CANDLE_15_sep15            47   -14.81   34.0   0.86   -0.44    994.0
+  EMA_CANDLE_15_sep30             3    67.65   66.7   1.66    0.44    309.5
+[LTCUSDT] 11424 candele 15m, 268.3s
+  EMA_CANDLE_15_sep5            155   -11.84   37.4   0.81   -1.13   2933.6
+  EMA_CANDLE_15_sep15            13   -11.45   46.2   0.89   -0.20    982.1
+  EMA_CANDLE_15_sep30             3   134.64   66.7   3.04    0.98    197.9
+[LINKUSDT] 11424 candele 15m, 268.4s
+  EMA_CANDLE_15_sep5            196   -24.87   36.7   0.68   -2.29   5897.8
+  EMA_CANDLE_15_sep15            43     0.57   37.2   1.01    0.02   1712.9
+  EMA_CANDLE_15_sep30             4   -14.53   50.0   0.92   -0.09    696.4
+
+tempo: 270.3s
+
+=== AGGREGATO candele 15m sep=['5', '15', '30'] fee=0.0010 ===
+Chiave                     Trades   E[bps]    Win%     PF    MaxDD
+--------------------------------------------------------------------------------
+EMA_CANDLE_15_sep5           3232   -23.06    34.2   0.70  88586.9
+EMA_CANDLE_15_sep15           594    -1.16    39.4  11.64  23247.1
+EMA_CANDLE_15_sep30            79    36.52    45.6   1.67   8417.0
+
+scritto C:\Users\matti\projects\cryptotraderjules\reports\eval_p1_candles.json

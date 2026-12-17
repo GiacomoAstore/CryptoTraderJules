@@ -246,7 +246,7 @@ def main() -> None:
     ap.add_argument("--symbols", default="all", help="'all' oppure elenco separato da virgole")
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--fee", default="0.0012", help="commissione per lato (0.0012 = taker Crypto.com)")
+    ap.add_argument("--fee", default="0.0010", help="commissione per lato (0.0010 = taker spot OKX Europe; Crypto.com 0.0012)")
     ap.add_argument("--slip", default="2", help="slippage in bps per lato")
     ap.add_argument("--max-bars", type=int, default=0)
     ap.add_argument("--out", default=str(ROOT / "reports" / "eval_story_results.json"))

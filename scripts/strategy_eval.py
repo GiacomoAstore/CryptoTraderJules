@@ -80,20 +80,16 @@ def fetch_klines(symbol: str, interval: str, limit: int) -> list[dict]:
             symbol_upper = f"{symbol_upper[:-4]}_{symbol_upper[-4:]}"
 
     url = "https://api.crypto.com/exchange/v1/public/get-candlestick"
-    body = {
-        "id": 1,
-        "method": "public/get-candlestick",
-        "params": {
-            "instrument_name": symbol_upper,
-            "timeframe": interval,
-            "count": min(limit, 300)
-        },
-        "nonce": int(time.time() * 1000)
+    # GET e non POST: il 17/12/2026 le POST pubbliche su api.crypto.com rispondono 50001
+    params = {
+        "instrument_name": symbol_upper,
+        "timeframe": interval,
+        "count": min(limit, 300),
     }
 
     try:
         with httpx.Client(timeout=20) as client:
-            r = client.post(url, json=body)
+            r = client.get(url, params=params)
             if r.status_code != 200:
                 return []
             data = r.json()
