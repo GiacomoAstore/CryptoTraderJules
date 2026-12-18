@@ -634,3 +634,49 @@ minuto, primo test ~100 s, validazione ~110 s con 16 processi.  Richiede `scikit
 
 
 
+## 13. Dati di mercato in MySQL: giornaliere e minuti delle crypto nuove
+
+Il backtest della sezione 12 leggeva gli zip Binance Vision mese per mese, con le
+candele 1m sciolte in memoria.  Per aprire gli orizzonti 1g e 3g (caratteristiche
+multi-timeframe) i dati sono stati portati nel database `finance_mysql` (schema
+`FINANCE`, MySQL 8.4.13 su 127.0.0.1:3399).
+
+### 13.1 Cosa e' stato scritto
+
+| Tabella | Righe | Contenuto |
+|---|---:|---|
+| `ASSET` | 103 | anagrafica: 103 codici (prima 96); aggiunte APT, ATOM, BCH, LTC, TRX, UNI, XLM come `crypto`, `unita` USDT, `fonte` BINANCE |
+| `ASSET_VALORI` | 519.858 | giornaliere: 443.315 investing + 74.886 apifred (macro FRED, spostate dal duplicato `asset_valori` poi rimosso) + 1.657 binance |
+| `ASSET_VALORI_MINUTO` | 5.856.480 | minuti 1m Binance: 17 coppie, 8 mesi sparsi (2022-06, 2023-10, 2024-04, 2025-07, 2025-09, 2026-02, 2026-08, 2026-11), PK `(codice, data)`, FK su `ASSET` |
+
+- Le **1.657 giornaliere binance** sono ricavate dai minuti per le 7 crypto nuove:
+  apertura = primo minuto, chiusura = ultimo, massimo/minimo sul giorno, volume = somma;
+  `valore` = (chiusura/chiusura del giorno prima - 1) * 100, NULL nelle 55 righe di
+  confine fra blocchi mensili (il giorno prima non esiste).
+- I minuti sono i 135 zip Binance (`data/market/1m/<PAIR>USDT/`), prezzi troncati a 6
+  decimali e volumi a 8 (come li scrive il DB).  Ogni giorno ha 1.440 minuti, 0 giorni
+  incompleti; 347.040 righe per coppia (241 giorni), APT 303.840 (manca 2022-06).
+- Attenzione storica: gli zip 2022-06, 2023-10, 2024-04 hanno `open_time` in
+  **millisecondi**, gli altri in **microsecondi**; il caricatore converte in UTC.
+
+### 13.2 Validazione indipendente (sottoagente, sola lettura)
+
+Un sottoagente ha rifatto conteggi, struttura, controllo incrociato con gli zip e con
+le giornaliere, senza fidarsi delle dichiarazioni.  Esito: **PASS** su struttura
+(PK/FK/indici), conteggi (103 / 519.858 con le tre fonti / 5.856.480), giorni
+completi, NULL `valore` = 55, open/close dentro [minimo, massimo] = 0 violazioni,
+totali mensili di 3 coppie-mese ricalcolati dagli zip (BTC 2022-06, ATOM 2023-10,
+ETH 2026-02) coerenti fino all'ultimo decimale.
+
+Il suo unico «FAIL» (giornaliere sfasate di 1-2 ore) e' **un falso allarme**: aveva
+convertito `open_time` nell'ora locale di Roma invece che in UTC.  Controllo rifatto in
+UTC: XLM 2022-06-10 zip -> open 0,1399 / close 0,1331 / min 0,1317 / max 0,1411 / vol
+78.780.456 = riga `ASSET_VALORI`; APT 2025-07-15 zip -> 4,974 / 5,096 / 4,783 / 5,115 /
+6.880.888,44 = riga `ASSET_VALORI`.  I primi record degli zip sono le 00:00 UTC (non le
+01:00/02:00: quelle sono le 00:00 UTC lette come ora di Roma).
+
+### 13.3 Cosa serve ancora
+
+La classe di accesso (`signal_engine/market_data.py`, `MarketDataRepository`) e il
+passaggio dei lettori dagli zip al DB sono in attesa di approvazione; il piano e' nella
+conversazione del 18/12/2026.
