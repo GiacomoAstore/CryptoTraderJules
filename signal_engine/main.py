@@ -12,6 +12,7 @@ from typing import Any
 import redis.asyncio as redis
 import strategy
 from breakout_1m import Breakout1mEngine
+from candle_writer import CandleWriter
 from market_filters import FilterParams, build_snapshot, passes_market_filters
 from ml_filter import LiveMLFilter, RandomForestPredictor
 from regime_filter import EmaTrendRegime
@@ -81,6 +82,7 @@ class SignalEngine:
             "breakout_enabled": True,
         }
         self.breakout_engine: Breakout1mEngine | None = None
+        self.candle_writer = CandleWriter()
         self.ml_filter: LiveMLFilter | None = None
         self.setup_strategies()
 
@@ -255,8 +257,11 @@ class SignalEngine:
 
     def _ensure_breakout_engine(self):
         if self.breakout_engine is None:
-            self.breakout_engine = Breakout1mEngine(self.redis_client, self.breakout_config)
+            self.breakout_engine = Breakout1mEngine(
+                self.redis_client, self.breakout_config, candle_writer=self.candle_writer
+            )
         else:
+            self.breakout_engine.candle_writer = self.candle_writer
             self.breakout_engine.config = self.breakout_config
             self.breakout_engine.breakout_lookback = int(
                 self.breakout_config.get("breakout_lookback", 20)
@@ -288,6 +293,7 @@ class SignalEngine:
         self.hour_signal_count[symbol][_hour_bucket(ts_ms)] += 1
 
     async def run(self):
+        await self.candle_writer.start()
         if self.breakout_engine:
             await self.breakout_engine.initialize()
         pubsub = self.redis_client.pubsub()
@@ -458,7 +464,10 @@ async def main():
     logger.info(f"Connecting to Redis at {REDIS_HOST}:{REDIS_PORT}")
     redis_client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
     engine = SignalEngine(redis_client)
-    await engine.run()
+    try:
+        await engine.run()
+    finally:
+        await engine.candle_writer.stop()
 
 
 if __name__ == "__main__":

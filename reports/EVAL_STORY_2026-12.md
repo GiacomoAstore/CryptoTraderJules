@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -753,3 +753,76 @@ isolato, non contaminato dal codice delle funzioni, poi confronto finale.
   extra; il sottoagente ha finito il JSON in ~2 minuti e poi si e' messo a
   rifare un controllo proprio con SQL (lento e fuori scopo). Il brief deve
   chiudere con: "salva il file, non fare altri controlli, rispondi e basta".
+
+## 15. Candele 1m del motore anche su MySQL: scrittura parallela all'uscita su Redis
+
+Obiettivo: quando il motore calcola una candela 1m e la chiude (va su Redis
+`signal_engine:1m_candle_history:{SYMBOL}`), la stessa candela finisce in
+`FINANCE.ASSET_VALORI_MINUTO` **senza bloccare il motore**.  Chiave primaria
+(codice, data): un riavvio o una riscrittura aggiornano la riga, non la duplicano.
+
+### 15.1 Come e' fatto
+
+- `signal_engine/candle_writer.py` — classe `CandleWriter`: coda in memoria,
+  `enqueue(candela)` sincrono e mai bloccante (non solleva: una candela rotta non
+  ferma il motore), task di sfondo che ogni `MINUTE_DB_FLUSH_INTERVAL_SEC` (1 s)
+  svuota la coda in lotti da `MINUTE_DB_FLUSH_MAX_BATCH` (200) con un solo
+  `INSERT ... ON DUPLICATE KEY UPDATE` (codice, data, apertura, massimo, minimo,
+  chiusura, volume, fonte).  Lo scrittore gira in un thread dedicato (pymysql);
+  se il DB non risponde le righe tornano in coda e si ritenta al giro dopo; coda
+  piena a 100.000 righe = nuove scartate con errore a log.
+- Mappatura: `BTCUSDT -> BTC` (suffisso USDT via); `data` = inizio minuto UTC
+  (stessa convenzione della colonna); `fonte='cryptocom_live'`;
+  `volume` = somma delle quantita' dei tick; `volume_quote`, `numero_trade`,
+  `volume_taker_*` restano NULL (la candela del motore non li ha).  Un symbol il
+  cui codice non esiste in `ASSET` viene scartato (la FK non scatta).
+- Aggancio: `signal_engine/breakout_1m.py::_close_candle`, subito dopo
+  `_persist_history`.  `signal_engine/main.py`: il writer nasce in
+  `SignalEngine.__init__`, parte in `run()`, si ferma nel `finally` di `main()`.
+- Config: `MINUTE_DB_ENABLED` (default true), `MINUTE_DB_FONTE`,
+  `MINUTE_DB_FLUSH_INTERVAL_SEC`, `MINUTE_DB_FLUSH_MAX_BATCH`, `FINANCE_DB_DSN`.
+  `MINUTE_DB_ENABLED=false` spegne la scrittura senza toccare il resto.
+- Docker: il `FINANCE_DB_DSN` del `.env` punta a `127.0.0.1:3399` (l'host);
+  dentro il container serve `finance_mysql:3306`, sulla rete `db_default` di
+  `finance_mysql`.  Quindi: rete esterna `finance_db` (= `db_default`) sul solo
+  servizio `signal_engine` e `FINANCE_DB_DSN: ${FINANCE_DB_DSN_DOCKER:-}` in
+  `environment:`.  `PyMySQL==1.2.4` aggiunto a `signal_engine/requirements.txt`.
+
+### 15.2 Prove
+
+| Prova | Comando | Esito |
+| --- | --- | --- |
+| unita' (9 casi, esecutore finto, nessun DB) | `pytest tests/test_candle_writer.py -q` | 9 passati |
+| integrazione su MySQL reale (minuto di prova 2026-12-01 10:00 UTC, poi cancellato) | `python scripts/verifica_candle_writer_db.py` | PASS 5/5: 2 candele su 3 accodate (ZZZUSDT scartata), OHLCV esatti, data UTC, riscrittura = 1 riga aggiornata, 0 righe di prova rimaste |
+| suite intera | `pytest tests -q --ignore=tests/integration` | 72 passati, 1 fallito (`test_reporter_telegram_format`, difetto noto) |
+| prova viva: stack acceso con immagine ricostruita, bot avviato via `/api/bot/start` | `docker logs cryptoscalper_signal_engine` | `CandleWriter avviato (ogni 1.0s, max_batch=200, fonte=cryptocom_live)`, nessun errore |
+| confronto indipendente Redis -> MySQL (ultimi 5 min) | `python scripts/verifica_live_candle_db.py --minuti 5` | PASS 10/10 simboli: 2 candele ciascuno (11:55 e 11:56 UTC del 18/12), OHLCV identici |
+
+Estratto della prova viva, BTC 18/12/2026 (Redis e MySQL letti separatamente):
+
+| minuto UTC | open | high | low | close | volume |
+| --- | --- | --- | --- | --- | --- |
+| 11:55 | 44528.46 | 44528.46 | 44523.52 | 44523.52 | 0.02666 |
+| 11:56 | 44523.52 | 44538.28 | 44517.70 | 44525.96 | 0.03395 |
+
+### 15.3 Note
+
+- In tabella c'erano gia' 10 righe `fonte='cryptocom_live'` del 16/12/2026 12:27
+  (10 simboli, open=high=low=close): non vengono da questa prova e non sono state
+  toccate.  Le righe della prova viva sono quelle del 18/12 dalle 11:55.
+- Il prezzo minimo scrivibile in `apertura..chiusura` e' 0,000001
+  (decimal(15,6)): una moneta piu' economica si azzererebbe.  Le 10 coppie del
+  bot sono tutte sopra 0,04.
+
+### 15.4 Riproducibilita'
+
+```bash
+# attesa: stack spento o acceso, immagine signal_engine ricostruita
+docker compose -f docker-compose.yml -f docker-compose.override.yml up -d --build redis data_ingestion signal_engine api_gateway
+curl -s http://127.0.0.1:8011/api/health
+PW=$(grep '^ADMIN_PASSWORD=' .env | cut -d= -f2)
+TOK=$(curl -s -X POST http://127.0.0.1:8011/api/login -d "username=admin&password=$PW" | python -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
+curl -s -X POST http://127.0.0.1:8011/api/bot/start -H "Authorization: Bearer $TOK"
+# dopo ~2 minuti
+python scripts/verifica_live_candle_db.py --minuti 5
+```

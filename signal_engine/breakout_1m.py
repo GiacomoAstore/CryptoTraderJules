@@ -27,9 +27,16 @@ def _mean(values: list[Decimal]) -> Decimal:
 
 
 class Breakout1mEngine:
-    def __init__(self, redis_client: redis.Redis, config: dict[str, Any] | None = None):
+    def __init__(
+        self,
+        redis_client: redis.Redis,
+        config: dict[str, Any] | None = None,
+        candle_writer: Any = None,
+    ):
         self.redis_client = redis_client
         self.config = config or {}
+        #: CandleWriter opzionale: riceve ogni candela chiusa (enqueue non bloccante)
+        self.candle_writer = candle_writer
         self.breakout_lookback = int(self.config.get("breakout_lookback", DEFAULT_LOOKBACK))
         self.volume_ma_multiplier = Decimal(str(self.config.get("volume_ma_multiplier", DEFAULT_VOLUME_MA_MULTIPLIER)))
         self.breakout_buffer_bps = Decimal(str(self.config.get("breakout_buffer_bps", DEFAULT_BREAKOUT_BUFFER_BPS)))
@@ -88,6 +95,8 @@ class Breakout1mEngine:
         signal = self._build_breakout_signal(candle, prior_candles)
         self.candle_history[symbol].append(candle)
         await self._persist_history(symbol, candle)
+        if self.candle_writer is not None:
+            self.candle_writer.enqueue(candle)
         await self._delete_active_candle(symbol)
 
         if signal:

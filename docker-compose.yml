@@ -34,11 +34,16 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      # FINANCE_DB_DSN del .env punta a 127.0.0.1:3399 (l'host); qui serve il nome
+      # del container finance_mysql, sulla sua rete esterna db_default
+      FINANCE_DB_DSN: ${FINANCE_DB_DSN_DOCKER:-}
     depends_on:
       redis:
         condition: service_healthy
     networks:
       - cryptoscalper_net
+      - finance_db
     volumes:
       - ./shared_config:/app/shared_config
     restart: unless-stopped
@@ -227,6 +232,9 @@ services:
 networks:
   cryptoscalper_net:
     driver: bridge
+  finance_db:
+    external: true
+    name: db_default
 
 volumes:
   timescaledb_data:
