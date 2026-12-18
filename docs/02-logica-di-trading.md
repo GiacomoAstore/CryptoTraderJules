@@ -24,6 +24,15 @@ tick ──► CloseSeries (chiude un'ora al primo tick del bucket nuovo)
   in `config.yaml` (`ml_filter.regime`); la scelta automatica non esiste ancora.
 * **Config**: `ml_filter: {enabled: false, regime: "", threshold: 0.5}` — oggi disattivato perche'
   il test di validazione non ha confermato il filtro (`reports/EVAL_STORY_2026-12.md` §11).
+* **Varianti sperimentali, tutte non confermate** (solo studio, non collegate al bot):
+  * «tabella proposta», 4 modelli per regime su 40 colonne multi-orizzonte (§16);
+  * modello unico sulla **crescita della volatilita'** (§17);
+  * **bias di escursione** su 36 colonne senza regime: `bias = (salita − discesa)/(salita +
+    discesa)` sulla finestra futura, tre casi (`caso2` > 1/3, `caso3` > 1/2, `specchio` < −1/3),
+    orizzonte a 1 ora (§18) e a 3 giorni / 72 ore (§19), con prova di regolarizzazione e
+    finestre non sovrapposte (§20). Esiti: validazione AUC 0,507 (1 ora), 0,540 (3 giorni),
+    0,441 (regolarizzato): in campione c'era (0,905) ma era memoria. Fuori campione il filtro
+    non migliora il risultato in nessuna delle forme provate.
 
 ## 1. Ciclo di Vita Completo di un Trade
 

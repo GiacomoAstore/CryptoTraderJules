@@ -26,8 +26,8 @@
 
 Modulo Python del servizio `signal_engine`, attivo solo se `ml_filter.enabled: true` e
 `ml_filter.regime` e' una delle quattro chiavi di regime in `config.yaml`; oggi in config e'
-**disattivato** (il test di validazione non ha confermato il filtro, vedi
-`reports/EVAL_STORY_2026-12.md` §11). Dipendenze aggiunte a `signal_engine/requirements.txt`:
+**disattivato** (nessuna forma provata del filtro e' stata confermata in validazione, vedi
+`reports/EVAL_STORY_2026-12.md` §11 e §16-20). Dipendenze aggiunte a `signal_engine/requirements.txt`:
 `numpy`, `scikit-learn`.
 
 | File | Responsabilita' |
@@ -45,13 +45,22 @@ Modulo Python del servizio `signal_engine`, attivo solo se `ml_filter.enabled: t
 | `volatilita.py` | variante "modello unico su crescita della volatilita'" (§17): `MODEL_KEY = volatilita_single`, `VolatilitaPredictor.decide()` (BUY solo se P(crescita) >= soglia, SELL sempre), `VolatilitaFilteredStrategy` |
 | `dataset_volatilita.py` | righe della tabella proposta + etichetta propria: `vol_finestra` = std dei 60 rendimenti logaritmici al minuto in 60m; 1 se la finestra `ts+60m → ts+120m` supera quella precedente, righe senza tutti i 61 close scartate |
 | `trainer_volatilita.py` | `VolatilitaTrainer`: un solo modello (tutti i 4 mesi di addestramento), holdout cronologico 70/30 per coppia-mese |
+| `dataset_escursione.py` | variante "bias di escursione" (§18-20): `bias_escursione(P, M, m)` = (salita − discesa)/(salita + discesa) con salita = P − m e discesa = M − P sulla finestra di `ORE_ORIZZONTE` ore (oggi 72 = 3 giorni); 36 colonne della tabella proposta senza `regime_*`; `etichette_da_bias` → tre casi `caso2` (bias > 1/3), `caso3` (> 1/2), `specchio` (< −1/3); `mese()`, `training_dataset_escursione(..., passo_ore)` |
+| `escursione.py` | `EscursionePredictor` (chiave `escursione3g_<caso>`: `prob()`, `decide()`, SELL sempre libero), `EscursioneFilteredStrategy`, descrizioni di etichette e soglie |
+| `trainer_escursione.py` | `EscursioneTrainer`: un modello per caso, holdout cronologico 70/30 per coppia-mese con embargo di `embargo_ore` (default = orizzonte), `passo_ore` per campionare una riga ogni N ore, `max_features` e `min_samples_leaf` configurabili |
 
 Addestramento: `python scripts/train_rf_filter.py` (legge solo il primo set, un mese per regime);
-`scripts/train_rf_proposta.py` e `scripts/train_rf_volatilita.py` (stessi 4 mesi, dati dal DB).
+`scripts/train_rf_proposta.py` e `scripts/train_rf_volatilita.py` (stessi 4 mesi, dati dal DB);
+`scripts/train_rf_escursione.py` (`--cases caso2|caso3|specchio`, `--depth`, `--leaf`,
+`--max-features`, `--step-hours`, `--models-dir`).
 Test con e senza filtro: `scripts/eval_rf_filter.py`, `scripts/eval_rf_proposta.py`,
-`scripts/eval_rf_volatilita.py` (`--split train|validation`, `--portfolio` per il rendimento su
-capitale). Esiti: `reports/EVAL_STORY_2026-12.md` §11 (regime), §12 (unico direzione), §16
-(proposta), §17 (volatilita'). Gli ultimi tre non sono attivi nel bot: solo sperimentazione.
+`scripts/eval_rf_volatilita.py`, `scripts/eval_rf_escursione.py` (`--caso`, `--split
+train|validation`, `--portfolio`, `--limits` per il rendimento su capitale);
+`scripts/portfolio_escursione.py` e `scripts/sweep_soglia_escursione.py` per portafoglio e
+soglie. Esiti: `reports/EVAL_STORY_2026-12.md` §11 (regime), §12 (unico direzione),
+§16 (proposta), §17 (volatilita'), §18 (escursione a 1 ora), §19 (escursione a 3 giorni),
+§20 (regolarizzazione + passo 72 ore). Nessuna di queste forme e' attiva nel bot: solo
+sperimentazione, e nessuna confermata in validazione.
 
 ### `risk_manager`
 * **Responsabilità**: Validazione del rischio, Circuit Breaker (perdita max giornaliera e 3 perdite consecutive), Position Sizing e cap sul *Free Available Balance*.

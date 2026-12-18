@@ -75,4 +75,18 @@ del prezzo nell'ora successiva. Il BUY viene scartato se il modello del regime d
 * **Verdetto**: il filtro migliora il risultato in campione e lo peggiora fuori campione.
   **Non confermato**: in `config.yaml` `ml_filter.enabled: false`, regime da scegliere a mano.
   Dettagli e numeri per mese: `reports/EVAL_STORY_2026-12.md` §11.
+* **Varianti provate dopo, tutte non confermate** (dettagli in `reports/EVAL_STORY_2026-12.md`
+  §16-20; nulla attivo nel bot):
+  * modello unico sulla crescita della volatilita' (§17) e «tabella proposta» con 40 colonne e
+    4 regimi (§16);
+  * **bias di escursione** su 36 colonne senza `regime_*`: `bias = (salita − discesa)/(salita +
+    discesa)` sulla finestra futura, tre casi (`caso2` > 1/3, `caso3` > 1/2, `specchio` < −1/3),
+    embargo di 72 ore fra addestramento e prova (§18-19). A 1 ora: validazione AUC 0,507,
+    capitale a 20 posizioni −0,80% contro −0,29% base. A **3 giorni (72 ore)**: validazione AUC
+    0,540, capitale −1,78% contro −0,29%. Con **regolarizzazione forte e passo 72 ore** (527
+    righe): in campione AUC 0,587 (era 0,905), validazione AUC **0,441** (sotto il caso),
+    capitale −3,15% contro −0,29%.
+  * La lettura: in campione c'era (0,905) ma era **memoria**; toglierla fa sparire il segnale.
+    Con 527 righe la prova ha poca potenza (per AUC 0,55 servono ~1.000 righe, per 0,52 ~6.000).
+    Per riaprire la domanda: 24-36 mesi di dati (le 17 coppie sono correlate: rho = 0,71).
 
