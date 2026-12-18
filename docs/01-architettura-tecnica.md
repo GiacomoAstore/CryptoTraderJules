@@ -19,6 +19,8 @@
   * `signal_engine/market_filters.py`: Filtri di spread massimo, atr minimo e chop ratio.
   * `signal_engine/indicators.py`: Calcolo vettoriale di EMA, ATR, RSI, ChOP.
   * `signal_engine/ml_filter/`: filtro Random Forest sul segnale BUY, un modello per regime di mercato (dettagli in §1.1).
+  * `signal_engine/candle_writer.py`: `CandleWriter` — coda e scrittura in parallelo delle candele 1m chiuse dal motore in MySQL (`FINANCE.ASSET_VALORI_MINUTO`), oltre che su Redis.
+  * `signal_engine/market_data.py`: `MarketDataRepository` — lettura di candele e indicatori dal database `finance_mysql`.
 
 ### 1.1 `signal_engine/ml_filter` — filtro Random Forest sul BUY
 
@@ -37,9 +39,19 @@ Modulo Python del servizio `signal_engine`, attivo solo se `ml_filter.enabled: t
 | `model_store.py` | `ModelStore`: `<regime>.joblib` + `<regime>.json` (metadati, versione sklearn) in `ml_filter/models/` |
 | `predictor.py` | `RandomForestPredictor`: sola inferenza. `decide()` lascia sempre passare i SELL, ferma il BUY se P(rialzo prossima ora) < soglia (0.5), si astiene senza regime o senza storia |
 | `live.py` | `CloseSeries` (close orarie dal flusso di tick), `LiveMLFilter` (per `main.py`: `observe()` a ogni tick, `veto()` sul BUY), `MLFilteredStrategy` (decoratore di strategia per i test offline, con close orarie vere via `bar_closes`) |
+| `proposta.py` | variante "tabella proposta" (§16): 40 feature multi-orizzonte (9 funzioni x 1h/4h/1d/3d + 4 uno-a-uno di regime), `PropostaPredictor` (chiave `proposta_<regime>`), `PropostaFilteredStrategy` |
+| `dataset_proposta.py` | set dal DB `finance_mysql` (`MarketDataRepository.caratteristiche_proposta`), un mese per regime, etichetta = rialzo dell'ora successiva; `_simboli_con_giornaliere` sceglie le coppie con storia giornaliera |
+| `trainer_proposta.py` | `PropostaTrainer`: un `RandomForestClassifier` per regime sulle 40 colonne, holdout cronologico 70/30 per coppia-mese |
+| `volatilita.py` | variante "modello unico su crescita della volatilita'" (§17): `MODEL_KEY = volatilita_single`, `VolatilitaPredictor.decide()` (BUY solo se P(crescita) >= soglia, SELL sempre), `VolatilitaFilteredStrategy` |
+| `dataset_volatilita.py` | righe della tabella proposta + etichetta propria: `vol_finestra` = std dei 60 rendimenti logaritmici al minuto in 60m; 1 se la finestra `ts+60m → ts+120m` supera quella precedente, righe senza tutti i 61 close scartate |
+| `trainer_volatilita.py` | `VolatilitaTrainer`: un solo modello (tutti i 4 mesi di addestramento), holdout cronologico 70/30 per coppia-mese |
 
-Addestramento: `python scripts/train_rf_filter.py` (legge solo il primo set, un mese per regime).
-Test con e senza filtro: `python scripts/eval_rf_filter.py --split train|validation`.
+Addestramento: `python scripts/train_rf_filter.py` (legge solo il primo set, un mese per regime);
+`scripts/train_rf_proposta.py` e `scripts/train_rf_volatilita.py` (stessi 4 mesi, dati dal DB).
+Test con e senza filtro: `scripts/eval_rf_filter.py`, `scripts/eval_rf_proposta.py`,
+`scripts/eval_rf_volatilita.py` (`--split train|validation`, `--portfolio` per il rendimento su
+capitale). Esiti: `reports/EVAL_STORY_2026-12.md` §11 (regime), §12 (unico direzione), §16
+(proposta), §17 (volatilita'). Gli ultimi tre non sono attivi nel bot: solo sperimentazione.
 
 ### `risk_manager`
 * **Responsabilità**: Validazione del rischio, Circuit Breaker (perdita max giornaliera e 3 perdite consecutive), Position Sizing e cap sul *Free Available Balance*.
@@ -67,6 +79,12 @@ Test con e senza filtro: `python scripts/eval_rf_filter.py --split train|validat
 
 ### `llm_optimizer`
 * **Responsabilità**: Analisi periodica advisor (read-only) delle performance di trading (`llm_optimizer/advisor.py`).
+
+### `finance_mysql`
+* **Responsabilità**: Database MySQL 8.4 del progetto finance (schema `FINANCE`): anagrafica `ASSET` (103 codici), valori giornalieri `ASSET_VALORI` (fonti `investing` e `apifred`), candele a un minuto `ASSET_VALORI_MINUTO` (circa 5,86 milioni di righe: storico crypto 1m più le candele `cryptocom_live` scritte dal motore dei segnali).
+* **Dove sta**: servizio `finance_mysql` di `docker-compose.yml` (immagine `mysql:8.4`, container `finance_mysql`), porta **127.0.0.1:3399 → 3306**, dati nel volume esterno `db_finance_mysql_data`, schema di partenza in `finance_db/init/01-schema.sql` (eseguito da MySQL solo a volume vuoto).
+* **Chi lo usa**: `signal_engine` (`candle_writer.py` in scrittura, `market_data.py` in lettura), gli script di analisi in `scripts/` e il Portale, con l'utente `admin` (stessa parola d'ordine del progetto finance originale) o `root`.
+* **Ambiente**: `MYSQL_ROOT_PASSWORD` da `FINANCE_MYSQL_ROOT_PASSWORD`, schema da `FINANCE_MYSQL_DATABASE` (default `FINANCE`). Healthcheck con `mysqladmin ping` (intervallo 10 s, 12 tentativi).
 
 ---
 
@@ -99,3 +117,12 @@ Il sistema adotta la convenzione rigida `dominio:entita:attributo`:
 * **`live:balance:free_usdt`**: Saldo libero USDT disponibile letto dall'exchange.
 * **`positions:active:{pos_key}`**: JSON rappresentante la posizione attiva in memoria (`{"symbol": "BTCUSDT", "ab_variant": "A", "entry_price": "65000.0", "quantity": "0.0015"}`).
 * **`risk:circuit_breaker`**: Hash Redis indicante lo stato di pausa del circuit breaker (`{"status": "open", "reason": "...", "until": "..."}`).
+
+---
+
+## 5. Rete Docker, volumi e servizi che parlano col database finance
+
+* Tutti i servizi stanno sulla rete `cryptoscalper_net` (nome Docker `<cartella>_cryptoscalper_net`), `finance_mysql` compreso: da `signal_engine` il DB si risolve per nome (`finance_mysql:3306`).
+* Nel container `signal_engine` il DSN arriva da `FINANCE_DB_DSN_DOCKER` (`environment:` in `docker-compose.yml`); sull'host e negli script si usa `FINANCE_DB_DSN` (`127.0.0.1:3399`).
+* Volumi: `timescaledb_data` e `redis_data` sono del progetto; `db_finance_mysql_data` è esterno, quindi `docker compose down -v` non cancella i dati finance.
+* `signal_engine` parte dopo `redis` e `finance_mysql` (healthcheck); se il DB finance non risponde il motore parte lo stesso e `CandleWriter` riprova alla prima scrittura.

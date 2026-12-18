@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -783,10 +783,14 @@ Obiettivo: quando il motore calcola una candela 1m e la chiude (va su Redis
   `MINUTE_DB_FLUSH_INTERVAL_SEC`, `MINUTE_DB_FLUSH_MAX_BATCH`, `FINANCE_DB_DSN`.
   `MINUTE_DB_ENABLED=false` spegne la scrittura senza toccare il resto.
 - Docker: il `FINANCE_DB_DSN` del `.env` punta a `127.0.0.1:3399` (l'host);
-  dentro il container serve `finance_mysql:3306`, sulla rete `db_default` di
-  `finance_mysql`.  Quindi: rete esterna `finance_db` (= `db_default`) sul solo
-  servizio `signal_engine` e `FINANCE_DB_DSN: ${FINANCE_DB_DSN_DOCKER:-}` in
-  `environment:`.  `PyMySQL==1.2.4` aggiunto a `signal_engine/requirements.txt`.
+  dentro il container serve `finance_mysql:3306`.  Al momento della prova il DB
+  era un progetto Docker a se' (rete `db_default`), quindi `signal_engine` montava
+  la rete esterna `finance_db`; dal trasferimento di `finance_mysql` in
+  `docker-compose.yml` (18/12/2026) i due servizi stanno sulla stessa rete
+  `cryptoscalper_net`, il DB e' un servizio della pila (porta 3399, volume esterno
+  `db_finance_mysql_data`) e `signal_engine` dipende dal suo healthcheck;
+  `FINANCE_DB_DSN: ${FINANCE_DB_DSN_DOCKER:-}` in `environment:` e' invariato.
+  `PyMySQL==1.2.4` aggiunto a `signal_engine/requirements.txt`.
 
 ### 15.2 Prove
 
@@ -826,3 +830,253 @@ curl -s -X POST http://127.0.0.1:8011/api/bot/start -H "Authorization: Bearer $T
 # dopo ~2 minuti
 python scripts/verifica_live_candle_db.py --minuti 5
 ```
+
+## 16. Filtro Random Forest "tabella proposta": quattro modelli, uno per regime
+
+Obiettivo: rifare il filtro Random Forest del segnale BUY **come il primo esperimento**
+(quattro modelli, uno per regime di mercato) ma con le variabili che la ricerca
+multi-orizzonte mette in cima (Sobreiro et al. 2026) e non piu' quelle dell'ora:
+36 colonne — le stesse 9 funzioni (Bande di Bollinger `bb_pos` e `bb_width_pct`,
+RSI 14, Stochastic RSI %K e %D, ADX 14, differenza EMA in %, `trend`, ritorno a
+1 barra) su quattro orizzonti (1h, 4h, 1d, 3d) — piu' il regime di mercato scelto
+a mano (una colonna uno-a-uno per ciascuno dei 4 regimi), per 40 colonne totali.
+Tutto letto dal DB `finance_mysql` dalla classe `MarketDataRepository`
+(`caratteristiche_proposta`), non dagli zip.
+
+### 16.1 Dati
+
+| Voce | Valore |
+| --- | --- |
+| Sorgente | `FINANCE.ASSET_VALORI_MINUTO` (17 coppie, 8 mesi) per 1h e 4h; `FINANCE.ASSET_VALORI` per 1d e 3d: fonte `investing` per 10 coppie, fonte `binance` (candele 1d Binance dal listino, scaricate da `scripts/caricare_giornaliere_binance.py`) per le 7 coppie APT ATOM BCH LTC TRX UNI XLM |
+| Coppie usate | 17 (ADA APT ATOM AVAX BCH BTC DOGE DOT ETH LINK LTC NEAR SOL TRX UNI XLM XRP); in 2022-06 sono 16 perche' APT e' listata a ottobre 2022 |
+| Righe di addestramento | 39.848 (2025-09: 10.064; 2026-02: 9.248; 2026-08: 10.472; 2026-11: 10.064) |
+| Righe di validazione | 40.547 (2022-06: 9.488; 2023-10: 10.489; 2024-04: 10.081; 2025-07: 10.489), usate SOLO per l'inferenza |
+
+Le 7 coppie Binance prima avevano giornalieri solo dentro gli 8 mesi (ricavati dai
+minuti), senza i 120/400 giorni di avviamento: con quelli il dataset scendeva a 10
+coppie e la baseline cambiava perfino di segno. Caricati i giornalieri dal listino
+(`caricare_giornaliere_binance.py`, 2.284-3.293 righe per coppia), il dataset torna
+a tutte e 17 le coppie: la baseline coincide con quella di §10 (107 trade, E +18,85
+in addestramento; 213 trade, E -9,88 in validazione, somma -2.103,4 bps).
+
+Prima di usare le giornaliere come contesto: chiusura investing contro close
+dell'ultima ora Binance dello stesso giorno (BTC, 8-12/09/2025) — scarto 0,01-0,03%
+su apertura, massimo, minimo e chiusura; il giorno e' lo stesso (UTC).
+
+Allineamento: una riga per candela oraria chiusa; le funzioni a 4h / 1d / 3d
+entrano solo se la loro barra e' chiusa entro la fine dell'ora (shift di un
+orizzonte intero, stile as-of). Verifica: riga delle 11:00 del 10/09/2025 (chiusa
+alle 12:00) -> `bb_pos_4h` = barra 4h delle 08:00, `bb_pos_1d` e `bb_width_pct_1d`
+= giorno 09/09, `rsi_14_4h` = stessa barra: valori identici ai metodi pubblici
+(`bollinger`, `rsi`). La riga esiste solo se tutti e quattro gli orizzonti hanno
+valore: le prime ~5 giorni di ogni mese restano fuori (avviamento StochRSI 4h).
+
+### 16.2 Metodo
+
+- Quattro `RandomForestClassifier`, uno per regime (chiave `proposta_<regime>`),
+  addestrati ciascuno sul **solo** mese del proprio regime del primo set
+  (`TRAIN_MONTHS`: 2025-09 laterale calmo, 2026-02 alta volatilita', 2026-08
+  rialzo pulito, 2026-11 ribasso violento); iperparametri del primo filtro
+  (300 alberi, profondita' 6, foglia minima 100, `max_features` sqrt,
+  `random_state` 42). Tenuta interna cronologica: primo 70% delle ore di ogni
+  coppia per l'addestramento, ultimo 30% per la prova: AUC 0,470 / 0,506 / 0,533 /
+  0,497 — il modello non separa le ore nemmeno dentro il proprio mese.
+- Backtest identico a `eval_rf_filter` / `eval_rf_single`: EMA 5/13 su close di
+  candele 60m variante B sep 30 bps, SL 1.8 ATR, TP 3.5 ATR, chiusura a fine mese,
+  fee 0,10% per lato, slippage 2 bps. Il filtro veta il BUY se
+  P(rialzo prossima ora) < 0,5; i SELL passano. Baseline e filtrato girano sulle
+  stesse 17 coppie.
+
+### 16.3 Addestramento (primo set, in campione)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Bloccati | Bloccati E |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-09 | laterale calmo | 15 | +22,29 | 40,0% | 9 | -100,70 | 22,2% | 17/27 | 6 | +206,77 |
+| 2026-02 | alta volatilita' | 39 | +2,95 | 35,9% | 24 | +71,35 | 45,8% | 37/70 | 15 | -106,49 |
+| 2026-08 | rialzo pulito | 25 | +33,70 | 44,0% | 11 | +148,71 | 63,6% | 30/36 | 14 | -56,66 |
+| 2026-11 | ribasso violento | 28 | +25,91 | 46,4% | 13 | +66,74 | 61,5% | 39/55 | 15 | -9,48 |
+| **totale** | | **107** | **+18,85** | **41,1%** | **57** | **+58,06** | **49,1%** | **123/188** | **50** | **-25,84** |
+
+Filtrato: profit factor 1,41 contro 1,12 della base; i 50 trade bloccati rendono
+-25,8 bps (sotto la media) — in campione il veto toglie soprattutto perdenti, ma
+il mese 2025-09 peggiora (22,29 -> -100,70). 26 BUY su 188 passano senza veto
+(riga mancante).
+
+### 16.4 Validazione (secondo set, mai in addestramento)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Bloccati | Bloccati E |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022-06 | ribasso violento | 79 | -31,56 | 34,2% | 42 | -105,73 | 26,2% | 114/159 | 37 | +52,63 |
+| 2023-10 | rialzo pulito | 36 | -82,12 | 33,3% | 21 | -251,17 | 9,5% | 31/47 | 15 | +154,55 |
+| 2024-04 | alta volatilita' | 58 | +98,17 | 50,0% | 35 | +113,05 | 51,4% | 60/118 | 23 | +75,52 |
+| 2025-07 | laterale calmo | 40 | -58,68 | 32,5% | 21 | -229,69 | 9,5% | 39/41 | 19 | +130,33 |
+| **totale** | | **213** | **-9,88** | **38,0%** | **119** | **-88,93** | **27,7%** | **244/365** | **94** | **+90,20** |
+
+Baseline: win 38,0%, PF 0,95, somma -2.103,4 bps. Filtrato: win 27,7%, PF 0,59,
+somma -10.582,1 bps. I 94 trade bloccati rendono +90,2 bps con il 51,1% di
+vincenti: **il filtro veta soprattutto i vincenti**. Tre mesi su quattro peggiorano
+(il solo 2024-04 migliora di poco).
+
+**Rendimento sul capitale** (portafoglio da 100 EUR, allocazione = capitale / limite di
+posizioni aperte insieme, come `scripts/portfolio_sim.py`; 4 mesi per set; massima
+perdita dal picco fra parentesi):
+
+| Limite posizioni | Addestramento base | Addestramento filtro | Validazione base | Validazione filtro |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 (un trade alla volta) | +11,42% (-20,8%) | +6,54% (-15,1%) | -4,18% (-30,6%) | **-50,45%** (-51,6%) |
+| 2 (meta' capitale per trade) | +2,30% (-14,9%) | +6,48% (-9,6%) | -25,68% (-31,5%) | **-42,21%** (-44,5%) |
+| 20 (5% del capitale per trade) | +0,93% (-2,3%) | +1,06% (-1,5%) | -3,73% (-4,7%) | **-7,53%** (-7,7%) |
+
+Con il limite 1 molti trade vengono saltati perche' le posizioni si sovrappongono fra
+le coppie (91 presi su 213 in validazione): il confronto va letto a parita' di regole.
+
+### 16.5 Lettura e limiti
+
+- Con le variabili della "tabella proposta" (multi-orizzonte) e il regime a mano
+  succede cio' che era successo con le 6 dell'ora (sez. 11): in campione il veto
+  sembra migliorare (E +18,85 -> +58,06 bps), fuori campione distrugge l'expectancy
+  (-9,88 -> -88,93 bps) e su 100 EUR toglie 50 EUR con un trade alla volta.
+- Il modello non ha potere previsionale nemmeno in campione: AUC di tenuta interna
+  0,47-0,53 sui quattro regimi; in campione l'expectancy sale perche' il veto scarta
+  perdenti dentro il mese che il modello ha gia' visto, non perche' predica l'ora.
+- Il filtro lascia passare senza veto i primi ~5 giorni di ogni mese (righe non
+  ancora complete) e i BUY senza riga: 26 su 188 in campione, 49 su 365 in
+  validazione.
+- 1d e 3d vengono dal feed investing (10 coppie) e dalle candele 1d Binance
+  (7 coppie): stesso confine di giornata UTC, prezzi combacianti entro 0,03% tra le
+  due fonti, volume non usato.
+- Verdetto: **non confermato**. Non riaprire con "piu' orizzonti / piu'
+  caratteristiche": la direzione dell'ora successiva resta vicina al 50/50; l'idea
+  diversa e' a valle (esito del trade dato un insieme di parametri,
+  `references/prevedere-i-parametri.md`).
+
+### 16.6 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+# ambiente di Hermes ripulito (pydantic): sempre davanti
+# giornalieri Binance per le 7 coppie senza storico investing (una volta)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/caricare_giornaliere_binance.py --symbols APT,ATOM,BCH,LTC,TRX,UNI,XLM
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_proposta.py --workers 12
+#   -> 4 modelli proposta_<regime>, 39.848 righe, 17 coppie, ~40 s
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_proposta.py --split train --workers 12 --portfolio --fresh
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_proposta.py --split validation --workers 12 --portfolio
+#   -> reports/eval_rf_proposta.json (per coppia, mese, split; aggregati, segnali e portafoglio)
+```
+
+Moduli: `signal_engine/market_data.py` (`caratteristiche_proposta`: 36 colonne +
+regime), `signal_engine/ml_filter/proposta.py` (nomi, `PropostaPredictor`,
+`PropostaFilteredStrategy`), `dataset_proposta.py` (dataset dal DB), `trainer_proposta.py`.
+Uscite: `reports/rf_proposta_training.json`, `reports/eval_rf_proposta.json`,
+`reports/eval_rf_proposta_portfolio.json` (copia con il portafoglio).
+
+## 17. Filtro Random Forest a modello unico sulla CRESCITA della volatilita'
+
+Obiettivo: stesso filtro a **modello unico** di §12 (un solo `RandomForestClassifier`
+per tutti e 4 i mesi, nessuna divisione per regime) ma con un bersaglio diverso:
+non piu' "la direzione dell'ora successiva" bensi' **se la volatilita' dell'ora
+successiva e' maggiore di quella dell'ora precedente**. Se P(crescita) >= 0,5 il
+BUY passa, altrimenti si ferma; i SELL passano sempre. Idee: le stime di
+volatilita' sono piu' persistenti e piu' prevedibili della direzione; le ore di
+volatilita' crescente sono quelle in cui SL/TP vengono toccati davvero.
+
+### 17.1 Dati e bersaglio
+
+| Voce | Valore |
+| --- | --- |
+| Feature | le 40 colonne della tabella proposta (§16): 9 funzioni x 4 orizzonti (1h, 4h, 1d, 3d) + 4 regime uno-a-uno |
+| Bersaglio | 1 se la volatilita' dell'ora t1..t1+60m (t1 = chiusura della candela oraria, ts + 60m) > volatilita' dell'ora precedente |
+| Volatilita' | deviazione standard dei 60 rendimenti logaritmici al minuto (close/close precedente) nella finestra di 60 minuti; richiesti tutti i 61 close (minuto -1 incluso), altrimenti la riga si scarta |
+| Righe addestramento | 39.848 (stessi 4 mesi di §16; crescita 46,7%), ultime 2 ore di ogni mese senza etichetta |
+| Righe validazione | 4 mesi del secondo set (2022-06, 2023-10, 2024-04, 2025-07), 16-17 coppie, sola inferenza |
+| Modello | un solo `RandomForestClassifier` (chiave `volatilita_single`), 300 alberi, profondita' 6, foglia minima 100, `max_features` sqrt, `random_state` 42 |
+
+Tenuta interna cronologica (ultimo 30% delle ore di ogni coppia-mese, 11.985 righe):
+accuratezza 53,8%, bilanciata 51,4%, AUC 0,560. Importanze in testa: `ret_1_1h`
+0,191, `ret_1_4h` 0,121, `ema_diff_pct_1h` 0,090, `bb_pos_1h` 0,085,
+`bb_width_pct_1h` 0,051 — il modello si appoggia soprattutto al ritorno dell'ultima
+ora (la volatilita' si autoalimenta), non alle bande o agli orizzonti lunghi.
+
+### 17.2 In campione (primo set, 4 mesi veduti dal modello)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Bloccati | Bloccati E | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-09 | laterale calmo | 15 | +22,29 | 40,0% | 9 | -100,70 | 22,2% | 17/27 | 6 | +206,77 | 0,600 |
+| 2026-02 | alta volatilita' | 39 | +2,95 | 35,9% | 13 | -243,65 | 7,7% | 61/70 | 26 | +126,24 | 0,612 |
+| 2026-08 | rialzo pulito | 25 | +33,70 | 44,0% | 10 | +137,35 | 60,0% | 32/36 | 15 | -35,39 | 0,592 |
+| 2026-11 | ribasso violento | 28 | +25,91 | 46,4% | 8 | -23,53 | 50,0% | 52/55 | 20 | +45,68 | 0,636 |
+| **totale** | | **107** | **+18,85** | **41,1%** | **40** | **-72,21** | **32,5%** | **162/188** | **67** | **+73,22** | |
+
+Filtrato: PF 0,63 contro 1,12, somma -2.888,4 bps contro +2.017,2. I 67 trade
+bloccati rendono +73,2 bps (meglio della media): la soglia 0,5 fa passare solo il
+14-23% delle righe e veta l'86% dei BUY; quel poco che resta e' la parte peggiore.
+26 BUY senza riga (astensione) passano comunque.
+
+### 17.3 Fuori campione (secondo set, sola inferenza)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Bloccati | Bloccati E | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022-06 | ribasso violento | 79 | -31,56 | 34,2% | 34 | -68,31 | 29,4% | 144/157 | 45 | -3,80 | 0,560 |
+| 2023-10 | rialzo pulito | 36 | -82,12 | 33,3% | 18 | -279,84 | 5,6% | 35/45 | 18 | +115,60 | 0,549 |
+| 2024-04 | alta volatilita' | 58 | +98,17 | 50,0% | 24 | +248,36 | 66,7% | 98/122 | 34 | -7,86 | 0,551 |
+| 2025-07 | laterale calmo | 40 | -58,68 | 32,5% | 21 | -229,69 | 9,5% | 39/41 | 19 | +130,33 | 0,554 |
+| **totale** | | **213** | **-9,88** | **38,0%** | **97** | **-64,15** | **29,9%** | **316/365** | **116** | **+35,51** | |
+
+Baseline: win 38,0%, PF 0,95, somma -2.103,4 bps. Filtrato: win 29,9%, PF 0,70,
+somma -6.222,4 bps. I 116 trade bloccati rendono +35,5 bps: **il filtro veta di
+nuovo soprattutto i vincenti**. Validazione del modello come classificatore
+(righe del mese, etichette vere dalla volatilita' 1m): accuratezza 52,1-53,5%,
+AUC 0,549-0,560 — appena sopra il caso (0,50), e nessun mese in cui il veto
+guadagni stabilmente.
+
+**Rendimento sul capitale** (portafoglio 100 EUR, allocazione = capitale / limite di
+posizioni aperte insieme, 4 mesi per set; massima perdita dal picco fra parentesi):
+
+| Limite posizioni | Addestramento base | Addestramento filtro | Validazione base | Validazione filtro |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 (un trade alla volta) | +11,42% (-20,8%) | -16,83% (-21,0%) | -4,18% (-30,6%) | **-41,03%** (-47,6%) |
+| 2 (meta' capitale per trade) | +2,30% (-14,9%) | -11,10% (-16,7%) | -25,68% (-31,5%) | **-32,00%** (-34,6%) |
+| 20 (5% del capitale per trade) | +0,93% (-2,3%) | -1,79% (-2,4%) | -3,73% (-4,7%) | **-5,49%** (-5,6%) |
+
+### 17.4 Lettura e limiti
+
+- Cambiare il bersaglio da direzione a **crescita della volatilita'** non salva il
+  filtro: in campione l'expectancy passa da +18,85 a -72,21 bps (peggio di §12),
+  fuori campione da -9,88 a -64,15 bps. Sui 100 EUR toglie 41 EUR su un trade alla
+  volta in validazione.
+- Il modello indovina la crescita di volatilita' un po' meglio del caso (AUC
+  0,55-0,56 fuori campione, 0,59-0,64 sul train veduto): la volatilita' e' un poco
+  prevedibile. Il difetto non e' li': **volatilita' crescente non equivale a trade
+  buono** per questa strategia (EMA 5/13 sep 30, SL 1,8 ATR, TP 3,5 ATR) — le ore
+  ad alta volatilita' sono quelle in cui il segnale ha gia' un'espectancy bassa o
+  in cui SL e TP vengono toccati in entrambi i sensi. Il veto a soglia 0,5 seleziona
+  il 14-23% delle ore e scarta proprio le ore che rendevano.
+- Soglia 0,5 non bilanciata: solo il 14-23% delle righe ha P >= 0,5 contro il 44-48%
+  di crescita reale. Un modello calibrato o una soglia piu' bassa passerebbe piu'
+  trade, ma sposterebbe soltanto il confine, non la qualita' della selezione.
+- 49 BUY su 365 in validazione (26 su 188 in addestramento) passano senza veto per
+  riga mancante (primi ~5 giorni del mese).
+- Verdetto: **non confermato**. Anche il bersaglio volatilita' non giustifica il
+  filtro; la strada resta a valle (esito del trade dato un insieme di parametri,
+  `references/prevedere-i-parametri.md`), non sul prevedere un carattere dell'ora.
+
+### 17.5 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_volatilita.py --workers 12
+#   -> modello volatilita_single, 39.848 righe, 17 coppie, 4 mesi di addestramento, ~50 s
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_volatilita.py --split train --workers 12 --portfolio --fresh
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_volatilita.py --split validation --workers 12 --portfolio
+#   -> reports/eval_rf_volatilita.json (per coppia, mese, split; aggregati, segnali, portafoglio e AUC del label)
+```
+
+Moduli: `signal_engine/ml_filter/volatilita.py` (`VOLATILITA_FEATURE_NAMES`,
+`VolatilitaPredictor`, `VolatilitaFilteredStrategy`),
+`dataset_volatilita.py` (`vol_finestra`, `mese`, `training_dataset_volatilita`),
+`trainer_volatilita.py`. Uscite: `reports/rf_volatilita_training.json`,
+`reports/eval_rf_volatilita.json`. Ogni coppia-mese in eval costa ~2-4 min di
+query (caratteristiche proposta + 43.200 candele 1m lette dal DB per coppia-mese,
+con 12 processi insieme): ~15 min per l'intero split.
