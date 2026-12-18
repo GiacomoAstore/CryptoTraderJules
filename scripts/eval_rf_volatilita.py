@@ -115,13 +115,28 @@ def _worker(job: dict) -> dict:
     if job.get("portfolio"):
         import portfolio_sim as ps
 
+        # Le strategie hanno stato interno (EMA, ultimo prezzo, barra gia' segnalata):
+        # ogni simulazione parte da istanze nuove, altrimenti lo stato del giro
+        # precedente contamina gli eventi di portafoglio.
+        events_base = ps.run_trades_ts(
+            ec.make_strategy(job["sep"], job["tf_min"]), bars, sym, fp, fee, slip)
+        events_filt = ps.run_trades_ts(
+            VolatilitaFilteredStrategy(
+                ec.make_strategy(job["sep"], job["tf_min"]),
+                features_by_ts=feats_by_ts,
+                predictor=predictor,
+                threshold=job["threshold"],
+                timeframe_minutes=job["tf_min"],
+            ),
+            bars, sym, fp, fee, slip,
+        )
         return {
             "symbol": sym, "bars": len(bars), "files": used, "feature_rows": len(righe),
             "seconds": round(time.perf_counter() - t0, 1),
             "baseline": _pack(es.run_strategy_trades(baseline, bars, sym, fp, fee, slip)),
             "filtered": _pack(es.run_strategy_trades(filtered, bars, sym, fp, fee, slip)),
-            "events_base": ps.run_trades_ts(baseline, bars, sym, fp, fee, slip),
-            "events_filt": ps.run_trades_ts(filtered, bars, sym, fp, fee, slip),
+            "events_base": events_base,
+            "events_filt": events_filt,
             "filter": dict(filtered.stats),
             "label_check": controllo,
         }
