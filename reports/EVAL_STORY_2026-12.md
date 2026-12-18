@@ -730,3 +730,26 @@ python scripts/verifica_repository_db.py                # 12 controlli indipende
 - Prova a mano su tutti gli orizzonti: 15m/60m/4h dai minuti, 1440 e 4320 dalle
   giornaliere; 64 codici con giornaliere OHLC nel DB (indici, materie prime,
   crypto) e 17 coppie con i minuti.
+
+### 14.3 Confronto con un sottoagente isolato: 5 periodi, 23 serie, zero differenze
+
+Richiesta di Mattia: 5 periodi diversi calcolati dal DB da un sottoagente
+isolato, non contaminato dal codice delle funzioni, poi confronto finale.
+
+- **Sottoagente** (`flash-middle`, delega `deleg_678153c1`): ricevute solo le
+  regole del DB e le formule a parole; vietato leggere `signal_engine/*`,
+  `tests/*`, `scripts/verifica_*` e i report. Ha scritto un suo script e ha
+  prodotto `reports/verifica_5periodi_sottoagente.json`.
+- **Casi**: (1) BTC 15m 2023-10-10..12 rsi+bollinger+stoch_rsi; (2) ETH 60m
+  2025-09-15..18 adx+atr+ema; (3) SOL 240m 2025-09-10..25 rsi+adx+ema+rendimenti;
+  (4) BTC 1440 2025-08-20..09-10 rsi+bollinger+ema+rendimenti; (5) ETH 4320
+  2026-01-01..11-30 ema+rsi+atr+rendimenti.
+- **Confronto**: `scripts/confronta_verifica_5periodi.py` ricalcola i 5 casi con
+  `MarketDataRepository` (`reports/verifica_5periodi_repository.json`) e li mette
+  a confronto riga per riga: **PASS 23/23**, scarto massimo **0.00e+00** su
+  candele (open/high/low/close/volume) e su ogni colonna di ogni indicatore; i due
+  JSON risultano identici anche come struttura.
+- **Lezione sulla delega**: il brief era troppo lungo e non vietava verifiche
+  extra; il sottoagente ha finito il JSON in ~2 minuti e poi si e' messo a
+  rifare un controllo proprio con SQL (lento e fuori scopo). Il brief deve
+  chiudere con: "salva il file, non fare altri controlli, rispondi e basta".
