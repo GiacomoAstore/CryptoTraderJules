@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 19 dicembre 2026 — aggiunta la sezione 21 (separazione delle leve: passo 72 ore con i parametri della sezione 19 — validazione AUC 0,447, filtro peggiora), e prima la sezione 20 (regolarizzazione forte e passo 72 ore) e la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 19 dicembre 2026 — aggiunta la sezione 22 (strategia **giornaliera** su 19 indici e commodity, macro FRED point-in-time; validation AUC 0,515, +42,4 bps per segnale su 433 segnali), e prima la sezione 21 (separazione delle leve: passo 72 ore con i parametri della sezione 19 — validazione AUC 0,447, filtro peggiora), la sezione 20 (regolarizzazione forte e passo 72 ore) e la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -1516,5 +1516,114 @@ env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso
 env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --fresh --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_step72.json
 env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_step72.json
 #   -> reports/eval_rf_escursione3g_step72.json (splits train e validation, con portafoglio)
+```
+
+## 22. Strategia giornaliera su indici e commodity — primo giro, 19/12 ore 01
+
+### 22.1 Che cos'e'
+
+Il bot a minuti (cripto) e' chiuso: si cambia orizzonte. Candele **giornaliere** da
+`ASSET_VALORI` (fonte `investing`), 19 strumenti: 14 indici (sp500, nasdaq100, dowjones,
+dax40, eurostoxx50, ftsemib, cac40, ibex35, stoxxeurope600, aus200, hsi, kospi, n225, nsei)
+e 5 commodity (gold, silver, oil, natural-gas, copper). Etichetta: **domani sale**
+(close(t+1) > close(t)). Trade simulato: compra al close di t, vendi al close di t+1,
+costo 4 bps per giro. Moduli nuovi: `signal_engine/ml_filter/giornaliero.py`,
+`scripts/valuta_giornaliero.py`, report `reports/giornaliero_rf.json`.
+
+### 22.2 Le feature (23)
+
+- momentum: `ret_1d`, `ret_5d`, `ret_20d`, `ret_60d` (1-4 settimane: l'evidenza piu' solida)
+- volatilita': `vol_5`, `vol_20`, `vol_ratio`
+- trend: `dist_sma20`, `dist_sma50`, `dist_sma200`, `rsi_14`, `adx_14`, `bb_pos`
+- candela: `range_rel`, `chiusura_rel`
+- volume: `volume_rel`, `ha_volume` (sp500 e n225 non hanno volume: 0 = assente, non -1)
+- macro FRED **point-in-time**: `vix`, `vix_chg_5`, `pendenza_10_2`, `dgs10_chg_20`,
+  `fedfunds`, `cpi_yoy`, `unrate` — entrano solo se pubblicati **prima** della seduta
+  (`data_pubb`; dove manca si usa il ritardo mediano della serie piu' 5 giorni per le
+  mensili). Le sedute scoperte si scartano: niente zeri al posto del dato.
+
+### 22.3 Dati e partizioni
+
+| | Righe | Dal | Al |
+|---|---:|---|---|
+| dataset | 156.803 | 1990-01-11 | 2026-12-15 |
+| train | 138.088 | 1990-01-11 | 2022-12-29 (embargo) |
+| validation | 18.696 | 2023-01-02 | 2026-12-15 |
+
+33 anni di train, 4 anni di validazione mai visti. Parametri: 300 alberi, profondita' 8,
+foglia 200, `max_features=sqrt`, soglia 0,55, costo 4 bps.
+
+### 22.4 Numeri
+
+| | Train | Validation |
+|---|---:|---:|
+| righe | 138.088 | 18.696 |
+| base (domani sale) | 52,1% | 53,5% |
+| predice «sale» | 5,8% | 2,3% |
+| accuratezza | 50,6% | 47,0% |
+| AUC | 0,613 | **0,515** |
+| segnali | 8.032 | **433** |
+| E lordo [bps] | 63,6 | 46,4 |
+| **E netto [bps]** | 59,6 | **42,4** |
+| vincenti | 72,0% | 59,6% |
+| profit factor | 2,69 | 1,69 |
+| somma netta [bps] | 478.633 | 18.339 |
+| comprare sempre: E netto | −0,5 | 2,2 |
+
+Per anno (validazione): 2023 AUC 0,525 → 82,3 bps (34 segnali); 2024 0,497 → 6,4 (150);
+2025 0,509 → 46,2 (127); 2026 0,527 → 71,4 (122). Tutti e quattro positivi.
+Nessun segnale con salto di calendario > 4 giorni (0 su 433): i risultati non sono ponti.
+Migliori: kospi +248,7 (18), nasdaq100 +105,6 (36), natural-gas +77,8 (14), hsi +62,3 (12);
+peggiori: silver −50,6 (23), gold −24,0 (18), copper −19,7 (22).
+Feature piu' usate (dal train): `vix_chg_5` 0,079, `vix` 0,064, `fedfunds` 0,063,
+`pendenza_10_2` 0,062, `cpi_yoy` 0,061, `dgs10_chg_20` 0,060.
+
+### 22.5 Robustezza
+
+- 3 semi diversi: E netto 42,4 / 34,1 / 34,0 bps con 433 / 406 / 438 segnali.
+- **Etichette mescolate dentro ogni strumento** (stesso tasso base, niente serialita'):
+  il modello da' 1 segnale a soglia 0,55 (contro 433 veri) e AUC 0,511. La coda alta
+  non nasce dal caso.
+- Tolti nasdaq100, kospi, n225: 348 segnali, E 24,3 bps (regge, cala).
+- Tolti i 10 migliori segnali su 433: E 19,9 bps; tolti i 20: 8,6 bps.
+  **I primi 20 segnali fanno l'80,7% della somma**: il profitto e' concentrato in poche
+  giornate di rimbalzo.
+- Regola semplice di confronto: comprare dopo una giornata a −2% da' 15,8 bps su 1.154
+  casi (a −1%: 10,6 bps su 3.021). Il modello fa 42,4 bps su 433 segnali, cioe' seleziona
+  meglio, ma non e' un'altra cosa.
+- **AUC 0,515**: sul ranking complessivo il modello non batte il caso (0,511 con etichette
+  mescolate). Il vantaggio vive solo nella coda p >= 0,55.
+
+### 22.6 Revisione indipendente
+
+Revisione affidata a sottoagente (glm-5.3-flash), verdetto «ok con riserve», 20 rilievi.
+Correzioni fatte: `volume_rel` a NaN quando il volume e' 0 (prima dava −1), `ha_volume`
+esplicito; macro senza `fillna(0)` (le sedute scoperte si scartano: il dataset parte dal
+1990, quando nasce il VIX); RSI, ADX e Bollinger presi da `market_data` (stesse formule
+del progetto, `ddof=0`); `data_pubb` mancante = ritardo mediano della serie + 5 giorni per
+le mensili; ritorno semplice al posto del logaritmo nelle metriche; `gap_giorni` e conto
+a parte dei salti > 4 giorni; `ValueError` se `validation_da <= train_fino` (prima si
+sovrapponevano in silenzio); `carica_barre` via `repo.giornaliere()` pubblica; cache
+parquet con impronta del codice; import morti e stampa di AUC `None` sistemati; test
+nuovi `tests/test_giornaliero.py` (3, tutti verdi).
+
+### 22.7 Limiti
+
+- Il risultato e' **sopra il caso solo nella coda**: 2,3% dei giorni, 433 segnali in 4 anni.
+  L'AUC complessivo (0,515) non e' distinguibile da 0,511 delle etichette mescolate.
+- L'80% della somma viene da 20 segnali: serve un anno in piu' di validazione o un
+  campione fuori dal 2023-2026 per dire se la coda tiene.
+- Il modello, come mostra l'importanza, guarda prima al macro (VIX, tassi, inflazione) e
+  poi al trend (`dist_sma200`, `ret_1d`): e' un modello di «rimbalzo dopo la paura»,
+  non un momentum classico.
+
+### 22.8 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/valuta_giornaliero.py --train-fino 2022-12-31 --validation-da 2023-01-01
+env -u PYTHONPATH -u VIRTUAL_ENV $PY -m pytest tests/test_giornaliero.py -q
+#   -> reports/giornaliero_rf.json, data/market/giornaliero/dataset.parquet
 ```
 
