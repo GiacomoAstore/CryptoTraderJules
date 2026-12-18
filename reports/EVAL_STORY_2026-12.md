@@ -680,3 +680,53 @@ UTC: XLM 2022-06-10 zip -> open 0,1399 / close 0,1331 / min 0,1317 / max 0,1411 
 La classe di accesso (`signal_engine/market_data.py`, `MarketDataRepository`) e il
 passaggio dei lettori dagli zip al DB sono in attesa di approvazione; il piano e' nella
 conversazione del 18/12/2026.
+## 14. Classe `MarketDataRepository`: dal DB candele, indicatori e caratteristiche
+
+`signal_engine/market_data.py` legge tutto dal data base `finance_mysql` (schema
+`FINANCE`), senza file zip ne' rete.  DSN da `FINANCE_DB_DSN` (nel `.env`, non
+versionato) o iniettato; `PyMySQL` caricato solo alla prima connessione.
+
+### 14.1 Come e' fatta
+
+- **Asset dinamici**: ogni metodo accetta `simboli=None` (= tutti i codici che
+  hanno dati nel periodo richiesto, decisi da una query sul DB) oppure una lista.
+- **Un metodo per funzione**, ognuno restituisce `{codice: [righe]}` ordinate,
+  mai interpolate, con `ts` in millisecondi UTC:
+  `simboli`, `copertura`, `blocchi`, `lacune`, `barre_1m`, `barre`, `giornaliere`,
+  `chiusure`, `rsi`, `bollinger`, `stoch_rsi`, `adx`, `atr`, `ema`, `rendimenti`,
+  `caratteristiche` (le 28 colonne di `ml_filter.features_single`, riusate).
+- **Orizzonti**: `minuti` = 15, 60, 240, ... aggregati in SQL dai minuti 1m
+  (bucket completi allineati all'epoca UTC); 1440 = giornaliere da `ASSET_VALORI`;
+  4320 = 3 giorni aggregati dalle giornaliere.
+- **Niente sguardo in avanti**: periodo semiaperto `[start, end)`; gli indicatori
+  scaldano dal principio del blocco contiguo che contiene `start` (se il blocco
+  inizia tardi, le prime righe non hanno valore e non compaiono).
+- Formule: RSI di Wilder 14; Bollinger 20 / 2 scarti con `bb_pos` e
+  `bb_width_pct`; StochRSI 14 / 3 / 3 (`k`, `d`); ADX di Wilder 14 con +DI/-DI/DX;
+  ATR di Wilder 14 (+ `atr_pct`); EMA 5 e 13 con semina a media semplice
+  (`ema_diff_pct`, `trend`, pendenze); rendimenti `ret_1`, `ret_5` in %.
+  Sono gli indicatori della classifica di Sobreiro et al. (2026) per Bitcoin
+  multi-orizzonte (posizione BB, RSI, StochRSI %K/%D, ADX, differenza EMA,
+  direzione, rendimento 1 periodo, piu' ampiezza BB e rendimento 5 periodi).
+
+### 14.2 Verifiche
+
+```
+python -m pytest tests/test_market_data_db.py -q        # 19 prove (pure + DB)
+python scripts/verifica_repository_db.py                # 12 controlli indipendenti
+```
+
+- `scripts/verifica_repository_db.py` rilegge gli zip con un lettore proprio e
+  ricalcola gli indicatori con formule separate (numpy/pandas, semine di Wilder):
+  **12/12 PASS**.  Candele 60m: 17 coppie x 2 mesi = 24.480 barre, stessi ts e
+  valori (scarto massimo 1,1e-15).  Indicatori BTC 2025-09: stesse righe di
+  `attesi` (706 RSI, 701 Bollinger, 689 StochRSI, 706 ATR, 693 ADX, 707 EMA,
+  715 rendimenti), 0 righe diverse.  Giornaliere `binance` = aggregato dei minuti.
+- `tests/test_market_data_db.py`: prove pure (formule, aggregazioni, blocchi,
+  tempo) + integrazione (asset dinamici: 16 coppie a 2022-06 senza APT; periodo
+  semiaperto; bucket incompleti esclusi; avvio dal blocco; niente sguardo in
+  avanti; `caratteristiche` = `single_feature_rows` sui barre del DB, 696 righe
+  uguali a 1e-14; `blocchi` = 8 blocchi, `lacune` coerenti).
+- Prova a mano su tutti gli orizzonti: 15m/60m/4h dai minuti, 1440 e 4320 dalle
+  giornaliere; 64 codici con giornaliere OHLC nel DB (indici, materie prime,
+  crypto) e 17 coppie con i minuti.
