@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 19 dicembre 2026 — aggiunta la sezione 21 (separazione delle leve: passo 72 ore con i parametri della sezione 19 — validazione AUC 0,447, filtro peggiora), e prima la sezione 20 (regolarizzazione forte e passo 72 ore) e la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -1436,5 +1436,85 @@ env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso
 env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --fresh --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_reg.json
 env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_reg.json
 #   -> reports/eval_rf_escursione3g_reg.json (splits train e validation, con portafoglio)
+```
+
+## 21. Separazione delle leve — passo 72 ore con i parametri della sezione 19 (depth 6, foglia 100, sqrt), 19/12 ore 00
+
+### 21.1 Che cosa cambia
+
+Solo i tre parametri di generalizzazione, riportati a quelli della sezione 19: `max_depth` **6**,
+`min_samples_leaf` **100**, `max_features` **sqrt**. Restano passo 72 ore (527 righe) e gli stessi
+4 mesi (train 2025-09, 2026-02, 2026-08, 2026-11; validazione 2025-07, 2024-04, 2023-10, 2022-06).
+Serve a separare l'effetto dei parametri da quello del campionamento, cambiati insieme nella
+sezione 20. Modello in `signal_engine/ml_filter/models/step72/`, report
+`reports/rf_escursione3g_step72_training.json`, eval `reports/eval_rf_escursione3g_step72.json`.
+Il modello della sezione 20 (`models/reg/`) non e' stato toccato.
+
+### 21.2 Addestramento, mese per mese (4 mesi veduti, in campione)
+
+| Cosa | Valore |
+|---|---:|
+| Righe per il check etichette | 35.020 |
+| AUC (media pesata, 68/68 coppie) | 0,5722 |
+| Acc. / tasso di base / pred. «sale» | 55,65% / 33,51% / 40,15% |
+| Holdout 136 righe — AUC | 0,726 (acc 76,5%, bilanciata 50,0%) |
+| Trade base → filtro | 133 → 102 |
+| E [bps] | −15,88 → **−24,95** |
+| Vincenti | 33,8% → 32,4% |
+| Profit factor | 0,91 → 0,87 |
+| Somma [bps] | −2.112,3 → −2.545,3 |
+| Segnali / BUY / vetati / astensione | 180 / 77 / 32 / 13 |
+
+### 21.3 Validazione (4 mesi nuovi, sola inferenza)
+
+| Cosa | Valore |
+|---|---:|
+| Righe per il check etichette | 35.723 |
+| AUC (media pesata, 67/67 coppie) | **0,4467** |
+| Acc. / tasso di base / pred. «sale» | 49,21% / 39,69% / 34,79% |
+| Trade base → filtro | 203 → 133 |
+| E [bps] | −2,20 → **−61,61** |
+| Vincenti | 37,9% → 29,3% |
+| Profit factor | 0,99 → 0,71 |
+| Somma [bps] | −446,5 → **−8.194,1** |
+| Segnali / BUY / vetati / astensione | 358 / 172 / 86 / 23 |
+
+### 21.4 Portafoglio (capitale 100 EUR, rendimento %)
+
+| Limite | Train base | Train filtro | Valid. base | Valid. filtro |
+|---:|---:|---:|---:|---:|
+| 1 | −20,29 | −22,61 | −29,58 | −26,47 |
+| 2 | −5,80 | −7,33 | −2,88 | **−29,62** |
+| 8 | −2,89 | −3,39 | −0,96 | **−9,99** |
+| 20 | −1,10 | −1,31 | −0,29 | **−4,06** |
+
+MaxDD filtro, validazione: 36,3% (1 pos.), 36,7% (2), 15,5% (8), 6,5% (20); base: 49,2%, 27,7%,
+9,8%, 4,0%.
+
+### 21.5 Lettura e limiti
+
+- **L'holdout 0,726 era fortuna su 136 righe**: sugli stessi mesi, in validazione, l'AUC e'
+  0,447 (sotto il caso). La separazione delle leve e' servita: i parametri della sezione 19
+  **non** salvano il passo 72 ore. La perdita non era la regolarizzazione.
+- **In entrambi i set il filtro peggiora**: in campione −24,95 contro −15,88 bps; in validazione
+  −61,61 contro −2,20. In validazione il capitale a 20 posizioni passa da −0,29% a −4,06% e a
+  8 posizioni da −0,96% a −9,99%.
+- **Potenza**: 527 righe addestrate; in validazione 35.723 righe di check. La lezione operativa
+  resta quella della sezione 20: con questi dati e queste colonne non c'e' segnale misurabile.
+  Per riaprire la domanda servono 24-36 mesi di dati (indipendenza fra coppie rho = 0,71) o
+  colonne nuove (vedi elenco studi accademici: momentum settimanale, order flow imbalance, basis
+  dei futures, ricerche Google).
+- Filtro lasciato spento (`ml_filter.enabled: false`).
+
+### 21.6 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+M=signal_engine/ml_filter/models/step72
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso2 --depth 6 --leaf 100 --max-features sqrt --step-hours 72 --workers 8 --models-dir $M --out reports/rf_escursione3g_step72_training.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --fresh --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_step72.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_step72.json
+#   -> reports/eval_rf_escursione3g_step72.json (splits train e validation, con portafoglio)
 ```
 
