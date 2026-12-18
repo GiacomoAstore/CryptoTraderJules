@@ -67,7 +67,9 @@ class EMACandleStrategy(strategy.EMACrossoverStrategy):
                 self._fast_ema = None
                 self._slow_ema = None
             self._bar_id = bar_id
-        self._last_close = price
+        # prezzo di riferimento dell'ultima candela chiusa: il close vero della candela,
+        # non l'ultimo tick sintetico (che nel motore di prova sta al 92% del range)
+        self._last_close = tick.get("bar_close", price)
 
         if self._fast_ema is None or self._slow_ema is None:
             return None
@@ -95,21 +97,27 @@ class EMACandleStrategy(strategy.EMACrossoverStrategy):
 
 
 def agg_bars(bars: list[dict], minutes: int) -> list[dict]:
-    """Aggrega candele 1m in candele di <minutes> minuti; ts riallineati al bucket."""
+    """Aggrega candele 1m in candele di <minutes> minuti, raggruppate per bucket reale del ts.
+
+    Un minuto mancante fa sparire quel minuto dal suo bucket, non sposta i bucket
+    successivi (prima si raggruppava per indice: con un buco i ts andavano alla deriva).
+    """
     if minutes <= 1:
         return bars
     step = minutes * 60000
-    base = (bars[0]["ts"] // step) * step
+    blocchi: dict[int, list[dict]] = {}
+    for b in bars:
+        blocchi.setdefault(int(b["ts"]) // step, []).append(b)
     out = []
-    for k, i in enumerate(range(0, len(bars), minutes)):
-        chunk = bars[i:i + minutes]
+    for k in sorted(blocchi):
+        chunk = sorted(blocchi[k], key=lambda b: int(b["ts"]))
         out.append({
             "open": chunk[0]["open"],
             "high": max(b["high"] for b in chunk),
             "low": min(b["low"] for b in chunk),
             "close": chunk[-1]["close"],
             "volume": sum(b["volume"] for b in chunk),
-            "ts": base + k * step,
+            "ts": k * step,
         })
     return out
 
@@ -145,6 +153,9 @@ def worker(job: dict) -> dict:
             m.setdefault("sharpe", 0.0)
             m["key"] = key
             m["variant"] = f"candle{job['tf']}m/sep{sep}{suffix}"
+            m["gross_win"] = float(sum(t.pnl_bps for t in trades if t.pnl_bps > 0)) if trades else 0.0
+            m["gross_loss"] = float(abs(sum(t.pnl_bps for t in trades if t.pnl_bps <= 0))) if trades else 0.0
+            m["wins"] = sum(1 for t in trades if t.pnl_bps > 0)
             out.append(m)
     return {"symbol": sym, "bars": len(bars), "files": used,
             "seconds": round(time.perf_counter() - t0, 1), "results": out}
@@ -183,9 +194,15 @@ def main() -> None:
                               "fee": args.fee, "slip": args.slip}, "runs": {}}
     if out_path.exists() and not args.fresh:
         try:
-            state = json.loads(out_path.read_text(encoding="utf-8"))
+            caricato = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:
-            pass
+            caricato = None
+        if caricato is not None:
+            if caricato.get("params") == state["params"]:
+                state = caricato
+            else:
+                print("checkpoint con parametri diversi: riparto da capo "
+                      f"(salvati {caricato.get('params')})", flush=True)
     done = state.setdefault("runs", {}).setdefault(cfg_tag, {})
     todo = [s for s in syms if s not in done]
 
@@ -235,8 +252,11 @@ def main() -> None:
             continue
         w = sum(m["trades"] * m["expectancy_bps"] for m in allm) / tr
         wr = sum(m["trades"] * m["win_rate"] for m in allm) / tr
-        pf = sum(m["profit_factor"] for m in allm) / len(allm)
-        dd = sum(m["max_dd_bps"] for m in allm)
+        # PF e drawdown aggregati: perdite/vincite sommate tra simboli, non medie di PF
+        gw = sum(m.get("gross_win", 0.0) for m in allm)
+        gl = sum(m.get("gross_loss", 0.0) for m in allm)
+        pf = gw / gl if gl > 0 else 999.0
+        dd = max(m["max_dd_bps"] for m in allm)
         row = {"key": k, "trades": tr, "expectancy_bps": round(w, 2),
                "win_rate": round(wr, 1), "profit_factor": round(pf, 2), "max_dd_bps": dd}
         agg_rows.append(row)

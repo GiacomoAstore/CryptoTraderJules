@@ -85,8 +85,11 @@ class VolatilitaFilteredStrategy:
         self.threshold = float(threshold)
         self.predictor = predictor or VolatilitaPredictor()
         self.tf_ms = int(timeframe_minutes) * 60_000
-        self._by_bucket: dict[int, dict[str, float]] = {
-            int(ts) // self.tf_ms: riga for ts, riga in features_by_ts.items()
+        # le righe di feature sono orarie (ts = inizio dell'ora chiusa): la chiave e'
+        # sempre l'ora, cosi' anche con tf=15 si usa l'ultima ora chiusa e non un
+        # bucket intermedio in cui le feature non esistono (prima -> abstain -> passa)
+        self._by_hour: dict[int, dict[str, float]] = {
+            int(ts) // ORA_MS: riga for ts, riga in features_by_ts.items()
         }
         self.stats: dict[str, int] = {"signals": 0, "buy": 0, "vetoed": 0, "abstain": 0}
 
@@ -98,8 +101,8 @@ class VolatilitaFilteredStrategy:
         if sig.direction != "BUY":
             return sig
         self.stats["buy"] += 1
-        bucket = int(tick["timestamp_ms"]) // self.tf_ms
-        feats = self._by_bucket.get(bucket - 1)
+        ora = int(tick["timestamp_ms"]) // ORA_MS
+        feats = self._by_hour.get(ora - 1)
         decision = self.predictor.decide("BUY", feats, self.threshold)
         if decision.verdict == "abstain":
             self.stats["abstain"] += 1

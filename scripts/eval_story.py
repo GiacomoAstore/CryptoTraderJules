@@ -266,9 +266,15 @@ def main() -> None:
                               "max_bars": args.max_bars}, "symbols": {}}
     if out_path.exists() and not args.fresh:
         try:
-            state = json.loads(out_path.read_text(encoding="utf-8"))
+            caricato = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:
-            pass
+            caricato = None
+        if caricato is not None:
+            if caricato.get("params") == state["params"]:
+                state = caricato
+            else:
+                print("checkpoint con parametri diversi: riparto da capo "
+                      f"(salvati {caricato.get('params')})", flush=True)
     done = state.get("symbols", {})
 
     todo = [s for s in syms if s not in done]

@@ -175,9 +175,15 @@ def main() -> None:
                               "models_dir": str(args.models_dir)}, "splits": {}}
     if out_path.exists() and not args.fresh:
         try:
-            state = json.loads(out_path.read_text(encoding="utf-8"))
+            caricato = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
-            pass
+            caricato = None
+        if caricato is not None:
+            if caricato.get("params") == state["params"]:
+                state = caricato
+            else:
+                print("checkpoint con parametri diversi: riparto da capo "
+                      f"(salvati {caricato.get('params')})", flush=True)
     split_state = state.setdefault("splits", {}).setdefault(args.split, {"months": {}})
     split_state.setdefault("months", {})
 

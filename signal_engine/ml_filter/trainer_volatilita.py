@@ -88,6 +88,8 @@ class VolatilitaTrainer:
             "features": ds["features"],
             "params": {k: v for k, v in self.params.items() if k != "n_jobs"},
             "holdout": holdout,
+            "holdout_note": ("diagnostica del modello probe (70/30 cronologico per coppia-mese): "
+                             "il modello salvato e' riaddestrato su tutte le righe, holdout compreso"),
             "feature_importances": importances,
         }
         path = self.store.save(MODEL_KEY, model, metadata)

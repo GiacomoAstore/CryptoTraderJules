@@ -129,8 +129,9 @@ def simulate(events: list[dict], capital: float, max_open: int) -> dict:
     for i, t in enumerate(events):
         ev.append((int(t["entry_ts"]), 0, i, t))
         ev.append((int(t["exit_ts"]), 1, i, t))
-    # a parita' di ts: prima le uscite (libera lo slot), poi le aperture
-    ev.sort(key=lambda x: (x[0], x[1], x[3]["sym"]))
+    # a parita' di ts: prima le uscite (libera lo slot), poi le aperture.
+    # kind 0 = ingresso, 1 = uscita: -kind mette davanti l'uscita.
+    ev.sort(key=lambda x: (x[0], -x[1], x[3]["sym"]))
 
     equity = capital
     peak = equity
@@ -166,19 +167,24 @@ def simulate(events: list[dict], capital: float, max_open: int) -> dict:
 
 
 def max_concurrent(events: list[dict]) -> tuple[int, float]:
-    """Quante posizioni sarebbero aperte insieme senza limite (max e media sui trade)."""
-    ev: list[tuple] = []
+    """Posizioni aperte insieme senza limite: massimo e media pesata sul tempo."""
+    ev: list[tuple[int, int]] = []
     for t in events:
         ev.append((int(t["entry_ts"]), 1))
         ev.append((int(t["exit_ts"]), -1))  # uscita prima dell'ingresso a parita' di ts
+    if not ev:
+        return 0, 0.0
     ev.sort(key=lambda x: (x[0], x[1]))
     cur = mx = 0
     area = 0
-    for _, d in ev:
+    t_prev = ev[0][0]
+    for ts, d in ev:
+        area += cur * (ts - t_prev)
+        t_prev = ts
         cur += d
         mx = max(mx, cur)
-        area += cur
-    return mx, (area / len(ev) if ev else 0.0)
+    span = ev[-1][0] - ev[0][0]
+    return mx, (area / span if span > 0 else 0.0)
 
 
 def main() -> None:

@@ -149,6 +149,7 @@ def bar_to_ticks(bar: dict, symbol: str, n_ticks: int = 12) -> list[dict]:
             "qty": max(qty_each, D("0.01")),
             "side": side,
             "timestamp_ms": bar["ts"] + i * step_ms,
+            "bar_close": bar["close"],
             "bid_price": bid,
             "ask_price": ask,
             "bid_qty": bid_qty,

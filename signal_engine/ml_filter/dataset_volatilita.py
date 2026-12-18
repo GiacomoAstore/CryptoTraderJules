@@ -45,8 +45,9 @@ def mese(sym: str, month: str, regime_key: str, dsn: str | None = None) -> dict:
     """Righe della tabella proposta + etichette di crescita volatilita' di una coppia-mese.
 
     Ritorna ``{"ts": [...], "righe": [...], "etichette": {ts: 0|1}}``; l'etichetta
-    del mese e' calcolata con i minuti del mese stesso (le ultime 2 ore restano
-    senza etichetta, come il close successivo nel dataset direzionale).
+    del mese e' calcolata con i minuti del mese stesso: restano senza etichetta
+    l'ultima ora (v_succ incompleto) e la PRIMA riga del mese (v_prec chiede il close
+    del minuto precedente, che sta nel mese prima).
     """
     start, end = confini_mese(month)
     repo = _repo(dsn)

@@ -205,9 +205,15 @@ def main() -> None:
                               "models_dir": str(args.models_dir)}, "splits": {}}
     if out_path.exists() and not args.fresh:
         try:
-            state = json.loads(out_path.read_text(encoding="utf-8"))
+            caricato = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
-            pass
+            caricato = None
+        if caricato is not None:
+            if caricato.get("params") == state["params"]:
+                state = caricato
+            else:
+                print("checkpoint con parametri diversi: riparto da capo "
+                      f"(salvati {caricato.get('params')})", flush=True)
     split_state = state.setdefault("splits", {}).setdefault(args.split, {"months": {}})
     split_state.setdefault("months", {})
 
@@ -248,6 +254,9 @@ def main() -> None:
         agg = _aggregate(per)
         # controllo sul label: accuratezza/AUC del modello sulle righe del mese
         righe_lc = [r["label_check"] for r in per.values() if r.get("label_check", {}).get("rows")]
+        errori_lc = sum(1 for r in per.values() if r.get("label_check", {}).get("errore"))
+        if errori_lc:
+            print(f"  ATTENZIONE: label_check in errore per {errori_lc} coppie su {len(per)}", flush=True)
         if righe_lc:
             tot = sum(x["rows"] for x in righe_lc)
             agg["label_check"] = {
@@ -255,17 +264,22 @@ def main() -> None:
                 "accuracy": round(sum(x["accuracy"] * x["rows"] for x in righe_lc) / tot, 4),
                 "grow_rate": round(sum(x["grow_rate"] * x["rows"] for x in righe_lc) / tot, 4),
                 "pred_grow_rate": round(sum(x["pred_grow_rate"] * x["rows"] for x in righe_lc) / tot, 4),
+                "in_sample": args.split == "train",
+                "errors": errori_lc,
             }
             if all(x.get("auc") is not None for x in righe_lc):
-                agg["label_check"]["auc"] = round(
+                # media pesata per righe degli AUC per simbolo: indicativa, non e' l'AUC pooled
+                agg["label_check"]["auc_media_pesata"] = round(
                     sum(x["auc"] * x["rows"] for x in righe_lc) / tot, 4)
         mstate["aggregate"] = agg
         save()
         b, f, s = agg["baseline"], agg["filtered"], agg["signals"]
         lc = agg.get("label_check", {})
+        auc_txt = lc.get("auc_media_pesata", float("nan"))
+        tag = " (in campione)" if args.split == "train" else ""
         print(f"  {month} {reg.key:<18} base {b['trades']:>4} tr  E {b['expectancy_bps']:>7.2f}  |  "
               f"filtro {f['trades']:>4} tr  E {f['expectancy_bps']:>7.2f}  "
-              f"(vetati {s['vetoed']}/{s['buy']})  auc {lc.get('auc', float('nan')):.3f}",
+              f"(vetati {s['vetoed']}/{s['buy']})  auc~ {auc_txt:.3f}{tag}",
               flush=True)
 
     all_per: dict[str, dict] = {}

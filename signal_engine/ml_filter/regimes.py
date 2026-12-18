@@ -17,6 +17,12 @@ non devono mai entrare in addestramento.  L'isolamento e' strutturale:
   risolve il mese passando la CHIAVE del regime a `regime(key).train_month`:
   non esiste un parametro per indirizzare un mese di validazione;
 * la validazione (`regime_for_validation_month`) accetta solo il secondo set.
+
+ATTENZIONE (metodo): il regime e' un'etichetta del MESE intero, decisa a mese
+compiuto; nei dataset entra come colonna uno-a-uno `regime_*`. Non e'
+calcolabile in tempo reale: in produzione va passato come assunzione manuale,
+e le prestazioni misurate nei backtest possono essere ottimistiche rispetto a
+un uso reale in cui il regime del mese non e' ancora noto.
 """
 from __future__ import annotations
 
