@@ -56,6 +56,7 @@ Uso rapido::
 """
 from __future__ import annotations
 
+import bisect
 import os
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -77,6 +78,16 @@ MINUTI_GIORNO = 1440
 GIORNI_AMMESSI = (1440, 4320)
 #: dopo quanti giorni di buco una serie giornaliera riparte (festivi: 1-3 giorni)
 TOLERANZA_GIORNI = 8
+
+#: orizzonti della "tabella proposta" (minuti -> etichetta della colonna)
+ORIZZONTI_PROPOSTA: tuple[tuple[int, str], ...] = ((60, "1h"), (240, "4h"), (1440, "1d"), (4320, "3d"))
+#: le nove funzioni della tabella proposta, uguali per ogni orizzonte
+COLONNE_PROPOSTA: tuple[str, ...] = ("bb_pos", "bb_width_pct", "rsi_14", "stoch_k", "stoch_d",
+                                     "adx_14", "ema_diff_pct", "trend", "ret_1")
+#: EMA della colonna ema_diff_pct / trend (stesse del filtro per regime)
+EMA_RAPIDA, EMA_LENTA = 5, 13
+#: durata di una barra oraria (ms): le righe della tabella proposta sono candele 60m
+ORA_MS = 3_600_000
 
 
 # ---------------------------------------------------------------- utilita' tempo
@@ -375,14 +386,22 @@ class MarketDataRepository:
 
     # ------------------------------------------------------------------ asset
 
-    def simboli(self, minuti: int = 1, start: Any = None, end: Any = None) -> list[str]:
-        """Codici che hanno dati nel periodo richiesto (minuti) o giornaliere con prezzi."""
+    def simboli(self, minuti: int = 1, start: Any = None, end: Any = None,
+                fonte: str | None = None) -> list[str]:
+        """Codici che hanno dati nel periodo richiesto (minuti) o giornaliere con prezzi.
+
+        ``fonte`` filtra le giornaliere per sorgente (es. ``"investing"``: i mercati;
+        ``"apifred"``: le macro; ``"binance"``: i giorni ricavati dai minuti).
+        """
+        parametri: list[Any] = []
         if int(minuti) >= MINUTI_GIORNO:
             sql = ("SELECT DISTINCT codice FROM FINANCE.ASSET_VALORI"
                    " WHERE apertura IS NOT NULL AND chiusura IS NOT NULL")
+            if fonte is not None:
+                sql += " AND fonte = %s"
+                parametri.append(fonte)
         else:
             sql = "SELECT DISTINCT codice FROM FINANCE.ASSET_VALORI_MINUTO WHERE 1 = 1"
-        parametri: list[Any] = []
         inizio, fine = _dt(start), _dt(end)
         if inizio is not None:
             sql += " AND data >= %s"
@@ -797,6 +816,106 @@ class MarketDataRepository:
                     for nome in colonne_regime:
                         riga.pop(nome, None)
         return risultato
+
+    # ------------------------------------ tabella proposta (multi-orizzonte, dal DB)
+
+    def _serie_proposta(self, cod: str, minuti: int, start: Any, end: Any,
+                        ) -> dict[int, dict[str, float]]:
+        """Serie della tabella proposta per un orizzonte: {ts barra: {colonna: valore}}.
+
+        Indicator calcolati dal principio del blocco contiguo che contiene `start`
+        (per i minuti) o dai 120 / 400 giorni prima (per 1 g / 3 g); le righe con
+        un valore mancante (tratto di avvio) non compaiono.
+        """
+        barre = self._barre_caldo(cod, minuti, start, end)
+        passo = minuti * 60_000
+        tolleranza = passo if minuti < MINUTI_GIORNO else TOLERANZA_GIORNI * GIORNO_MS
+        out: dict[int, dict[str, float]] = {}
+        for blocco in _spezza_blocchi(barre, passo, tolleranza):
+            chiusure = [float(b["close"]) for b in blocco]
+            massimi = [float(b["high"]) for b in blocco]
+            minimi = [float(b["low"]) for b in blocco]
+            bb = _serie_bollinger(chiusure)
+            rsi = _serie_rsi(chiusure)
+            stoch = _serie_stoch_rsi(rsi)
+            adx = _serie_adx(massimi, minimi, chiusure)["adx"]
+            rapida = _serie_ema(chiusure, EMA_RAPIDA)
+            lenta = _serie_ema(chiusure, EMA_LENTA)
+            ritorno = _serie_rendimenti(chiusure, (1,))["ret_1"]
+            for i, b in enumerate(blocco):
+                r, s, c = rapida[i], lenta[i], chiusure[i]
+                if r is None or s is None or c == 0:
+                    diff, trend = None, None
+                else:
+                    diff, trend = (s - r) / c * 100.0, (1.0 if r > s else 0.0)
+                valori = (bb["bb_pos"][i], bb["bb_width_pct"][i], rsi[i], stoch["k"][i], stoch["d"][i],
+                          adx[i], diff, trend, ritorno[i])
+                if any(v is None for v in valori):
+                    continue
+                out[int(b["ts"])] = dict(zip(COLONNE_PROPOSTA, valori))  # type: ignore[arg-type]
+        return out
+
+    def caratteristiche_proposta(self, simboli: str | Iterable[str] | None = None, start: Any = None,
+                                 end: Any = None, regime: str | None = None,
+                                 orizzonti: Sequence[tuple[int, str]] = ORIZZONTI_PROPOSTA,
+                                 ) -> dict[str, list[dict]]:
+        """La "tabella proposta" della ricerca multi-orizzonte, calcolata dal DB.
+
+        Una riga per **candela oraria chiusa** (60m): per ciascun orizzonte
+        (1h, 4h, 1d, 3d) le stesse nove funzioni — ``bb_pos``, ``bb_width_pct``,
+        ``rsi_14``, ``stoch_k``, ``stoch_d``, ``adx_14``, ``ema_diff_pct``,
+        ``trend``, ``ret_1`` — con il nome ``<funzione>_<orizzonte>`` (36 colonne).
+        Le funzioni a orizzonte entrano **con lo shift di un orizzonte intero**
+        (stile as-of): valgono solo se la loro barra e' chiusa entro la fine della
+        candela oraria, quindi mai dati del futuro.  La riga esiste solo se tutti
+        e quattro gli orizzonti hanno un valore.
+
+        Con ``regime`` (una chiave di ``ml_filter.regimes.REGIME_KEYS``) aggiunge
+        le quattro colonne uno-a-uno ``regime_<chiave>``; senza, le omette.
+        """
+        try:
+            from .ml_filter import features_single
+        except ImportError:  # importato come modulo di primo livello
+            from ml_filter import features_single
+        chiavi = features_single.REGIME_KEYS
+        if regime is not None and regime not in chiavi:
+            raise KeyError(f"regime sconosciuto '{regime}'. Validi: {list(chiavi)}")
+
+        codici = self._risolvi(simboli, 60, start, end)
+        inizio, fine = _dt(start), _dt(end)
+        inizio_ms = _ms(inizio) if inizio is not None else None
+        fine_ms = _ms(fine) if fine is not None else None
+        tag_base = orizzonti[0][1]
+        out: dict[str, list[dict]] = {}
+        for cod in codici:
+            serie = {tag: self._serie_proposta(cod, minuti, start, end) for minuti, tag in orizzonti}
+            base = serie[tag_base]
+            indici = {tag: sorted(serie[tag]) for _, tag in orizzonti[1:]}
+            righe: list[dict] = []
+            for ts in sorted(base):
+                if inizio_ms is not None and ts < inizio_ms:
+                    continue
+                if fine_ms is not None and ts >= fine_ms:
+                    break
+                riga: dict[str, float] = {f"{c}_{tag_base}": v for c, v in base[ts].items()}
+                chiusura = ts + ORA_MS  # quando la candela oraria e' chiusa
+                completo = True
+                for minuti, tag in orizzonti[1:]:
+                    # barra a orizzonte nota alla chiusura: ts_h + passo <= chiusura
+                    j = bisect.bisect_right(indici[tag], chiusura - minuti * 60_000) - 1
+                    if j < 0:
+                        completo = False
+                        break
+                    for c, v in serie[tag][indici[tag][j]].items():
+                        riga[f"{c}_{tag}"] = v
+                if not completo:
+                    continue
+                if regime is not None:
+                    for k in chiavi:
+                        riga[f"regime_{k}"] = 1.0 if k == regime else 0.0
+                righe.append({"ts": ts, **riga})
+            out[cod] = righe
+        return out
 
 
 def _segnaposto(valori: Sequence[Any]) -> str:

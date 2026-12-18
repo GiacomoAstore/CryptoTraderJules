@@ -21,6 +21,7 @@ The system is built as a microservice architecture using Docker Compose:
 | `llm_optimizer` | Optional Groq-based config tuning |
 | `redis` | Pub/Sub bus |
 | `timescaledb` | Trade history + positions |
+| `finance_mysql` | MySQL 8.4, schema `FINANCE`: daily bars, 1m candles (the engine writes its closed 1m candles here; see `docs/01-architettura-tecnica.md`) |
 
 ## Ports (host)
 
@@ -30,6 +31,7 @@ The system is built as a microservice architecture using Docker Compose:
 | 8000 | API Gateway |
 | 6379 | Redis |
 | 5432 | TimescaleDB |
+| 3399 | finance_mysql (MySQL 8.4) |
 
 ## How to Run
 

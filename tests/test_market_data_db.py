@@ -243,7 +243,11 @@ def test_caratteristiche_uguali_al_calcolo_diretto(repo):
 
 def test_blocchi_e_lacune(repo):
     blocchi = repo.blocchi(["ADA"], 60)["ADA"]
-    assert len(blocchi) == 8
-    assert blocchi[0] == (1654041600000, _ms(_dt("2022-07-01")) - 1)
+    # il primo set storico sono 8 blocchi; dal 16/12/2026 CandleWriter scrive
+    # candele dal vivo (fonte cryptocom_live) in giorni separati, che aprono
+    # blocchi nuovi: qui contano solo quelli dentro il periodo storico
+    storici = [b for b in blocchi if b[0] < _ms(_dt("2026-12-01"))]
+    assert len(storici) == 8
+    assert storici[0] == (1654041600000, _ms(_dt("2022-07-01")) - 1)
     lacune = repo.lacune(["ADA"], 60)
-    assert lacune and lacune["ADA"][0][0] > blocchi[0][1]
+    assert lacune and lacune["ADA"][0][0] > storici[0][1]

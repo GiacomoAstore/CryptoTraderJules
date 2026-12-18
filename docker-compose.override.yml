@@ -1,0 +1,7 @@
+services:
+  api_gateway:
+    ports: !override
+      - "8011:8000"
+  timescaledb:
+    ports: !override
+      - "5433:5432"

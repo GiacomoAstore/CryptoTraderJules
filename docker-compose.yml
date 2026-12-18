@@ -35,17 +35,42 @@ services:
       - path: .env
         required: false
     environment:
-      # FINANCE_DB_DSN del .env punta a 127.0.0.1:3399 (l'host); qui serve il nome
-      # del container finance_mysql, sulla sua rete esterna db_default
+      # FINANCE_DB_DSN del .env punta a 127.0.0.1:3399 (l'host); dentro la pila
+      # si usa il nome del servizio finance_mysql, sulla rete cryptoscalper_net
       FINANCE_DB_DSN: ${FINANCE_DB_DSN_DOCKER:-}
     depends_on:
       redis:
         condition: service_healthy
+      finance_mysql:
+        condition: service_healthy
     networks:
       - cryptoscalper_net
-      - finance_db
     volumes:
       - ./shared_config:/app/shared_config
+    restart: unless-stopped
+
+  # MySQL del progetto finance (schema FINANCE: asset, valori giornalieri e a 1 minuto).
+  # Dati nel volume db_finance_mysql_data; porta 3399 sull'host per gli script e per
+  # il Portale. Lo schema di partenza e' in finance_db/init/01-schema.sql.
+  finance_mysql:
+    image: mysql:8.4
+    container_name: finance_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${FINANCE_MYSQL_ROOT_PASSWORD:?serve FINANCE_MYSQL_ROOT_PASSWORD nel .env}
+      MYSQL_DATABASE: ${FINANCE_MYSQL_DATABASE:-FINANCE}
+    ports:
+      - "127.0.0.1:3399:3306"
+    volumes:
+      - finance_mysql_data:/var/lib/mysql
+      - ./finance_db/init:/docker-entrypoint-initdb.d:ro
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--mysql-native-password=ON"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - cryptoscalper_net
     restart: unless-stopped
 
   risk_manager:
@@ -232,10 +257,13 @@ services:
 networks:
   cryptoscalper_net:
     driver: bridge
-  finance_db:
-    external: true
-    name: db_default
 
 volumes:
   timescaledb_data:
   redis_data:
+  # Volume del database finance (nato il 16/12/2026 col progetto 'db' e poi
+  # trasferito qui): resta esterno, cosi' i dati non si perdono con
+  # 'docker compose down -v'. Su una macchina nuova: docker volume create db_finance_mysql_data
+  finance_mysql_data:
+    external: true
+    name: db_finance_mysql_data

@@ -4,7 +4,7 @@
 CryptoTraderJules è un sistema di trading algoritmico ad alta frequenza/scalping su criptovalute (in particolare `BTC_USDT`), progettato con architettura a microservizi basata su Docker Compose. Il sistema opera in modo nativo su **Crypto.com Spot Exchange**, adottando un modello commissionale asimmetrico (Maker Limit su ingressi e Take Profit, Taker Market su Stop Loss) ed una gestione rigorosa del rischio.
 
 ## 2. Architettura Complessiva del Sistema
-L'architettura è composta da servizi disaccoppiati ed asincroni che comunicano tramite **Redis Pub/Sub** ed un database temporale **TimescaleDB** per lo storico e la persistenza.
+L'architettura è composta da servizi disaccoppiati ed asincroni che comunicano tramite **Redis Pub/Sub** ed un database temporale **TimescaleDB** per lo storico e la persistenza. La pila ospita inoltre **`finance_mysql`** (MySQL 8.4, schema `FINANCE`, porta 3399), il database del progetto finance: `signal_engine` vi scrive le candele 1m chiuse dal motore in parallelo a Redis e vi legge le candele storiche.
 
 ```text
 [ Data Ingestion (Crypto.com WS/REST) ] --(ticks:symbol)--> [ Signal Engine ] --(signals:symbol)--> [ Risk Manager ]
