@@ -130,13 +130,18 @@ def _worker(job: dict) -> dict:
             ),
             bars, sym, fp, fee, slip,
         )
+        pack_base = _pack(es.run_strategy_trades(baseline, bars, sym, fp, fee, slip))
+        pack_filt = _pack(es.run_strategy_trades(filtered, bars, sym, fp, fee, slip))
         return {
             "symbol": sym, "bars": len(bars), "files": used, "feature_rows": len(righe),
             "seconds": round(time.perf_counter() - t0, 1),
-            "baseline": _pack(es.run_strategy_trades(baseline, bars, sym, fp, fee, slip)),
-            "filtered": _pack(es.run_strategy_trades(filtered, bars, sym, fp, fee, slip)),
+            "baseline": pack_base,
+            "filtered": pack_filt,
             "events_base": events_base,
             "events_filt": events_filt,
+            # i due motori (trades e events) sono duplicati: se divergono lo dice qui
+            "engine_check": {"base": len(events_base) == pack_base["trades"],
+                             "filt": len(events_filt) == pack_filt["trades"]},
             "filter": dict(filtered.stats),
             "label_check": controllo,
         }
