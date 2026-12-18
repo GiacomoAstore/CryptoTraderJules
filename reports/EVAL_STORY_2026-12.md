@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 17 dicembre 2026 — aggiunta la sezione 11 (filtro Random Forest per regime, con il conto dei trade bloccati) e, prima, la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -503,5 +503,134 @@ python -m pytest tests/test_ml_filter.py -q
 Uscite: `reports/rf_filter_training.json` (modelli e tenuta interna), `reports/eval_rf_filter.json`
 (per coppia, mese e split), modelli in `signal_engine/ml_filter/models/`.  Tempo: addestramento
 36 s, primo test ~92 s, validazione ~103 s con 16 processi.
+
+## 12. Filtro Random Forest a modello unico
+
+### 12.1 Obiettivo
+
+La sezione 11 lasciava aperto un dubbio: il filtro per regime e' fallito perche' aveva
+**6 caratteristiche** e **un solo mese** per modello (12.000 righe), o perche' la direzione
+dell'ora successiva non e' prevedibile?  Qui si riprova con un **modello solo** addestrato
+su tutti e quattro i mesi insieme (46.852 righe) e su **28 caratteristiche**.  Se il
+dubbio era la poverta' del modello, il filtro deve migliorare; se resta a caso, il filo
+del filtro si chiude.
+
+### 12.2 Metodologia
+
+* **Dati**: primo set (i 4 mesi di addestramento, §11.2) per addestrare e per il primo
+  test; secondo set (2022-06, 2023-10, 2024-04, 2025-07) per la sola inferenza.
+* **Righe**: 46.852 (17 coppie x 4 mesi, 11.815 laterale_calmo, 10.999 alta_volatilita',
+  12.223 rialzo_pulito, 11.815 ribasso_violento), quota rialzo 47,5%.
+* **Caratteristiche** (28, tutte dal passato fino alla barra chiusa t):
+  `ema_fast_bps`, `ema_slow_bps`, `sep_bps`, `trend`, pendenza delle due EMA;
+  rendimento 1h, 3h, 24h in bps; volatilita' 24h; escursione 1h; corpo e ombre della
+  candela; posizione del close nella candela (`close_pos`); rapporto e z della 24
+  (`volume_ratio_24`, `volume_z24`); RSI 14; ATR 14 in bps; posizione nel range 24h;
+  ora e giorno della settimana in seno/coseno; 4 colonne di regime (una calda).
+* **Modello**: `RandomForestClassifier` 300 alberi, profondita' 6, `min_samples_leaf` 100,
+  `max_features` sqrt, `random_state` 42 (stessi iperparametri della §11).
+* **Etichetta**: 1 se il close dell'ora successiva e' maggiore di quello della barra t,
+  0 altrimenti (identica alla §11).
+* **Tenuta interna**: per coppia si addestra sul primo 70% delle ore e si prova sull'ultimo
+  30% (14.093 righe).
+* **Regola del filtro**: BUY scartato se P(rialzo) < 0,5; con meno di 13 ore di storia il
+  filtro si astiene.  Soglia 0,5 unica, nessuna taratura.
+* **Test**: strategia B-60m sep30 (EMA 5/13 sul close 60m), SL 1,8 ATR, TP 3,5 ATR, EOD,
+  fee 0,10%/lato + 2 bps di slippage, 17 coppie, mesi separati (stessi numeri di base
+  della §11: 107 e 213 trade).
+
+### 12.3 Il modello
+
+| Prova | Righe | Quota rialzo | Accuratezza | Bilanciata | AUC | Quota «rialzo» predetta |
+|---|---:|---:|---:|---:|---:|---:|
+| Tenuta interna (30% delle ore) | 14.093 | 47,1% | 51,7% | 50,4% | 0,508 | — |
+| In campione (tutte le ore) | 46.852 | 47,5% | 57,6% | 55,8% | 0,621 | 15,3% |
+| Validazione (tutte le ore, 4 mesi) | 47.381 | 49,2% | 51,4% | 50,9% | 0,522 | 15,6% |
+
+Dentro i mesi di addestramento il modello arriva a 57,6% di accuratezza (AUC 0,621); appena
+le ore sono nuove si schianta a **51,4% con AUC 0,522**, e gia' sulla tenuta interna dello
+stesso periodo vale 51,7% (AUC 0,508).  Il modello predice «rialzo» solo per il **15%** delle
+ore: le probabilita' stanno quasi sempre sotto 0,5, quindi con soglia 0,5 il filtro veta
+quasi tutti i BUY.  Le importanze sono piatte (0,03-0,05 l'una, le due colonne di ora le
+piu' alte): il modello non ha trovato nessuna caratteristica dominante.
+
+### 12.4 Primo test — primo set, con addestramento
+
+| Mese | Regime | Base trade | Base E [bps] | Base Win % | Base somma [bps] | Filtro trade | Filtro E [bps] | Filtro Win % | Filtro somma [bps] | BUY vetati |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2025-09 | laterale_calmo | 15 | +22,29 | 40,0 | +334,3 | 8 | -87,24 | 25,0 | -697,9 | 10/15 |
+| 2026-02 | alta_volatilita | 39 | +2,95 | 35,9 | +114,9 | 21 | -132,81 | 19,0 | -2.789,1 | 20/34 |
+| 2026-08 | rialzo_pulito | 25 | +33,70 | 44,0 | +842,6 | 11 | +150,02 | 54,5 | +1.650,2 | 17/20 |
+| 2026-11 | ribasso_violento | 28 | +25,91 | 46,4 | +725,4 | 13 | +30,89 | 53,8 | +401,6 | 20/27 |
+| **Totale** | | **107** | **+18,85** | **41,1** | **+2.017,2** | **53** | **-27,08** | **35,8** | **-1.435,2** | **67/96** |
+
+67 BUY scartati su 96 (4 astensioni).  Anche **in campione** il filtro peggiora: E da
++18,85 a **-27,08 bps**, somma da +2.017 a **-1.435 bps**.  Due mesi migliorano (2026-08,
+2026-11), due rovinano (2025-09, 2026-02).
+
+### 12.5 Secondo test — secondo set, SOLA INFERENZA
+
+| Mese | Regime | Base trade | Base E [bps] | Base Win % | Base somma [bps] | Filtro trade | Filtro E [bps] | Filtro Win % | Filtro somma [bps] | BUY vetati |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2022-06 | ribasso_violento | 79 | -31,56 | 34,2 | -2.493,5 | 45 | -92,83 | 26,7 | -4.177,2 | 47/80 |
+| 2023-10 | rialzo_pulito | 36 | -82,12 | 33,3 | -2.956,3 | 21 | -187,71 | 19,0 | -3.941,9 | 15/22 |
+| 2024-04 | alta_volatilita | 58 | +98,17 | 50,0 | +5.693,6 | 29 | +73,41 | 41,4 | +2.128,8 | 43/54 |
+| 2025-07 | laterale_calmo | 40 | -58,68 | 32,5 | -2.347,2 | 26 | -134,62 | 23,1 | -3.500,2 | 14/21 |
+| **Totale** | | **213** | **-9,88** | **38,0** | **-2.103,4** | **121** | **-78,43** | **28,1** | **-9.490,5** | **119/177** |
+
+E **-78,43 bps** contro -9,88 bps di base, somma **-9.490 bps** contro -2.103 bps.  Anche
+l'unico mese positivo (2024-04) dimezza il risultato col filtro.  Il filtro veta 119 BUY
+su 177.
+
+### 12.6 Lettura dei numeri
+
+- **Non e' un problema di dati o di caratteristiche.**  Dal regime (6 caratteristiche, 1
+  mese per modello) al modello unico (28 caratteristiche, 4 mesi, 46.852 righe) il verdetto
+  non cambia: fuori campione l'AUC resta ~0,52 e il filtro peggiora.  La previsione della
+  direzione dell'ora successiva e' ~50/50 con queste informazioni.
+- **In campione peggiora anche lui**, a differenza del filtro per regime che in campione
+  migliorava: e' la prova che il «miglioramento» della §11.4 era il modo in cui il modello
+  tagliava i trade sotto la media su un solo mese, non una capacita' previsionale.
+- **Conto dei trade bloccati** (stessi trade meno quelli scartati):
+
+  | Split | Trade bloccati | Di cui vincenti | Win % bloccati | E bloccati [bps] | Somma bloccata [bps] |
+  |---|---:|---:|---:|---:|---:|
+  | Primo set (in campione) | 54 | 25 | 46,3% | +63,9 | +3.452,4 |
+  | Secondo set (validazione) | 92 | 47 | 51,1% | +80,3 | +7.387,1 |
+
+  Fuori campione i bloccati sono **migliori** della base (51,1% di vincenti contro 38,0%,
+  +80,3 bps contro -9,88): il filtro taglia i guadagni e lascia le perdite.  La somma
+  bloccata (+7.387 bps) e' esattamente il peggioramento del totale (-2.103 -> -9.490 bps).
+- **La tenuta interna** (51,7%, AUC 0,508) e' il numero decisivo: dentro gli stessi quattro
+  mesi di addestramento, sul 30% delle ore che il modello non ha visto, la previsione non
+  batte il caso.  Le probabilita' in una banda stretta (predice «rialzo» nel 15% delle ore)
+  rendono la soglia 0,5 un taglio cieco.
+- **Filo chiuso**: il filtro Random Forest, sia a regime sia unico, non e' confermato.
+  `ml_filter.enabled: false` resta in `config.yaml`; i modelli restano nel codice
+  (`signal_engine/ml_filter/`, file `*_single.py` e `models/single.*`) come documento
+  dell'esperimento e non vanno accesi sul bot.
+- **La domanda da qui in avanti** non e' piu' «quale filtro»: la base B-60m gia' perde
+  fuori campione (§10.7, E -9,88 bps su 213 trade), quindi il filtro lavora su un segnale
+  senza vantaggio.  Oppure si allarga il campione per il test di potenza (quanti trade
+  servono per distinguere +18,85 bps da zero), oppure si cambia orizzonte di previsione.
+
+### 12.7 Riproducibilita' (sezione 12)
+
+```
+cd C:\Users\matti\projects\cryptotraderjules
+# addestramento del modello unico (solo primo set) -> signal_engine/ml_filter/models/single.joblib|json
+python scripts/train_rf_single.py
+# primo test (primo set, con addestramento)
+python scripts/eval_rf_single.py --split train --workers 16 --out reports/eval_rf_single.json --fresh
+# test di validazione (secondo set, sola inferenza; senza --fresh conserva il primo)
+python scripts/eval_rf_single.py --split validation --workers 16 --out reports/eval_rf_single.json
+```
+
+Uscite: `reports/rf_single_training.json` (modello, caratteristiche, tenuta interna),
+`reports/rf_single_label_check.json` (accuratezza in campione e in validazione su tutte le
+ore), `reports/eval_rf_single.json` (per coppia, mese e split).  Tempo: addestramento ~1
+minuto, primo test ~100 s, validazione ~110 s con 16 processi.  Richiede `scikit-learn`
+(lo stesso della sezione 11).
+
 
 

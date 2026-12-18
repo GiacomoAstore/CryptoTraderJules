@@ -1,0 +1,18 @@
+{
+ "train": {
+  "rows": 46852,
+  "up_rate": 0.4749,
+  "accuracy": 0.5755,
+  "balanced_accuracy": 0.5582,
+  "auc": 0.6207,
+  "pct_up_predicted": 15.3
+ },
+ "validation": {
+  "rows": 47381,
+  "up_rate": 0.4923,
+  "accuracy": 0.5144,
+  "balanced_accuracy": 0.5091,
+  "auc": 0.5222,
+  "pct_up_predicted": 15.6
+ }
+}
