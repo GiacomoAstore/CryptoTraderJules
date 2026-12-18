@@ -4,8 +4,10 @@ Come il primo filtro per regime (un modello di ``RandomForestClassifier`` per
 ciascuno dei 4 regimi di mercato, ``regimes.REGIME_KEYS``), ma le colonne in
 ingresso sono le 36 della **tabella proposta** dalla ricerca multi-orizzonte
 (9 funzioni x 4 orizzonti: 1h, 4h, 1d, 3d), lette dal DB ``finance_mysql`` con
-``MarketDataRepository.caratteristiche_proposta``, piu' le 4 colonne uno-a-uno
-del regime di mercato indicato a mano (``regime_<chiave>``).
+``MarketDataRepository.caratteristiche_proposta``.  Le 4 colonne uno-a-uno del
+regime (``regime_<chiave>``) sono state tolte il 18/12/2026: non fanno piu'
+parte di ``PROPOSTA_FEATURE_NAMES`` (36 colonne), restano solo nelle righe
+prodotte con ``regime=...`` per i modelli salvati prima (``proposta_<regime>``).
 
 Ogni modello sta in ``ModelStore`` sotto la chiave ``proposta_<regime>``: non
 sovrascrive i modelli ``<regime>`` del primo esperimento.
@@ -28,10 +30,16 @@ ORA_MS = 3_600_000
 
 
 def proposta_feature_names() -> tuple[str, ...]:
-    return (
-        *(f"{c}_{t}" for t in ORIZZONTI_TAG for c in COLONNE_PROPOSTA),
-        *(f"regime_{k}" for k in REGIME_KEYS),
-    )
+    """Le 36 colonne multi-orizzonte (9 funzioni x 4 orizzonti).
+
+    Le 4 colonne ``regime_<chiave>`` sono state tolte (18/12/2026): erano un
+    one-hot del mese scelto a mano, cioe' un'informazione ex-post che nel vivo
+    non esiste.  ``MarketDataRepository.caratteristiche_proposta(regime=...)``
+    continua a produrle se chiamato con un regime (servono ai modelli
+    ``proposta_<regime>`` e ``volatilita_single`` salvati prima), ma non fanno
+    piu' parte delle colonne in ingresso dei modelli nuovi.
+    """
+    return tuple(f"{c}_{t}" for t in ORIZZONTI_TAG for c in COLONNE_PROPOSTA)
 
 
 PROPOSTA_FEATURE_NAMES: tuple[str, ...] = proposta_feature_names()

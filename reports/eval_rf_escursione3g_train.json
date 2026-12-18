@@ -1,0 +1,3063 @@
+{
+ "params": {
+  "caso": "caso2",
+  "timeframe_min": 60,
+  "sep": "30",
+  "fee": "0.0010",
+  "slip": "2",
+  "threshold": 0.3351,
+  "models_dir": "C:\\Users\\matti\\projects\\cryptotraderjules\\signal_engine\\ml_filter\\models"
+ },
+ "splits": {
+  "train": {
+   "months": {
+    "2025-09": {
+     "regime": "laterale_calmo",
+     "per_symbol": {
+      "ATOM": {
+       "symbol": "ATOM",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 85.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -267.81,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -267.8,
+        "gross_win": 0.0,
+        "gross_loss": 267.8
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -267.81,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -267.8,
+        "gross_win": 0.0,
+        "gross_loss": 267.8
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.5259,
+        "base_rate": 0.357,
+        "pred_rate": 0.8311,
+        "auc": 0.8939
+       }
+      },
+      "BCH": {
+       "symbol": "BCH",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.6929,
+        "base_rate": 0.382,
+        "pred_rate": 0.6891,
+        "auc": 0.8852
+       }
+      },
+      "DOT": {
+       "symbol": "DOT",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -300.56,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -300.6,
+        "gross_win": 0.0,
+        "gross_loss": 300.6
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -300.56,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -300.6,
+        "gross_win": 0.0,
+        "gross_loss": 300.6
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.737,
+        "base_rate": 0.4626,
+        "pred_rate": 0.7025,
+        "auc": 0.9276
+       }
+      },
+      "AVAX": {
+       "symbol": "AVAX",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.5,
+       "baseline": {
+        "trades": 5,
+        "wins": 2,
+        "expectancy_bps": 37.87,
+        "win_rate": 40.0,
+        "profit_factor": 1.27,
+        "sharpe": 0.25,
+        "sum_pnl_bps": 189.4,
+        "gross_win": 887.3,
+        "gross_loss": 698.0
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 3.07,
+        "win_rate": 33.3,
+        "profit_factor": 1.02,
+        "sharpe": 0.02,
+        "sum_pnl_bps": 9.2,
+        "gross_win": 441.2,
+        "gross_loss": 432.0
+       },
+       "filter": {
+        "signals": 7,
+        "buy": 4,
+        "vetoed": 2,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.7543,
+        "base_rate": 0.5681,
+        "pred_rate": 0.357,
+        "auc": 0.9418
+       }
+      },
+      "APT": {
+       "symbol": "APT",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.7,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -252.44,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -8.24,
+        "sum_pnl_bps": -504.9,
+        "gross_win": 0.0,
+        "gross_loss": 504.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -252.44,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -8.24,
+        "sum_pnl_bps": -504.9,
+        "gross_win": 0.0,
+        "gross_loss": 504.9
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.6929,
+        "base_rate": 0.4722,
+        "pred_rate": 0.7793,
+        "auc": 0.9373
+       }
+      },
+      "ADA": {
+       "symbol": "ADA",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.8,
+       "baseline": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -308.06,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.09,
+        "sum_pnl_bps": -1232.3,
+        "gross_win": 0.0,
+        "gross_loss": 1232.3
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -308.06,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.09,
+        "sum_pnl_bps": -1232.3,
+        "gross_win": 0.0,
+        "gross_loss": 1232.3
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.62,
+        "base_rate": 0.4203,
+        "pred_rate": 0.8004,
+        "auc": 0.926
+       }
+      },
+      "BTC": {
+       "symbol": "BTC",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 86.7,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.643,
+        "base_rate": 0.428,
+        "pred_rate": 0.7774,
+        "auc": 0.9196
+       }
+      },
+      "DOGE": {
+       "symbol": "DOGE",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 87.2,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -324.8,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -34.51,
+        "sum_pnl_bps": -649.6,
+        "gross_win": 0.0,
+        "gross_loss": 649.6
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -324.8,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -34.51,
+        "sum_pnl_bps": -649.6,
+        "gross_win": 0.0,
+        "gross_loss": 649.6
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8023,
+        "base_rate": 0.4434,
+        "pred_rate": 0.4645,
+        "auc": 0.925
+       }
+      },
+      "ETH": {
+       "symbol": "ETH",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -316.72,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -7.29,
+        "sum_pnl_bps": -633.4,
+        "gross_win": 0.0,
+        "gross_loss": 633.4
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -316.72,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -7.29,
+        "sum_pnl_bps": -633.4,
+        "gross_win": 0.0,
+        "gross_loss": 633.4
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.7735,
+        "base_rate": 0.3973,
+        "pred_rate": 0.5777,
+        "auc": 0.9318
+       }
+      },
+      "LINK": {
+       "symbol": "LINK",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -263.59,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.12,
+        "sum_pnl_bps": -527.2,
+        "gross_win": 0.0,
+        "gross_loss": 527.2
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -263.59,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.12,
+        "sum_pnl_bps": -527.2,
+        "gross_win": 0.0,
+        "gross_loss": 527.2
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.6833,
+        "base_rate": 0.3647,
+        "pred_rate": 0.6699,
+        "auc": 0.9102
+       }
+      },
+      "UNI": {
+       "symbol": "UNI",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 95.3,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 31.77,
+        "win_rate": 33.3,
+        "profit_factor": 1.18,
+        "sharpe": 0.13,
+        "sum_pnl_bps": 95.3,
+        "gross_win": 637.5,
+        "gross_loss": 542.2
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 31.77,
+        "win_rate": 33.3,
+        "profit_factor": 1.18,
+        "sharpe": 0.13,
+        "sum_pnl_bps": 95.3,
+        "gross_win": 637.5,
+        "gross_loss": 542.2
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.7025,
+        "base_rate": 0.3244,
+        "pred_rate": 0.5758,
+        "auc": 0.8088
+       }
+      },
+      "LTC": {
+       "symbol": "LTC",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -284.45,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -284.5,
+        "gross_win": 0.0,
+        "gross_loss": 284.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -284.45,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -284.5,
+        "gross_win": 0.0,
+        "gross_loss": 284.5
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.6372,
+        "base_rate": 0.3301,
+        "pred_rate": 0.6891,
+        "auc": 0.8087
+       }
+      },
+      "NEAR": {
+       "symbol": "NEAR",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 24.76,
+        "win_rate": 33.3,
+        "profit_factor": 1.12,
+        "sharpe": 0.09,
+        "sum_pnl_bps": 74.3,
+        "gross_win": 710.3,
+        "gross_loss": 636.0
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 24.76,
+        "win_rate": 33.3,
+        "profit_factor": 1.12,
+        "sharpe": 0.09,
+        "sum_pnl_bps": 74.3,
+        "gross_win": 710.3,
+        "gross_loss": 636.0
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 3,
+        "vetoed": 2,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8311,
+        "base_rate": 0.4472,
+        "pred_rate": 0.5355,
+        "auc": 0.9446
+       }
+      },
+      "SOL": {
+       "symbol": "SOL",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 274.16,
+        "win_rate": 100.0,
+        "profit_factor": 274.16,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 274.2,
+        "gross_win": 274.2,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 274.16,
+        "win_rate": 100.0,
+        "profit_factor": 274.16,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 274.2,
+        "gross_win": 274.2,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.81,
+        "base_rate": 0.4798,
+        "pred_rate": 0.4242,
+        "auc": 0.8949
+       }
+      },
+      "TRX": {
+       "symbol": "TRX",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.7505,
+        "base_rate": 0.3877,
+        "pred_rate": 0.6104,
+        "auc": 0.8909
+       }
+      },
+      "XLM": {
+       "symbol": "XLM",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 96.0,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 308.33,
+        "win_rate": 100.0,
+        "profit_factor": 308.33,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 308.3,
+        "gross_win": 308.3,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 308.33,
+        "win_rate": 100.0,
+        "profit_factor": 308.33,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 308.3,
+        "gross_win": 308.3,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.5125,
+        "base_rate": 0.4242,
+        "pred_rate": 0.9117,
+        "auc": 0.8963
+       }
+      },
+      "XRP": {
+       "symbol": "XRP",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 71.0,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.5662,
+        "base_rate": 0.4357,
+        "pred_rate": 0.8349,
+        "auc": 0.8931
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 28,
+       "expectancy_bps": -123.53,
+       "win_rate": 21.4,
+       "profit_factor": 0.45,
+       "sum_pnl_bps": -3458.8
+      },
+      "filtered": {
+       "trades": 26,
+       "expectancy_bps": -139.96,
+       "win_rate": 19.2,
+       "profit_factor": 0.39,
+       "sum_pnl_bps": -3639.0
+      },
+      "signals": {
+       "signals": 33,
+       "buy": 16,
+       "vetoed": 4,
+       "abstain": 7
+      },
+      "label_check": {
+       "caso": "caso2",
+       "rows": 8857,
+       "accuracy": 0.6903,
+       "base_rate": 0.4191,
+       "pred_rate": 0.6606,
+       "in_sample": true,
+       "errors": 0,
+       "auc_media_pesata": 0.9021,
+       "auc_coppie": 17,
+       "auc_coppie_tot": 17
+      }
+     }
+    },
+    "2026-02": {
+     "regime": "alta_volatilita",
+     "per_symbol": {
+      "APT": {
+       "symbol": "APT",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 120.6,
+       "baseline": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 140.38,
+        "win_rate": 66.7,
+        "profit_factor": 2.04,
+        "sharpe": 0.62,
+        "sum_pnl_bps": 421.1,
+        "gross_win": 827.1,
+        "gross_loss": 406.0
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 140.38,
+        "win_rate": 66.7,
+        "profit_factor": 2.04,
+        "sharpe": 0.62,
+        "sum_pnl_bps": 421.1,
+        "gross_win": 827.1,
+        "gross_loss": 406.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.6047,
+        "base_rate": 0.2304,
+        "pred_rate": 0.5751,
+        "auc": 0.8539
+       }
+      },
+      "AVAX": {
+       "symbol": "AVAX",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 121.2,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 75.09,
+        "win_rate": 33.3,
+        "profit_factor": 1.52,
+        "sharpe": 0.31,
+        "sum_pnl_bps": 225.3,
+        "gross_win": 662.6,
+        "gross_loss": 437.4
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": 75.09,
+        "win_rate": 33.3,
+        "profit_factor": 1.52,
+        "sharpe": 0.31,
+        "sum_pnl_bps": 225.3,
+        "gross_win": 662.6,
+        "gross_loss": 437.4
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.9197,
+        "base_rate": 0.3721,
+        "pred_rate": 0.4397,
+        "auc": 0.98
+       }
+      },
+      "DOGE": {
+       "symbol": "DOGE",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 121.2,
+       "baseline": {
+        "trades": 7,
+        "wins": 1,
+        "expectancy_bps": -157.03,
+        "win_rate": 14.3,
+        "profit_factor": 0.35,
+        "sharpe": -1.33,
+        "sum_pnl_bps": -1099.2,
+        "gross_win": 585.1,
+        "gross_loss": 1684.4
+       },
+       "filtered": {
+        "trades": 6,
+        "wins": 1,
+        "expectancy_bps": -153.65,
+        "win_rate": 16.7,
+        "profit_factor": 0.39,
+        "sharpe": -1.12,
+        "sum_pnl_bps": -921.9,
+        "gross_win": 585.1,
+        "gross_loss": 1507.0
+       },
+       "filter": {
+        "signals": 8,
+        "buy": 4,
+        "vetoed": 1,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.9175,
+        "base_rate": 0.3235,
+        "pred_rate": 0.389,
+        "auc": 0.9739
+       }
+      },
+      "ATOM": {
+       "symbol": "ATOM",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 121.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 75.57,
+        "win_rate": 50.0,
+        "profit_factor": 1.5,
+        "sharpe": 0.28,
+        "sum_pnl_bps": 151.1,
+        "gross_win": 452.9,
+        "gross_loss": 301.8
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 75.57,
+        "win_rate": 50.0,
+        "profit_factor": 1.5,
+        "sharpe": 0.28,
+        "sum_pnl_bps": 151.1,
+        "gross_win": 452.9,
+        "gross_loss": 301.8
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8541,
+        "base_rate": 0.4355,
+        "pred_rate": 0.463,
+        "auc": 0.9049
+       }
+      },
+      "BTC": {
+       "symbol": "BTC",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 121.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -375.43,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -44.02,
+        "sum_pnl_bps": -750.9,
+        "gross_win": 0.0,
+        "gross_loss": 750.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -375.43,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -44.02,
+        "sum_pnl_bps": -750.9,
+        "gross_win": 0.0,
+        "gross_loss": 750.9
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8118,
+        "base_rate": 0.241,
+        "pred_rate": 0.3446,
+        "auc": 0.8834
+       }
+      },
+      "ADA": {
+       "symbol": "ADA",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 122.0,
+       "baseline": {
+        "trades": 8,
+        "wins": 4,
+        "expectancy_bps": 149.82,
+        "win_rate": 50.0,
+        "profit_factor": 2.42,
+        "sharpe": 1.11,
+        "sum_pnl_bps": 1198.6,
+        "gross_win": 2043.2,
+        "gross_loss": 844.6
+       },
+       "filtered": {
+        "trades": 7,
+        "wins": 4,
+        "expectancy_bps": 197.37,
+        "win_rate": 57.1,
+        "profit_factor": 3.09,
+        "sharpe": 1.35,
+        "sum_pnl_bps": 1381.6,
+        "gross_win": 2043.2,
+        "gross_loss": 661.6
+       },
+       "filter": {
+        "signals": 8,
+        "buy": 6,
+        "vetoed": 1,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.9239,
+        "base_rate": 0.3911,
+        "pred_rate": 0.4376,
+        "auc": 0.9798
+       }
+      },
+      "BCH": {
+       "symbol": "BCH",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 122.3,
+       "baseline": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -320.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.99,
+        "sum_pnl_bps": -1280.1,
+        "gross_win": 0.0,
+        "gross_loss": 1280.1
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 0,
+        "expectancy_bps": -320.03,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.99,
+        "sum_pnl_bps": -1280.1,
+        "gross_win": 0.0,
+        "gross_loss": 1280.1
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.7442,
+        "base_rate": 0.2896,
+        "pred_rate": 0.3594,
+        "auc": 0.8282
+       }
+      },
+      "DOT": {
+       "symbol": "DOT",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 122.6,
+       "baseline": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -67.13,
+        "win_rate": 33.3,
+        "profit_factor": 0.72,
+        "sharpe": -0.28,
+        "sum_pnl_bps": -201.4,
+        "gross_win": 514.0,
+        "gross_loss": 715.4
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 1,
+        "expectancy_bps": -67.13,
+        "win_rate": 33.3,
+        "profit_factor": 0.72,
+        "sharpe": -0.28,
+        "sum_pnl_bps": -201.4,
+        "gross_win": 514.0,
+        "gross_loss": 715.4
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8457,
+        "base_rate": 0.3827,
+        "pred_rate": 0.5032,
+        "auc": 0.9123
+       }
+      },
+      "LTC": {
+       "symbol": "LTC",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 136.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -333.12,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -333.1,
+        "gross_win": 0.0,
+        "gross_loss": 333.1
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -333.12,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -333.1,
+        "gross_win": 0.0,
+        "gross_loss": 333.1
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8774,
+        "base_rate": 0.2981,
+        "pred_rate": 0.4038,
+        "auc": 0.9733
+       }
+      },
+      "UNI": {
+       "symbol": "UNI",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 139.2,
+       "baseline": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -299.77,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.11,
+        "sum_pnl_bps": -899.3,
+        "gross_win": 0.0,
+        "gross_loss": 899.3
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -299.77,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.11,
+        "sum_pnl_bps": -899.3,
+        "gross_win": 0.0,
+        "gross_loss": 899.3
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8689,
+        "base_rate": 0.5032,
+        "pred_rate": 0.5793,
+        "auc": 0.9276
+       }
+      },
+      "ETH": {
+       "symbol": "ETH",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 141.2,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8034,
+        "base_rate": 0.2875,
+        "pred_rate": 0.4376,
+        "auc": 0.9248
+       }
+      },
+      "TRX": {
+       "symbol": "TRX",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 141.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.4419,
+        "base_rate": 0.4419,
+        "pred_rate": 1.0,
+        "auc": 0.7446
+       }
+      },
+      "NEAR": {
+       "symbol": "NEAR",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 142.3,
+       "baseline": {
+        "trades": 3,
+        "wins": 3,
+        "expectancy_bps": 504.84,
+        "win_rate": 100.0,
+        "profit_factor": 1514.52,
+        "sharpe": 5.61,
+        "sum_pnl_bps": 1514.5,
+        "gross_win": 1514.5,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 3,
+        "expectancy_bps": 504.84,
+        "win_rate": 100.0,
+        "profit_factor": 1514.52,
+        "sharpe": 5.61,
+        "sum_pnl_bps": 1514.5,
+        "gross_win": 1514.5,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.9006,
+        "base_rate": 0.4144,
+        "pred_rate": 0.4461,
+        "auc": 0.9583
+       }
+      },
+      "LINK": {
+       "symbol": "LINK",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 143.0,
+       "baseline": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -223.73,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -2.89,
+        "sum_pnl_bps": -671.2,
+        "gross_win": 0.0,
+        "gross_loss": 671.2
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -220.66,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -1.9,
+        "sum_pnl_bps": -441.3,
+        "gross_win": 0.0,
+        "gross_loss": 441.3
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.9027,
+        "base_rate": 0.3214,
+        "pred_rate": 0.3975,
+        "auc": 0.9717
+       }
+      },
+      "SOL": {
+       "symbol": "SOL",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 142.5,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -296.66,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -6.81,
+        "sum_pnl_bps": -593.3,
+        "gross_win": 0.0,
+        "gross_loss": 593.3
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -358.31,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -358.3,
+        "gross_win": 0.0,
+        "gross_loss": 358.3
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8964,
+        "base_rate": 0.3277,
+        "pred_rate": 0.4144,
+        "auc": 0.9696
+       }
+      },
+      "XLM": {
+       "symbol": "XLM",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 141.8,
+       "baseline": {
+        "trades": 5,
+        "wins": 3,
+        "expectancy_bps": 201.67,
+        "win_rate": 60.0,
+        "profit_factor": 2.85,
+        "sharpe": 1.14,
+        "sum_pnl_bps": 1008.3,
+        "gross_win": 1552.0,
+        "gross_loss": 543.7
+       },
+       "filtered": {
+        "trades": 5,
+        "wins": 3,
+        "expectancy_bps": 201.67,
+        "win_rate": 60.0,
+        "profit_factor": 2.85,
+        "sharpe": 1.14,
+        "sum_pnl_bps": 1008.3,
+        "gross_win": 1552.0,
+        "gross_loss": 543.7
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8266,
+        "base_rate": 0.3108,
+        "pred_rate": 0.3996,
+        "auc": 0.9275
+       }
+      },
+      "XRP": {
+       "symbol": "XRP",
+       "bars": 672,
+       "files": 1,
+       "feature_rows": 545,
+       "seconds": 82.5,
+       "baseline": {
+        "trades": 6,
+        "wins": 3,
+        "expectancy_bps": 115.84,
+        "win_rate": 50.0,
+        "profit_factor": 1.89,
+        "sharpe": 0.74,
+        "sum_pnl_bps": 695.0,
+        "gross_win": 1472.1,
+        "gross_loss": 777.1
+       },
+       "filtered": {
+        "trades": 4,
+        "wins": 3,
+        "expectancy_bps": 285.19,
+        "win_rate": 75.0,
+        "profit_factor": 4.44,
+        "sharpe": 1.55,
+        "sum_pnl_bps": 1140.7,
+        "gross_win": 1472.1,
+        "gross_loss": 331.4
+       },
+       "filter": {
+        "signals": 6,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 473,
+        "accuracy": 0.8943,
+        "base_rate": 0.3256,
+        "pred_rate": 0.4144,
+        "auc": 0.9623
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 55,
+       "expectancy_bps": -11.17,
+       "win_rate": 34.5,
+       "profit_factor": 0.94,
+       "sum_pnl_bps": -614.6
+      },
+      "filtered": {
+       "trades": 49,
+       "expectancy_bps": 13.39,
+       "win_rate": 38.8,
+       "profit_factor": 1.07,
+       "sum_pnl_bps": 656.3
+      },
+      "signals": {
+       "signals": 65,
+       "buy": 26,
+       "vetoed": 6,
+       "abstain": 5
+      },
+      "label_check": {
+       "caso": "caso2",
+       "rows": 8041,
+       "accuracy": 0.8255,
+       "base_rate": 0.3469,
+       "pred_rate": 0.4708,
+       "in_sample": true,
+       "errors": 0,
+       "auc_media_pesata": 0.9221,
+       "auc_coppie": 17,
+       "auc_coppie_tot": 17
+      }
+     }
+    },
+    "2026-08": {
+     "regime": "rialzo_pulito",
+     "per_symbol": {
+      "BTC": {
+       "symbol": "BTC",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 124.4,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.7761,
+        "base_rate": 0.4716,
+        "pred_rate": 0.6367,
+        "auc": 0.8892
+       }
+      },
+      "DOT": {
+       "symbol": "DOT",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 130.3,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 572.44,
+        "win_rate": 100.0,
+        "profit_factor": 572.44,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 572.4,
+        "gross_win": 572.4,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 572.44,
+        "win_rate": 100.0,
+        "profit_factor": 572.44,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 572.4,
+        "gross_win": 572.4,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8569,
+        "base_rate": 0.2495,
+        "pred_rate": 0.3046,
+        "auc": 0.9368
+       }
+      },
+      "ATOM": {
+       "symbol": "ATOM",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 130.7,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 83.81,
+        "win_rate": 50.0,
+        "profit_factor": 1.51,
+        "sharpe": 0.29,
+        "sum_pnl_bps": 167.6,
+        "gross_win": 496.5,
+        "gross_loss": 328.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 83.81,
+        "win_rate": 50.0,
+        "profit_factor": 1.51,
+        "sharpe": 0.29,
+        "sum_pnl_bps": 167.6,
+        "gross_win": 496.5,
+        "gross_loss": 328.9
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8239,
+        "base_rate": 0.4991,
+        "pred_rate": 0.4771,
+        "auc": 0.8621
+       }
+      },
+      "BCH": {
+       "symbol": "BCH",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 130.6,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -244.88,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -11.63,
+        "sum_pnl_bps": -489.8,
+        "gross_win": 0.0,
+        "gross_loss": 489.8
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -274.64,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -274.6,
+        "gross_win": 0.0,
+        "gross_loss": 274.6
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8349,
+        "base_rate": 0.2826,
+        "pred_rate": 0.4257,
+        "auc": 0.9586
+       }
+      },
+      "APT": {
+       "symbol": "APT",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 131.1,
+       "baseline": {
+        "trades": 3,
+        "wins": 3,
+        "expectancy_bps": 643.41,
+        "win_rate": 100.0,
+        "profit_factor": 1930.22,
+        "sharpe": 10.44,
+        "sum_pnl_bps": 1930.2,
+        "gross_win": 1930.2,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 697.58,
+        "win_rate": 100.0,
+        "profit_factor": 697.58,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 697.6,
+        "gross_win": 697.6,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8661,
+        "base_rate": 0.2422,
+        "pred_rate": 0.3211,
+        "auc": 0.9559
+       }
+      },
+      "AVAX": {
+       "symbol": "AVAX",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 131.2,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 175.52,
+        "win_rate": 50.0,
+        "profit_factor": 2.57,
+        "sharpe": 0.62,
+        "sum_pnl_bps": 351.0,
+        "gross_win": 574.6,
+        "gross_loss": 223.6
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 574.62,
+        "win_rate": 100.0,
+        "profit_factor": 574.62,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 574.6,
+        "gross_win": 574.6,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.7651,
+        "base_rate": 0.3725,
+        "pred_rate": 0.5229,
+        "auc": 0.8815
+       }
+      },
+      "ADA": {
+       "symbol": "ADA",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 131.4,
+       "baseline": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -264.35,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -4.51,
+        "sum_pnl_bps": -793.0,
+        "gross_win": 0.0,
+        "gross_loss": 793.0
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -264.35,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -4.51,
+        "sum_pnl_bps": -793.0,
+        "gross_win": 0.0,
+        "gross_loss": 793.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.9431,
+        "base_rate": 0.2404,
+        "pred_rate": 0.2789,
+        "auc": 0.9896
+       }
+      },
+      "DOGE": {
+       "symbol": "DOGE",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 131.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -219.02,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -219.0,
+        "gross_win": 0.0,
+        "gross_loss": 219.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8037,
+        "base_rate": 0.433,
+        "pred_rate": 0.5486,
+        "auc": 0.9263
+       }
+      },
+      "ETH": {
+       "symbol": "ETH",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 80.7,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -266.75,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -266.7,
+        "gross_win": 0.0,
+        "gross_loss": 266.7
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -266.75,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -266.7,
+        "gross_win": 0.0,
+        "gross_loss": 266.7
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.6202,
+        "base_rate": 0.4972,
+        "pred_rate": 0.7376,
+        "auc": 0.8167
+       }
+      },
+      "TRX": {
+       "symbol": "TRX",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 85.2,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.7615,
+        "base_rate": 0.5009,
+        "pred_rate": 0.7394,
+        "auc": 0.9256
+       }
+      },
+      "LINK": {
+       "symbol": "LINK",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 87.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -322.52,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -322.5,
+        "gross_win": 0.0,
+        "gross_loss": 322.5
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -322.52,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -322.5,
+        "gross_win": 0.0,
+        "gross_loss": 322.5
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8367,
+        "base_rate": 0.6514,
+        "pred_rate": 0.6899,
+        "auc": 0.8241
+       }
+      },
+      "NEAR": {
+       "symbol": "NEAR",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 87.7,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 444.76,
+        "win_rate": 100.0,
+        "profit_factor": 444.76,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 444.8,
+        "gross_win": 444.8,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 444.76,
+        "win_rate": 100.0,
+        "profit_factor": 444.76,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 444.8,
+        "gross_win": 444.8,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.7028,
+        "base_rate": 0.3174,
+        "pred_rate": 0.556,
+        "auc": 0.8475
+       }
+      },
+      "LTC": {
+       "symbol": "LTC",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 87.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -262.01,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -262.0,
+        "gross_win": 0.0,
+        "gross_loss": 262.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.6239,
+        "base_rate": 0.3413,
+        "pred_rate": 0.7138,
+        "auc": 0.9373
+       }
+      },
+      "SOL": {
+       "symbol": "SOL",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 87.9,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -275.96,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -11.51,
+        "sum_pnl_bps": -551.9,
+        "gross_win": 0.0,
+        "gross_loss": 551.9
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -275.96,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -11.51,
+        "sum_pnl_bps": -551.9,
+        "gross_win": 0.0,
+        "gross_loss": 551.9
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.5927,
+        "base_rate": 0.5578,
+        "pred_rate": 0.811,
+        "auc": 0.7779
+       }
+      },
+      "XLM": {
+       "symbol": "XLM",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 87.2,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -158.02,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -45.49,
+        "sum_pnl_bps": -316.0,
+        "gross_win": 0.0,
+        "gross_loss": 316.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -366.41,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -366.4,
+        "gross_win": 0.0,
+        "gross_loss": 366.4
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 2,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.9303,
+        "base_rate": 0.3064,
+        "pred_rate": 0.3138,
+        "auc": 0.9499
+       }
+      },
+      "UNI": {
+       "symbol": "UNI",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 88.1,
+       "baseline": {
+        "trades": 3,
+        "wins": 3,
+        "expectancy_bps": 366.34,
+        "win_rate": 100.0,
+        "profit_factor": 1099.03,
+        "sharpe": 12.8,
+        "sum_pnl_bps": 1099.0,
+        "gross_win": 1099.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 3,
+        "vetoed": 3,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.7688,
+        "base_rate": 0.5083,
+        "pred_rate": 0.4128,
+        "auc": 0.85
+       }
+      },
+      "XRP": {
+       "symbol": "XRP",
+       "bars": 744,
+       "files": 1,
+       "feature_rows": 617,
+       "seconds": 63.6,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 381.23,
+        "win_rate": 100.0,
+        "profit_factor": 381.23,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 381.2,
+        "gross_win": 381.2,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 545,
+        "accuracy": 0.8734,
+        "base_rate": 0.2881,
+        "pred_rate": 0.3633,
+        "auc": 0.9468
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 26,
+       "expectancy_bps": 66.36,
+       "win_rate": 42.3,
+       "profit_factor": 1.46,
+       "sum_pnl_bps": 1725.3
+      },
+      "filtered": {
+       "trades": 15,
+       "expectancy_bps": -7.87,
+       "win_rate": 33.3,
+       "profit_factor": 0.96,
+       "sum_pnl_bps": -118.1
+      },
+      "signals": {
+       "signals": 37,
+       "buy": 16,
+       "vetoed": 12,
+       "abstain": 0
+      },
+      "label_check": {
+       "caso": "caso2",
+       "rows": 9265,
+       "accuracy": 0.7871,
+       "base_rate": 0.3976,
+       "pred_rate": 0.5208,
+       "in_sample": true,
+       "errors": 0,
+       "auc_media_pesata": 0.8986,
+       "auc_coppie": 17,
+       "auc_coppie_tot": 17
+      }
+     }
+    },
+    "2026-11": {
+     "regime": "ribasso_violento",
+     "per_symbol": {
+      "ATOM": {
+       "symbol": "ATOM",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.2,
+       "baseline": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 10.27,
+        "win_rate": 50.0,
+        "profit_factor": 1.06,
+        "sharpe": 0.04,
+        "sum_pnl_bps": 20.5,
+        "gross_win": 374.1,
+        "gross_loss": 353.6
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 1,
+        "expectancy_bps": 10.27,
+        "win_rate": 50.0,
+        "profit_factor": 1.06,
+        "sharpe": 0.04,
+        "sum_pnl_bps": 20.5,
+        "gross_win": 374.1,
+        "gross_loss": 353.6
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8407,
+        "base_rate": 0.2361,
+        "pred_rate": 0.1574,
+        "auc": 0.7675
+       }
+      },
+      "BCH": {
+       "symbol": "BCH",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.4,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 385.16,
+        "win_rate": 100.0,
+        "profit_factor": 385.16,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 385.2,
+        "gross_win": 385.2,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 385.16,
+        "win_rate": 100.0,
+        "profit_factor": 385.16,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 385.2,
+        "gross_win": 385.2,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.7946,
+        "base_rate": 0.2342,
+        "pred_rate": 0.1939,
+        "auc": 0.7375
+       }
+      },
+      "AVAX": {
+       "symbol": "AVAX",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.5,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8791,
+        "base_rate": 0.1344,
+        "pred_rate": 0.1363,
+        "auc": 0.649
+       }
+      },
+      "APT": {
+       "symbol": "APT",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 551.38,
+        "win_rate": 100.0,
+        "profit_factor": 551.38,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 551.4,
+        "gross_win": 551.4,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 551.38,
+        "win_rate": 100.0,
+        "profit_factor": 551.38,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 551.4,
+        "gross_win": 551.4,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.904,
+        "base_rate": 0.1171,
+        "pred_rate": 0.167,
+        "auc": 0.9202
+       }
+      },
+      "DOGE": {
+       "symbol": "DOGE",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.9,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9175,
+        "base_rate": 0.1516,
+        "pred_rate": 0.1536,
+        "auc": 0.9455
+       }
+      },
+      "BTC": {
+       "symbol": "BTC",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 83.9,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 393.71,
+        "win_rate": 100.0,
+        "profit_factor": 393.71,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 393.7,
+        "gross_win": 393.7,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 1,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9501,
+        "base_rate": 0.0825,
+        "pred_rate": 0.0557,
+        "auc": 0.9717
+       }
+      },
+      "ADA": {
+       "symbol": "ADA",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 84.1,
+       "baseline": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 391.58,
+        "win_rate": 100.0,
+        "profit_factor": 391.58,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 391.6,
+        "gross_win": 391.6,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 1,
+        "expectancy_bps": 391.58,
+        "win_rate": 100.0,
+        "profit_factor": 391.58,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 391.6,
+        "gross_win": 391.6,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9405,
+        "base_rate": 0.1267,
+        "pred_rate": 0.1401,
+        "auc": 0.9516
+       }
+      },
+      "DOT": {
+       "symbol": "DOT",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 84.6,
+       "baseline": {
+        "trades": 4,
+        "wins": 1,
+        "expectancy_bps": -89.64,
+        "win_rate": 25.0,
+        "profit_factor": 0.58,
+        "sharpe": -0.51,
+        "sum_pnl_bps": -358.5,
+        "gross_win": 495.3,
+        "gross_loss": 853.8
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -272.68,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -3.12,
+        "sum_pnl_bps": -545.4,
+        "gross_win": 0.0,
+        "gross_loss": 545.4
+       },
+       "filter": {
+        "signals": 5,
+        "buy": 3,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9386,
+        "base_rate": 0.1036,
+        "pred_rate": 0.1536,
+        "auc": 0.981
+       }
+      },
+      "NEAR": {
+       "symbol": "NEAR",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 92.4,
+       "baseline": {
+        "trades": 6,
+        "wins": 3,
+        "expectancy_bps": 113.51,
+        "win_rate": 50.0,
+        "profit_factor": 1.68,
+        "sharpe": 0.6,
+        "sum_pnl_bps": 681.1,
+        "gross_win": 1688.0,
+        "gross_loss": 1006.9
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 2,
+        "expectancy_bps": 330.78,
+        "win_rate": 66.7,
+        "profit_factor": 3.71,
+        "sharpe": 1.16,
+        "sum_pnl_bps": 992.3,
+        "gross_win": 1358.3,
+        "gross_loss": 365.9
+       },
+       "filter": {
+        "signals": 8,
+        "buy": 4,
+        "vetoed": 4,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8944,
+        "base_rate": 0.2246,
+        "pred_rate": 0.1843,
+        "auc": 0.9514
+       }
+      },
+      "ETH": {
+       "symbol": "ETH",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 93.8,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 1,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9578,
+        "base_rate": 0.1075,
+        "pred_rate": 0.0921,
+        "auc": 0.9879
+       }
+      },
+      "LTC": {
+       "symbol": "LTC",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 93.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -372.34,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -372.3,
+        "gross_win": 0.0,
+        "gross_loss": 372.3
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -372.34,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -372.3,
+        "gross_win": 0.0,
+        "gross_loss": 372.3
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8388,
+        "base_rate": 0.238,
+        "pred_rate": 0.0921,
+        "auc": 0.9558
+       }
+      },
+      "LINK": {
+       "symbol": "LINK",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 94.5,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -123.65,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -123.6,
+        "gross_win": 0.0,
+        "gross_loss": 123.6
+       },
+       "filtered": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -123.65,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -123.6,
+        "gross_win": 0.0,
+        "gross_loss": 123.6
+       },
+       "filter": {
+        "signals": 2,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8676,
+        "base_rate": 0.2054,
+        "pred_rate": 0.0921,
+        "auc": 0.9592
+       }
+      },
+      "SOL": {
+       "symbol": "SOL",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 94.1,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.9136,
+        "base_rate": 0.215,
+        "pred_rate": 0.2361,
+        "auc": 0.9596
+       }
+      },
+      "TRX": {
+       "symbol": "TRX",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 94.8,
+       "baseline": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 0,
+        "buy": 0,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.6641,
+        "base_rate": 0.2226,
+        "pred_rate": 0.5278,
+        "auc": 0.9334
+       }
+      },
+      "UNI": {
+       "symbol": "UNI",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 94.8,
+       "baseline": {
+        "trades": 1,
+        "wins": 0,
+        "expectancy_bps": -411.55,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": -411.5,
+        "gross_win": 0.0,
+        "gross_loss": 411.5
+       },
+       "filtered": {
+        "trades": 0,
+        "wins": 0,
+        "expectancy_bps": 0.0,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": 0.0,
+        "sum_pnl_bps": 0.0,
+        "gross_win": 0.0,
+        "gross_loss": 0.0
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 2,
+        "vetoed": 1,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8964,
+        "base_rate": 0.1881,
+        "pred_rate": 0.1727,
+        "auc": 0.9213
+       }
+      },
+      "XLM": {
+       "symbol": "XLM",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 94.3,
+       "baseline": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -198.26,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -2.13,
+        "sum_pnl_bps": -594.8,
+        "gross_win": 0.0,
+        "gross_loss": 594.8
+       },
+       "filtered": {
+        "trades": 3,
+        "wins": 0,
+        "expectancy_bps": -198.26,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -2.13,
+        "sum_pnl_bps": -594.8,
+        "gross_win": 0.0,
+        "gross_loss": 594.8
+       },
+       "filter": {
+        "signals": 3,
+        "buy": 1,
+        "vetoed": 0,
+        "abstain": 1
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8369,
+        "base_rate": 0.1132,
+        "pred_rate": 0.1612,
+        "auc": 0.7402
+       }
+      },
+      "XRP": {
+       "symbol": "XRP",
+       "bars": 720,
+       "files": 1,
+       "feature_rows": 593,
+       "seconds": 65.9,
+       "baseline": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -163.51,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -7.3,
+        "sum_pnl_bps": -327.0,
+        "gross_win": 0.0,
+        "gross_loss": 327.0
+       },
+       "filtered": {
+        "trades": 2,
+        "wins": 0,
+        "expectancy_bps": -163.51,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "sharpe": -7.3,
+        "sum_pnl_bps": -327.0,
+        "gross_win": 0.0,
+        "gross_loss": 327.0
+       },
+       "filter": {
+        "signals": 4,
+        "buy": 2,
+        "vetoed": 0,
+        "abstain": 0
+       },
+       "label_check": {
+        "rows": 521,
+        "accuracy": 0.8714,
+        "base_rate": 0.2726,
+        "pred_rate": 0.2015,
+        "auc": 0.963
+       }
+      }
+     },
+     "aggregate": {
+      "baseline": {
+       "trades": 24,
+       "expectancy_bps": 9.83,
+       "win_rate": 37.5,
+       "profit_factor": 1.06,
+       "sum_pnl_bps": 235.8
+      },
+      "filtered": {
+       "trades": 17,
+       "expectancy_bps": 22.23,
+       "win_rate": 35.3,
+       "profit_factor": 1.14,
+       "sum_pnl_bps": 377.9
+      },
+      "signals": {
+       "signals": 45,
+       "buy": 19,
+       "vetoed": 8,
+       "abstain": 1
+      },
+      "label_check": {
+       "caso": "caso2",
+       "rows": 8857,
+       "accuracy": 0.8768,
+       "base_rate": 0.1749,
+       "pred_rate": 0.1716,
+       "in_sample": true,
+       "errors": 0,
+       "auc_media_pesata": 0.8998,
+       "auc_coppie": 17,
+       "auc_coppie_tot": 17
+      }
+     }
+    }
+   },
+   "aggregate": {
+    "baseline": {
+     "trades": 133,
+     "expectancy_bps": -15.88,
+     "win_rate": 33.8,
+     "profit_factor": 0.91,
+     "sum_pnl_bps": -2112.3
+    },
+    "filtered": {
+     "trades": 107,
+     "expectancy_bps": -25.45,
+     "win_rate": 32.7,
+     "profit_factor": 0.87,
+     "sum_pnl_bps": -2722.9
+    },
+    "signals": {
+     "signals": 180,
+     "buy": 77,
+     "vetoed": 30,
+     "abstain": 13
+    },
+    "label_check": {
+     "caso": "caso2",
+     "rows": 35020,
+     "accuracy": 0.7941,
+     "base_rate": 0.3351,
+     "pred_rate": 0.4564,
+     "in_sample": true,
+     "errors": 0,
+     "auc_media_pesata": 0.9052,
+     "auc_coppie": 68,
+     "auc_coppie_tot": 68
+    }
+   }
+  }
+ }
+}

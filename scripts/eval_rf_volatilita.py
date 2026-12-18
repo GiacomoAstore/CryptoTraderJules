@@ -11,8 +11,8 @@ split validation : secondo set (4 mesi di validazione).  SOLA INFERENZA: lo
 
 Stessa strategia e parametri di eval_rf_filter / eval_rf_single / eval_rf_proposta:
 EMACandleStrategy B (EMA 5/13 su close di candele 60m, soglia 30 bps), SL 1.8 ATR,
-TP 3.5 ATR, EOD, fee 0,10% per lato, slippage 2 bps.  Feature: le 40 colonne della
-tabella proposta lette dal DB `finance_mysql`.  Un BUY passa solo se
+TP 3.5 ATR, EOD, fee 0,10% per lato, slippage 2 bps.  Feature: le 36 colonne della
+tabella proposta (senza ``regime_*``) lette dal DB `finance_mysql`.  Un BUY passa solo se
 P(volatilita' in crescita) >= --threshold; i SELL passano.
 
 Uscita: reports/eval_rf_volatilita.json (checkpoint per coppia, --fresh per azzerare).

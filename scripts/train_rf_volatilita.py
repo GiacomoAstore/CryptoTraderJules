@@ -2,8 +2,9 @@
 Addestra il Random Forest UNICO sulla crescita della volatilita'.
 
 Dati: SOLO il primo set (4 mesi di addestramento: 2025-09, 2026-02, 2026-08,
-2026-11), letti dal DB `finance_mysql`: 40 colonne della tabella proposta
-(36 multi-orizzonte + 4 regime uno-a-uno).  Etichetta = 1 se la volatilita'
+2026-11), letti dal DB `finance_mysql`: 36 colonne della tabella proposta
+(9 funzioni x 4 orizzonti; le 4 `regime_*` sono state tolte il 18/12/2026).
+Etichetta = 1 se la volatilita'
 realizzata dell'ora successiva (60 minuti dopo la chiusura della candela) e'
 maggiore di quella dell'ora precedente.  I 4 mesi di validazione non sono
 toccati.

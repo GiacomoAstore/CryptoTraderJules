@@ -1,7 +1,7 @@
 """Dataset del filtro volatilita' (modello unico) letto dal DB ``finance_mysql``.
 
-Feature: le 40 colonne della tabella proposta (36 multi-orizzonte + 4 regime
-uno-a-uno), righe orarie chiuse.  Etichetta: 1 se la volatilita' realizzata
+Feature: le 36 colonne della tabella proposta (9 funzioni x 4 orizzonti), righe
+orarie chiuse; le 4 colonne ``regime_*`` sono state tolte il 18/12/2026.  Etichetta: 1 se la volatilita' realizzata
 dell'ora che inizia alla chiusura della candela (t1 = ts + 60 min) e' maggiore
 di quella dell'ora precedente, altrimenti 0.
 

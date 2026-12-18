@@ -1,8 +1,10 @@
 """Filtro Random Forest a MODELLO UNICO sulla VOLATILITA' dell'ora successiva.
 
 Un solo ``RandomForestClassifier`` per tutti i 4 mesi di addestramento (come la
-variante "modello unico"), con le 40 colonne della tabella proposta: 36 funzioni
-multi-orizzonte (1h, 4h, 1d, 3d) + 4 colonne uno-a-uno del regime di mercato.
+variante "modello unico"), con le 36 colonne della tabella proposta: le 9
+funzioni x 4 orizzonti (1h, 4h, 1d, 3d).  Le 4 colonne ``regime_*`` sono state
+tolte il 18/12/2026 (restano solo nelle righe prodotte con ``regime=...`` per i
+modelli salvati prima).
 
 L'etichetta NON e' la direzione ma la CRESCITA della volatilita' realizzata:
 1 se la volatilita' dell'ora che comincia alla chiusura della candela oraria
@@ -22,7 +24,7 @@ from .proposta import ORA_MS, PROPOSTA_FEATURE_NAMES
 
 #: chiave del modello in ``ModelStore`` (non sovrascrive i modelli precedenti)
 MODEL_KEY = "volatilita_single"
-#: colonne in ingresso = le stesse 40 della tabella proposta
+#: colonne in ingresso = le 36 (senza regime) della tabella proposta
 VOLATILITA_FEATURE_NAMES: tuple[str, ...] = PROPOSTA_FEATURE_NAMES
 
 

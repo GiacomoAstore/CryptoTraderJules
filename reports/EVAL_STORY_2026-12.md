@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 18 dicembre 2026 — aggiunta la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -1080,3 +1080,361 @@ Moduli: `signal_engine/ml_filter/volatilita.py` (`VOLATILITA_FEATURE_NAMES`,
 `reports/eval_rf_volatilita.json`. Ogni coppia-mese in eval costa ~2-4 min di
 query (caratteristiche proposta + 43.200 candele 1m lette dal DB per coppia-mese,
 con 12 processi insieme): ~15 min per l'intero split.
+
+---
+
+## 18. Filtro Random Forest sul BIAS DI ESCURSIONE: 36 colonne senza regime, tre casi, validazione, portafoglio e soglie
+
+Obiettivo: verificare se il prezzo, nell'ora successiva a t1, tende a salire **piu' di
+quanto scende**. Bersaglio nuovo, che non guarda al solo ritorno:
+`bias = (salita - discesa) / (salita + discesa)` dove `salita = M - P`, `discesa = P - m`,
+`P` = prezzo a t1, `M` e `m` = massimo e minimo di `[t1, t1+60m)` (candele 1m chiuse).
+Bias > 1/3 vuol dire salita > 2 volte la discesa. Su 97.608 ore di storico: bias > 1/3 nel
+34,5% delle ore, bias > 1/2 nel 27,3%, bias < -1/3 nel 35%. Un'ora senza escursione
+(M = m) non ha bias e si scarta.
+
+In piu' si **tolgono le 4 colonne `regime_*`** dalla tabella proposta (da 40 a 36
+colonne): erano valori calcolati sul mese intero, quindi noti solo dopo aver visto come
+il mese e' andato (ex-post) e non generalizzabili. Restano 9 funzioni x 4 orizzonti
+(1h, 4h, 1d, 3d). Anche il filtro volatilita' (`volatilita_single`) e' stato riaddestrato
+sulle 36 colonne: AUC 0,559 sul test di tenuta, 51,6% bilanciata, in campione come prima.
+
+### 18.1 Dati e bersaglio
+
+| Voce | Valore |
+| --- | --- |
+| Feature | 36 colonne della tabella proposta: 9 funzioni x 4 orizzonti (1h, 4h, 1d, 3d), **senza** le 4 `regime_*` |
+| Bersaglio | caso2: bias > 1/3 (34,7%); caso3: bias > 1/2 (27,7%); specchio: bias < -1/3 (36,6%) |
+| Righe | 39.848 (4 mesi di addestramento, 17 coppie); ultime 2 ore di ogni mese senza etichetta |
+| Validazione | 4 mesi del secondo set (2022-06, 2023-10, 2024-04, 2025-07), 40.480 righe, sola inferenza |
+| Modelli | 3 `RandomForestClassifier` (chiavi `escursione_caso2`, `escursione_caso3`, `escursione_specchio`), 300 alberi, profondita' 6, foglia minima 100, `max_features` sqrt, `random_state` 42 |
+| Regola d'ingresso | un BUY passa solo se P(caso) >= soglia; i SELL passano sempre; riga mancante = astensione (passa) |
+
+Tenuta interna cronologica (ultimo 30% delle ore di ogni coppia-mese, 11.985 righe):
+
+| Caso | Base rate | Accuracy | Bilanciata | AUC |
+| --- | ---: | ---: | ---: | ---: |
+| caso2 (bias > 1/3) | 34,69% | 66,17% | 50,0% | 0,4789 |
+| caso3 (bias > 1/2) | 27,66% | 73,43% | 50,0% | 0,4779 |
+| specchio (bias < -1/3) | 36,62% | 62,86% | 50,0% | 0,4921 |
+
+L'accuratezza alta e' la maggioranza «no»; la bilanciata sta esattamente a 50% e l'AUC
+sotto 0,5: **il modello indovina meno del caso**. Importanze in testa per il caso2:
+`bb_pos_1h` 0,089, `ret_1_1h` 0,067, `rsi_14_1h` 0,055, `ema_diff_pct_1h` 0,046 — pesano
+solo le colonne a 1h.
+
+### 18.2 Caso2 in campione (primo set, 4 mesi veduti dal modello)
+
+| Mese | Regime | Base tr | Base E [bps] | Filtro tr | Filtro E [bps] | Vetati/BUY | Astens. | Acc. label | Base rate | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-09 | laterale calmo | 28 | -123,53 | 21 | -208,25 | 10/17 | 7 | 66,3% | 33,7% | 0,604 |
+| 2026-02 | alta volatilita' | 55 | -11,17 | 34 | -60,19 | 21/26 | 5 | 64,1% | 35,9% | 0,614 |
+| 2026-08 | rialzo pulito | 26 | +66,36 | 10 | -45,14 | 16/16 | 0 | 63,6% | 36,4% | 0,596 |
+| 2026-11 | ribasso violento | 24 | +9,83 | 12 | -50,51 | 20/21 | 1 | 67,2% | 32,8% | 0,620 |
+| **totale** | | **133** | **-15,88** | **77** | **-97,11** | **67/80** | **13** | **65,3%** | **34,7%** | **0,608** |
+
+Base: win 33,8%, PF 0,91, somma -2.112,3 bps. Filtrato: win 23,4%, PF 0,57, somma
+-7.477,3 bps. Con soglia 0,5 il modello **non accende mai** (colonna «Pred. sì» = 0,0%
+delle ore): veta 67 BUY su 80 e lascia passare i 13 in astensione (feature mancante).
+
+### 18.3 Caso2 fuori campione (secondo set, sola inferenza)
+
+| Mese | Regime | Base tr | Base E [bps] | Base win | Filtro tr | Filtro E [bps] | Filtro win | Vetati/BUY | Astens. | Acc. label | Base rate | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022-06 | ribasso violento | 70 | +26,40 | 38,6% | 29 | +98,24 | 44,8% | 69/74 | 5 | 64,8% | 35,1% | 0,511 |
+| 2023-10 | rialzo pulito | 18 | -85,36 | 33,3% | 12 | -245,43 | 8,3% | 7/14 | 7 | 64,5% | 35,5% | 0,515 |
+| 2024-04 | alta volatilita' | 59 | -13,25 | 33,9% | 23 | +29,11 | 39,1% | 48/57 | 9 | 66,4% | 33,6% | 0,502 |
+| 2025-07 | laterale calmo | 56 | +0,41 | 42,9% | 30 | -70,10 | 33,3% | 29/31 | 2 | 65,3% | 34,8% | 0,500 |
+| **totale** | | **203** | **-2,20** | **37,9%** | **94** | **-16,27** | **35,1%** | **153/176** | **23** | **65,2%** | **34,8%** | **0,507** |
+
+Base: PF 0,99, somma -446,5 bps. Filtrato: PF 0,92, somma -1.529,8 bps. L'AUC fuori
+campione (0,500-0,515, media pesata 0,507 su 68 coppie-mese) e' **il caso**: il 0,608
+del training era memoria del campione (l'holdout interno dava 0,479). Pred. sì 0,0% in
+tutti e 4 i mesi; 153 BUY vetati su 176, 23 in astensione.
+
+### 18.4 Portafoglio: capitale 100 EUR, limiti di posizioni aperte
+
+Conto unico, allocazione = equity / limite, segnali in eccesso saltati (non messi in coda);
+4 mesi per set, base contro filtro. Posizioni aperte insieme al massimo: 7 (training),
+8 (validazione), quindi col limite 20 nessun trade si salta.
+
+| Limite | Train base | Train filtro | Val. base | Val. filtro |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 (un trade alla volta) | -20,29% (57 tr) | -32,90% (37 tr) | -29,58% (80 tr) | -19,01% (44 tr) |
+| 2 (meta' capitale per trade) | -5,80% (94 tr) | -17,95% (56 tr) | -2,88% (136 tr) | -23,71% (72 tr) |
+| 20 (5% del capitale per trade) | -1,10% (133 tr, DD 3,55%) | -3,70% (77 tr, DD 4,22%) | -0,29% (203 tr, DD 4,00%) | -0,80% (94 tr, DD 3,47%) |
+
+### 18.5 Soglia di decisione: la distribuzione delle probabilita' e i tentativi da 0,5 a 0,2
+
+La soglia 0,5 e' un taglio a valle che si cambia senza riaddestrare. Sull'ora di ogni
+segnale BUY con feature il caso2 restituisce:
+
+| Split | Segnali BUY con feature | min | q25 | mediana | q75 | q90 | max | sopra 0,5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| training | 45 | 0,2871 | 0,3349 | 0,3484 | 0,3672 | 0,3889 | 0,4133 | **0** |
+| validazione | 92 | 0,3103 | 0,3389 | 0,3535 | 0,3758 | 0,3909 | 0,4069 | **0** |
+
+Tutta la massa sta fra 0,29 e 0,41: la soglia 0,5 non e' «severa», e' **spenta**. Sweep
+a valle (un trade base resta se e' SELL, o se e' BUY senza feature, o se P >= soglia;
+stima rapida, non rifa' la catena: con 0,5 da' 80 trade in training contro i 77 dell'eval
+vera — differenza 1-3 trade):
+
+| Soglia | Train tr | Train E [bps] | Train win | Train PF | Train reso% | Val. tr | Val. E [bps] | Val. win | Val. PF | Val. reso% |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *(base, nessun filtro)* | 133 | -15,88 | 33,8% | 0,91 | -1,10 | 203 | -2,20 | 37,9% | 0,99 | -0,29 |
+| 0,50 | 80 | -88,93 | 23,8% | 0,60 | -3,52 | 93 | -21,42 | 34,4% | 0,90 | -1,03 |
+| 0,45 | 80 | -88,93 | 23,8% | 0,60 | -3,52 | 93 | -21,42 | 34,4% | 0,90 | -1,03 |
+| 0,40 | 82 | -75,26 | 25,6% | 0,65 | -3,07 | 94 | -15,60 | 35,1% | 0,92 | -0,77 |
+| 0,35 | 107 | -29,22 | 31,8% | 0,85 | -1,59 | 150 | -24,66 | 34,0% | 0,88 | -1,89 |
+| 0,30 | 132 | -13,67 | 34,1% | 0,92 | -0,94 | 203 | -2,20 | 37,9% | 0,99 | -0,29 |
+| 0,25 | 133 | -15,88 | 33,8% | 0,91 | -1,10 | 203 | -2,20 | 37,9% | 0,99 | -0,29 |
+| 0,20 | 133 | -15,88 | 33,8% | 0,91 | -1,10 | 203 | -2,20 | 37,9% | 0,99 | -0,29 |
+
+### 18.6 Lettura e limiti
+
+- **Bersaglio nuovo, esito vecchio**: il bias di escursione non si prevede (AUC 0,4789
+  in holdout, 0,507 in validazione). Sull'expectancy: in campione da -15,88 a -97,11 bps,
+  fuori campione da -2,20 a -16,27; sul capitale a 20 posizioni da -0,29% a -0,80%.
+- **La soglia non salva**: abbassandola da 0,5 a 0,2 si passa da 93 a 203 trade in
+  validazione ma l'expectancy torna esattamente quella di base — e gia' a 0,30 coincide
+  con la base perche' il minimo delle probabilita' e' 0,31. In training l'unico valore
+  diverso dalla base (0,30) toglie 1 trade e sposta l'E di +2,2 bps: nulla.
+- **Il filtro non seleziona**: con 0,40 in validazione passa il 46% dei BUY con E -15,60
+  contro -2,20 di base; con 0,35 E -24,66. Veta i vincenti.
+- **Rimozione delle `regime_*`**: fatta, e il filtro volatilita' resta quello che era
+  (AUC 0,559); l'effetto sulla tabella proposta e' stato riaddestrato.
+- Limiti: la somma dei bps non e' il rendimento (per quello §18.4, portafoglio);
+  lo sweep §18.5 e' una stima a valle, non una simulazione; 4 mesi per set.
+- Verdetto: **non confermato**. La quinta forma del filtro Random Forest (bias di
+  escursione) si chiude come le altre quattro: si lascia spenta in config.
+
+### 18.7 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso2,caso3,specchio --workers 12
+#   -> models/escursione_{caso2,caso3,specchio}.joblib|json, reports/rf_escursione_training.json (~1 min)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --workers 12
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --workers 12
+#   -> reports/eval_rf_escursione.json (~16 min per split)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/portfolio_escursione.py --caso caso2 --split train --limits 1,2,20 --capital 100 --workers 12
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/portfolio_escursione.py --caso caso2 --split validation --limits 1,2,20 --capital 100 --workers 12
+#   -> reports/portfolio_escursione.json (~4 min per split)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/sweep_soglia_escursione.py --split train --soglie 0.5,0.45,0.4,0.35,0.3,0.25,0.2 --workers 12
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/sweep_soglia_escursione.py --split validation --soglie 0.5,0.45,0.4,0.35,0.3,0.25,0.2 --workers 12
+#   -> reports/sweep_soglia_escursione.json (~2 min per split)
+```
+
+Moduli: `signal_engine/ml_filter/dataset_escursione.py` (`bias_escursione`, `mese`,
+`training_dataset_escursione`), `escursione.py` (`EscursionePredictor`,
+`EscursioneFilteredStrategy`), `trainer_escursione.py`; `proposta.py` con le 36 colonne
+(senza `regime_*`). Script: `scripts/train_rf_escursione.py`,
+`scripts/eval_rf_escursione.py`, `scripts/portfolio_escursione.py`,
+`scripts/sweep_soglia_escursione.py`. Uscite: `reports/rf_escursione_training.json`,
+`reports/eval_rf_escursione.json`, `reports/portfolio_escursione.json`,
+`reports/sweep_soglia_escursione.json`.
+
+## 19. Filtro RF sul bias di escursione a 3 GIORNI (72 ore)
+
+Obiettivo: lo stesso bersaglio della sezione 18 (bias di escursione), ma con la finestra
+spostata da 1 ora a **3 giorni**: `bias = (salita - discesa) / (salita + discesa)` su
+`[t1, t1+72h)`, cioe' 72 barre orarie aggregate dai minuti, `P` = apertura della prima ora.
+`caso2` = bias > 1/3 (salita > 2x discesa), `caso3` = bias > 1/2, `specchio` = bias < -1/3.
+Motivo: l'orizzonte a un'ora non ha segnale (AUC 0,507 in validazione); 3 giorni e' fra gli
+orizzonti che la letteratura indica come meglio coperti dagli indicatori tecnici.
+
+### 19.1 Dati e bersaglio
+
+| Voce | Valore |
+| --- | --- |
+| Feature | 36 colonne della tabella proposta (9 funzioni x 4 orizzonti), senza `regime_*` |
+| Bersaglio | bias delle 72 ore `[t1, t1+72h)`: caso2 > 1/3, caso3 > 1/2, specchio < -1/3 |
+| Righe | 35.020 (4 mesi di addestramento, 17 coppie); le ultime 72 ore di ogni mese restano senza etichetta |
+| Validazione | 35.723 righe, 4 mesi del secondo set, sola inferenza |
+| Modelli | 3 `RandomForestClassifier` (`escursione3g_caso2`, `_caso3`, `_specchio`), 300 alberi, profondita' 6, foglia minima 100, `max_features` sqrt, `random_state` 42 |
+| Embargo | 72 ore tra train e test nell'holdout interno: le etichette guardano 72 ore avanti |
+| Regola d'ingresso | un BUY passa solo se P(caso) >= soglia (base rate del modello); i SELL passano sempre |
+
+Holdout interno cronologico (ultimo 30% delle ore di ogni coppia-mese, dopo l'embargo),
+5.644 righe:
+
+| Caso | Base rate | Accuracy | Bilanciata | AUC |
+| --- | ---: | ---: | ---: | ---: |
+| caso2 (bias > 1/3) | 35,91% | 58,38% | 47,64% | 0,5626 |
+
+### 19.2 Caso2 in campione (primo set, 4 mesi veduti dal modello)
+
+| Mese | Regime | Base tr | Base E [bps] | Base win | Filtro tr | Filtro E [bps] | Filtro win | Vetati/BUY | Astens. | Acc. label | Base rate | Pred. si' | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-09 | laterale calmo | 28 | -123,53 | 21,4% | 26 | -139,96 | 19,2% | 4/16 | 7 | 69,0% | 41,9% | 66,1% | 0,902 |
+| 2026-02 | alta volatilita' | 55 | -11,17 | 34,5% | 49 | +13,39 | 38,8% | 6/26 | 5 | 82,6% | 34,7% | 47,1% | 0,922 |
+| 2026-08 | rialzo pulito | 26 | +66,36 | 42,3% | 15 | -7,87 | 33,3% | 12/16 | 0 | 78,7% | 39,8% | 52,1% | 0,899 |
+| 2026-11 | ribasso violento | 24 | +9,83 | 37,5% | 17 | +22,23 | 35,3% | 8/19 | 1 | 87,7% | 17,5% | 17,2% | 0,900 |
+| **totale** | | **133** | **-15,88** | **33,8%** | **107** | **-25,45** | **32,7%** | **30/77** | **13** | **79,4%** | **33,5%** | **45,6%** | **0,905** |
+
+Base: somma -2.112,3 bps, PF 0,91. Filtrato: somma -2.722,9 bps, PF 0,87.
+
+### 19.3 Caso2 fuori campione (secondo set, sola inferenza)
+
+| Mese | Regime | Base tr | Base E [bps] | Base win | Filtro tr | Filtro E [bps] | Filtro win | Vetati/BUY | Astens. | Acc. label | Base rate | Pred. si' | AUC label |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022-06 | ribasso violento | 70 | +26,40 | 38,6% | 48 | +43,75 | 39,6% | 27/73 | 5 | 47,1% | 30,9% | 46,9% | 0,446 |
+| 2023-10 | rialzo pulito | 18 | -85,36 | 33,3% | 14 | -173,41 | 21,4% | 5/14 | 7 | 55,2% | 49,7% | 73,6% | 0,585 |
+| 2024-04 | alta volatilita' | 59 | -13,25 | 33,9% | 40 | -38,36 | 30,0% | 22/52 | 9 | 46,1% | 24,1% | 55,3% | 0,452 |
+| 2025-07 | laterale calmo | 56 | +0,41 | 42,9% | 33 | -49,45 | 36,4% | 24/31 | 2 | 60,2% | 52,5% | 42,0% | 0,666 |
+| **totale** | | **203** | **-2,20** | **37,9%** | **135** | **-25,88** | **34,1%** | **78/170** | **23** | **52,4%** | **39,7%** | **54,7%** | **0,540** |
+
+Base: somma -446,5 bps, PF 0,99. Filtrato: somma -3.494,1 bps, PF 0,87 (67 coppie-mese su 67
+con AUC calcolabile, 35.723 righe).
+
+**Il divario e' la memoria**: 0,905 in campione contro 0,540 fuori (holdout interno 0,563,
+stesso livello). Con 4 mesi e 17 coppie correlate (correlazione fra coppie rho = 0,71, quindi
+~1,4 esperimenti indipendenti) le finestre indipendenti sono ~50: si distingue dal caso solo
+un segnale fortissimo (AUC >= 0,71). Il 0,540 misurato e' indistinguibile dalla fortuna; con
+24-36 mesi si scende a 0,59-0,57 e la domanda diventa decidibile.
+
+### 19.4 Portafoglio: capitale 100 EUR, limiti di posizioni aperte
+
+Conto unico, allocazione = equity / limite, segnali in eccesso saltati; posizioni aperte
+insieme al massimo 7 (training, media 0,25) e 8 (validazione, media 0,12): col limite 20
+nessun trade si salta.
+
+| Limite | Train base | Train filtro | Val. base | Val. filtro |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | -20,29% (57 tr, DD 30,14%) | -23,89% (53 tr, DD 38,44%) | -29,58% (80 tr, DD 49,19%) | -38,43% (62 tr, DD 44,81%) |
+| 2 | -5,80% (94 tr) | -4,18% (78 tr) | -2,88% (136 tr) | -24,61% (100 tr) |
+| 20 (5% del capitale per trade) | -1,10% (133 tr, DD 3,55%) | -1,39% (107 tr, DD 3,22%) | -0,29% (203 tr, DD 4,00%) | -1,78% (135 tr, DD 4,03%) |
+
+### 19.5 Lettura e limiti
+
+- **A orizzonte lungo il filtro non cambia la sostanza**: in validazione l'expectancy passa
+  da -2,20 a -25,88 bps e il capitale a 20 posizioni da -0,29% a -1,78%; in training da
+  -1,10% a -1,39%. Veta il 46% dei BUY in validazione (78/170) e il 39% in training (30/77).
+- **Il modello e' bravo solo dove ha guardato**: 0,905 e 79,4% di risposte giuste sui mesi
+  di addestramento, 0,540 e 52,4% su quelli nuovi; la bilanciata (holdout, 47,6%) racconta
+  che il 79% e' la maggioranza «no» (tasso di base 33,5%).
+- Limiti: 4 mesi per set; l'holdout interno e' dello stesso periodo del training (stesso
+  mercato), l'unica prova esterna e' la validazione; la somma in bps non e' il rendimento
+  (per quello §19.4).
+
+### 19.6 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso2,caso3,specchio --workers 12
+#   -> models/escursione3g_{caso2,caso3,specchio}.joblib|json, reports/rf_escursione3g_training.json (~1 min)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --fresh --workers 8 --out reports/eval_rf_escursione3g_train.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --fresh --workers 8 --out reports/eval_rf_escursione3g.json
+#   -> reports/eval_rf_escursione3g_train.json, reports/eval_rf_escursione3g.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/portfolio_escursione.py --caso caso2 --split train --limits 1,2,20 --capital 100 --workers 6 --out reports/portfolio_escursione3g_train.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/portfolio_escursione.py --caso caso2 --split validation --limits 1,2,20 --capital 100 --workers 6 --out reports/portfolio_escursione3g_val.json
+#   -> reports/portfolio_escursione3g_train.json, reports/portfolio_escursione3g_val.json
+```
+
+## 20. Prova 2+3 — regolarizzazione forte e finestre non sovrapposte (passo 72 ore), 18/12 ore 23
+
+Domanda della prova: il divario 0,905 in campione / 0,540 in validazione della sezione 19 era
+*memoria* (le 72 righe di un'ora e della successiva guardano quasi la stessa finestra di 72 ore)?
+Se dopo aver tolto al modello la capacita' di memorizzare resta segnale, lo si vedra' in
+validazione; se resta solo il caso, il 0,540 era memoria.
+
+Due leve, tutte e due in un giro solo:
+
+| Leva | Valore |
+| --- | --- |
+| Regolarizzazione | `max_depth` 3, `min_samples_leaf` 30, `max_features` 4 (4 colonne per spacco su 36) |
+| Passo delle righe | 1 riga ogni 72 ore per coppia-mese (`passo_ore=72`: finestre non sovrapposte) |
+| Alberi | 300, `random_state` 42 |
+| Caso | caso2 = bias > 1/3 nelle 72 ore dopo t1 |
+| Righe | **527** (17 coppie x 4 mesi), prima 35.020 |
+| Soglia d'ingresso | base rate del modello = 0,3529 |
+| Inferenza | a **ogni ora** (35.020 + 35.723 righe): differenza voluta, le righe decimate servono a regolarizzare l'addestramento, non a cambiare la griglia di trading |
+
+Modelli: `signal_engine/ml_filter/models/reg/escursione3g_caso2.{joblib,json}` (cartella
+separata: i modelli della sezione 19 non sono stati toccati). Uscite:
+`reports/rf_escursione3g_reg_training.json`, `reports/eval_rf_escursione3g_reg.json`.
+
+### 20.1 Qualita' delle risposte
+
+| Vista | Righe | Acc. | Tasso base | Pred. si' | Acc. bilanciata | AUC | Coppie con AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Holdout 70/30, passo 72h | 136 | 74,30% | 35,29% | - | 48,60% | 0,581 | - |
+| In campione, tutte le ore | 35.020 | 60,25% | 33,51% | 31,17% | - | 0,587 | 68/68 |
+| Validazione, tutte le ore | 35.723 | 50,40% | 39,69% | 32,73% | - | **0,441** | 67/67 |
+
+Da confrontare con la sezione 19: in campione l'AUC scende da 0,905 a 0,587 e in validazione
+da 0,540 a 0,441. Il modello regolarizzato **sbaglia piu' del caso** fuori campione.
+
+### 20.2 Addestramento, mese per mese (4 mesi veduti, in campione)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Astens. | Acc. | Tasso base | Pred. si' | AUC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-09 | laterale calmo | 28 | -123,53 | 21,4% | 24 | -188,30 | 12,5% | 5/16 | 7 | 46,9% | 41,9% | 33,6% | 0,373 |
+| 2026-02 | alta volatilita' | 55 | -11,17 | 34,5% | 44 | -28,53 | 34,1% | 14/28 | 5 | 68,4% | 34,7% | 23,0% | 0,680 |
+| 2026-08 | rialzo pulito | 26 | +66,36 | 42,3% | 12 | -67,05 | 25,0% | 13/15 | 0 | 59,6% | 39,8% | 31,4% | 0,593 |
+| 2026-11 | ribasso violento | 24 | +9,83 | 37,5% | 19 | +30,17 | 36,8% | 10/19 | 1 | 66,8% | 17,5% | 35,9% | 0,711 |
+| **totale** | | **133** | **-15,88** | **33,8%** | **99** | **-60,66** | **28,3%** | **42/78** | **13** | **60,25%** | **33,51%** | **31,17%** | **0,587** |
+
+Base: PF 0,91, somma -2.112,3 bps. Filtro: PF 0,71, somma -6.005,7 bps. Segnali 181
+(BUY 78, vetati 42, astensioni 13).
+
+### 20.3 Validazione, mese per mese (4 mesi nuovi, sola inferenza)
+
+| Mese | Regime | Base tr | Base E | Base win | Filtro tr | Filtro E | Filtro win | Vetati/BUY | Astens. | Acc. | Tasso base | Pred. si' | AUC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022-06 | ribasso violento | 70 | +26,40 | 38,6% | 43 | +43,13 | 39,5% | 32/73 | 5 | 53,0% | 30,9% | 36,9% | 0,479 |
+| 2023-10 | rialzo pulito | 18 | -85,36 | 33,3% | 12 | -245,42 | 8,3% | 6/14 | 7 | 48,5% | 49,6% | 31,9% | 0,456 |
+| 2024-04 | alta volatilita' | 59 | -13,25 | 33,9% | 35 | -50,83 | 28,6% | 28/53 | 9 | 54,8% | 24,1% | 30,3% | 0,388 |
+| 2025-07 | laterale calmo | 56 | +0,41 | 42,9% | 36 | -95,42 | 30,6% | 23/32 | 2 | 45,8% | 52,5% | 32,2% | 0,444 |
+| **totale** | | **203** | **-2,20** | **37,9%** | **126** | **-50,04** | **31,0%** | **89/172** | **23** | **50,40%** | **39,69%** | **32,73%** | **0,441** |
+
+Base: PF 0,99, somma -446,5 bps. Filtro: PF 0,76, somma -6.305,0 bps. Segnali 360
+(BUY 172, vetati 89, astensioni 23).
+
+### 20.4 Portafoglio (capitale 100 EUR; max posizioni aperte insieme: 7 training, 8 validazione)
+
+| Limite | Train base tr | Train base reso. | MaxDD | Train filtro tr | Train filtro reso. | MaxDD | Val. base tr | Val. base reso. | MaxDD | Val. filtro tr | Val. filtro reso. | MaxDD |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 57 | -20,29% | 30,14% | 46 | -34,20% | 41,85% | 80 | -29,58% | 49,19% | 55 | -29,03% | 36,56% |
+| 2 | 94 | -5,80% | 17,83% | 71 | -19,04% | 27,17% | 136 | -2,88% | 27,69% | 89 | -25,32% | 34,84% |
+| 8 | 133 | -2,89% | 8,71% | 99 | -7,42% | 10,01% | 203 | -0,96% | 9,75% | 126 | -7,85% | 13,22% |
+| 20 | 133 | -1,10% | 3,55% | 99 | -2,99% | 4,09% | 203 | -0,29% | 4,00% | 126 | **-3,15%** | 5,47% |
+
+Con il limite 20 nessun trade si salta (max 8 aperti insieme): e' il caso «nessun vincolo», 5 EUR
+di capitale per trade. Il limite 8 e' quello realistico.
+
+### 20.5 Lettura e limiti
+
+- **Risposta alla domanda**: si', il divario 0,905 / 0,540 era memoria. Tolta la memoria
+  (527 righe, alberi a 3 livelli), fuori campione l'AUC scende a 0,441 — sotto il caso — e il
+  filtro fa piu' danni di prima (E -50,04 bps contro -25,88; capitale a 20 posizioni -3,15%
+  contro -1,78%). Anche in campione il filtro peggiora (E -60,66 contro -15,88).
+- **Due leve in un giro solo**: parametri rigidi *e* passo 72h insieme: non si sa quale delle
+  due abbia fatto crollare l'AUC. Per separarle servono due giri (passo 72h con parametri della
+  sezione 19; parametri rigidi con tutte le ore).
+- **Potenza**: con 527 righe si distingue dal caso solo un segnale enorme (AUC >= 0,57-0,58);
+  per 0,55 servono ~1.000 righe, per 0,52 ~6.000. Quindi 0,441 non prova «il segnale non esiste»:
+  prova che con questi dati e questi parametri non c'e' nulla di misurabile.
+- **La configurazione di ieri «fece meglio»** (AUC 0,540, capitale -1,78%) ma restava perdente
+  uguale: filtro contro base -0,29%, e 0,54 e' il 54% di probabilita' di ordinare bene.
+- Per riaprire la domanda: 24-36 mesi di dati (indipendenza fra coppie rho = 0,71: i 4 mesi
+  valgono ~1,4 esperimenti indipendenti).
+- **Costo dell'inferenza ora**: `prob()` predice una riga alla volta e il modello ha `n_jobs=-1`:
+  ~151 ms per riga (89,7 s per 593 righe) contro 0,16 s per le stesse 593 righe predette in
+  blocco (con `n_jobs=1`: 0,058 s). Il log di un training e' 24 MB di avvisi sklearn ripetuti.
+
+### 20.6 Riproducibilita'
+
+```bash
+cd C:/Users/matti/projects/cryptotraderjules
+PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
+M=signal_engine/ml_filter/models/reg
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/train_rf_escursione.py --cases caso2 --depth 3 --leaf 30 --max-features 4 --step-hours 72 --workers 8 --models-dir $M --out reports/rf_escursione3g_reg_training.json
+#   -> models/reg/escursione3g_caso2.joblib|json, reports/rf_escursione3g_reg_training.json (~2 min)
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split train --fresh --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_reg.json
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/eval_rf_escursione.py --caso caso2 --split validation --portfolio --limits 1,2,8,20 --workers 8 --models-dir $M --out reports/eval_rf_escursione3g_reg.json
+#   -> reports/eval_rf_escursione3g_reg.json (splits train e validation, con portafoglio)
+```
+
