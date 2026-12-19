@@ -11,7 +11,7 @@ The system is built as a microservice architecture using Docker Compose:
 | Service | Role |
 |---------|------|
 | `data_ingestion` | Crypto.com WebSocket → normalized ticks on Redis |
-| `signal_engine` | Multi-strategy consensus + A/B variants (+ optional Random-Forest buy filter in `ml_filter/`) |
+| `signal_engine` | Entry trigger: `MomentumBurstStrategy` lanes A/B (direction checked by EMA) + `Breakout1m` 1-minute candle breakout; optional Random-Forest buy filter in `ml_filter/` (off). Flow and parameters: `docs/02-logica-di-trading.md` |
 | `risk_manager` | Sizing, circuit breaker, fee checks |
 | `order_executor` | Paper fill engine (SL/TP/timeout) |
 | `api_gateway` | REST + WebSocket + DB migrations (Alembic) |

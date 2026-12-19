@@ -15,7 +15,9 @@
 * **Entry Point**: `signal_engine/main.py`
 * **Dipendenze & Canali**: Sottoscrive `ticks:{symbol}`, applica i filtri (`market_filters.py`), pubblica su `signals:{symbol}`.
 * **File Principali**:
-  * `signal_engine/strategy.py`: Implementazione di `EMACrossoverStrategy`, `MomentumBurstStrategy`, `OrderBookImbalanceStrategy` (disattivata), `MicroStructureBreakoutStrategy` (disattivata).
+  * `signal_engine/strategy.py`: Implementazione di `MomentumBurstStrategy` (**attiva**, corsie A e B: e' il motore dell'ingresso), `EMACrossoverStrategy` (in `config.yaml` e' `enabled: true` ma la classe **non viene istanziata**: dalla voce si leggono solo `fast_period`/`slow_period` come filtro di direzione EMA), `OrderBookImbalanceStrategy` (disattivata), `MicroStructureBreakoutStrategy` (disattivata).
+  * `signal_engine/breakout_1m.py`: `Breakout1m` — candela da 1 minuto per simbolo, chiusa al primo tick del minuto nuovo; segnale diretto quando chiusura e volume battono le 20 candele precedenti, senza filtri di mercato/EMA/tetto orario.  Flusso completo e parametri: `docs/02-logica-di-trading.md` §1-§2.
+  * `signal_engine/main.py`: ciclo sui tick — cancelli (bot `running`, 500 ms dall'ultimo segnale), poi `Breakout1m.process_tick`, poi corsie `MomentumBurstStrategy` (A prima di B) con filtri di mercato, filtro EMA, filtro Random Forest, tetto 15 segnali/ora.
   * `signal_engine/market_filters.py`: Filtri di spread massimo, atr minimo e chop ratio.
   * `signal_engine/indicators.py`: Calcolo vettoriale di EMA, ATR, RSI, ChOP.
   * `signal_engine/ml_filter/`: filtro Random Forest sul segnale BUY, un modello per regime di mercato (dettagli in §1.1).

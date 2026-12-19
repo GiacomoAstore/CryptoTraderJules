@@ -18,7 +18,7 @@ L'architettura è composta da servizi disaccoppiati ed asincroni che comunicano 
 
 ### Canali di Comunicazione Inter-Servizio:
 * **Market Data**: `data_ingestion` connette il WebSocket di Crypto.com (`wss://stream.crypto.com/exchange/v1/market`), cattura i tick e pubblica sul canale Redis `ticks:{symbol}`.
-* **Segnali**: `signal_engine` valuta i tick e le medie mobili, pubblicando i segnali su `signals:{symbol}`.
+* **Segnali**: `signal_engine` valuta la chiusura delle candele da 1 minuto (`Breakout1m`) e i tick con le corsie `MomentumBurstStrategy` filtrate dalla direzione EMA, pubblicando i segnali su `signals:{symbol}` (dettagli in `02-logica-di-trading.md`).
 * **Gestione Rischio**: `risk_manager` valida i segnali, applica il circuit breaker e misura l'esposizione sul *Free Available Balance*, pubblicando su `approved_orders`.
 * **Esecuzione**: `order_executor` accoglie gli ordini approvati e gestisce la simulazione Paper o l'invio all'engine Live (attualmente bloccato).
 
