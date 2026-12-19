@@ -1,0 +1,4081 @@
+{
+  "parametri": {
+    "train_fino": "2022-12-31",
+    "validation_da": "2023-01-01",
+    "soglia": 0.55,
+    "costo_bps": 4.0,
+    "slot": 20,
+    "alberi": 300,
+    "profondita": 8,
+    "foglia": 200,
+    "asset": [
+      "sp500",
+      "nasdaq100",
+      "dowjones",
+      "dax40",
+      "eurostoxx50",
+      "ftsemib",
+      "cac40",
+      "ibex35",
+      "stoxxeurope600",
+      "aus200",
+      "hsi",
+      "kospi",
+      "n225",
+      "nsei",
+      "gold",
+      "silver",
+      "oil",
+      "natural-gas",
+      "copper"
+    ],
+    "feature": [
+      "ret_1d",
+      "ret_5d",
+      "ret_20d",
+      "ret_60d",
+      "vol_5",
+      "vol_20",
+      "vol_ratio",
+      "dist_sma20",
+      "dist_sma50",
+      "dist_sma200",
+      "rsi_14",
+      "adx_14",
+      "bb_pos",
+      "range_rel",
+      "chiusura_rel",
+      "volume_rel",
+      "ha_volume",
+      "vix",
+      "vix_chg_5",
+      "pendenza_10_2",
+      "dgs10_chg_20",
+      "fedfunds",
+      "cpi_yoy",
+      "unrate"
+    ]
+  },
+  "train": {
+    "mesi": [
+      {
+        "mese": "1990-01",
+        "righe": 133,
+        "segnali": 133,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.6015037593984962,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1990-02",
+        "righe": 177,
+        "segnali": 177,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4971751412429379,
+        "capitale_delta": 0.0007625660899921449
+      },
+      {
+        "mese": "1990-03",
+        "righe": 218,
+        "segnali": 218,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5229357798165137,
+        "capitale_delta": 0.0012709809444648723
+      },
+      {
+        "mese": "1990-04",
+        "righe": 191,
+        "segnali": 191,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.581151832460733,
+        "capitale_delta": 0.00039915865753537005
+      },
+      {
+        "mese": "1990-05",
+        "righe": 213,
+        "segnali": 213,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.40375586854460094,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1990-06",
+        "righe": 203,
+        "segnali": 203,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.4827586206896552,
+        "capitale_delta": 5.2335241045087244e-05
+      },
+      {
+        "mese": "1990-07",
+        "righe": 213,
+        "segnali": 213,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.49765258215962443,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1990-08",
+        "righe": 225,
+        "segnali": 225,
+        "filtrati": 29,
+        "successo": 0.5862068965517241,
+        "accuratezza": 0.5422222222222223,
+        "capitale_delta": -0.0005250845198441212
+      },
+      {
+        "mese": "1990-09",
+        "righe": 193,
+        "segnali": 193,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.6010362694300518,
+        "capitale_delta": 0.0018926773556127152
+      },
+      {
+        "mese": "1990-10",
+        "righe": 225,
+        "segnali": 225,
+        "filtrati": 7,
+        "successo": 1.0,
+        "accuratezza": 0.5422222222222223,
+        "capitale_delta": 0.006103521208978391
+      },
+      {
+        "mese": "1990-11",
+        "righe": 211,
+        "segnali": 211,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.44549763033175355,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1990-12",
+        "righe": 187,
+        "segnali": 187,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5240641711229946,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1991-01",
+        "righe": 217,
+        "segnali": 217,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.4792626728110599,
+        "capitale_delta": -0.003827106405730585
+      },
+      {
+        "mese": "1991-02",
+        "righe": 208,
+        "segnali": 208,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.42788461538461536,
+        "capitale_delta": -0.00015060169425795689
+      },
+      {
+        "mese": "1991-03",
+        "righe": 218,
+        "segnali": 218,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.48623853211009177,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1991-04",
+        "righe": 233,
+        "segnali": 233,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.48497854077253216,
+        "capitale_delta": -0.0003997466098060176
+      },
+      {
+        "mese": "1991-05",
+        "righe": 235,
+        "segnali": 235,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4297872340425532,
+        "capitale_delta": 0.0002457342657342654
+      },
+      {
+        "mese": "1991-06",
+        "righe": 215,
+        "segnali": 215,
+        "filtrati": 5,
+        "successo": 1.0,
+        "accuratezza": 0.5953488372093023,
+        "capitale_delta": 0.0013757246208929708
+      },
+      {
+        "mese": "1991-07",
+        "righe": 243,
+        "segnali": 243,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4732510288065844,
+        "capitale_delta": 0.0008919458910983113
+      },
+      {
+        "mese": "1991-08",
+        "righe": 236,
+        "segnali": 236,
+        "filtrati": 5,
+        "successo": 1.0,
+        "accuratezza": 0.5211864406779662,
+        "capitale_delta": 0.004177770185510132
+      },
+      {
+        "mese": "1991-09",
+        "righe": 222,
+        "segnali": 222,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.49099099099099097,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1991-10",
+        "righe": 249,
+        "segnali": 249,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4979919678714859,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1991-11",
+        "righe": 220,
+        "segnali": 220,
+        "filtrati": 8,
+        "successo": 0.5,
+        "accuratezza": 0.5227272727272727,
+        "capitale_delta": 0.003113171355848765
+      },
+      {
+        "mese": "1991-12",
+        "righe": 223,
+        "segnali": 223,
+        "filtrati": 7,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.49327354260089684,
+        "capitale_delta": -0.007939111694159728
+      },
+      {
+        "mese": "1992-01",
+        "righe": 239,
+        "segnali": 239,
+        "filtrati": 9,
+        "successo": 0.5555555555555556,
+        "accuratezza": 0.4811715481171548,
+        "capitale_delta": 0.004813335767934301
+      },
+      {
+        "mese": "1992-02",
+        "righe": 209,
+        "segnali": 209,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5167464114832536,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1992-03",
+        "righe": 240,
+        "segnali": 240,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5166666666666667,
+        "capitale_delta": 0.00025335289060612887
+      },
+      {
+        "mese": "1992-04",
+        "righe": 224,
+        "segnali": 224,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.45982142857142855,
+        "capitale_delta": 0.003372281679576705
+      },
+      {
+        "mese": "1992-05",
+        "righe": 216,
+        "segnali": 216,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4351851851851852,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1992-06",
+        "righe": 235,
+        "segnali": 235,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5617021276595745,
+        "capitale_delta": 0.0022370433333691597
+      },
+      {
+        "mese": "1992-07",
+        "righe": 241,
+        "segnali": 241,
+        "filtrati": 8,
+        "successo": 0.75,
+        "accuratezza": 0.4979253112033195,
+        "capitale_delta": 0.0012122858514120871
+      },
+      {
+        "mese": "1992-08",
+        "righe": 227,
+        "segnali": 227,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.6079295154185022,
+        "capitale_delta": 0.0034741235234569956
+      },
+      {
+        "mese": "1992-09",
+        "righe": 236,
+        "segnali": 236,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4915254237288136,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1992-10",
+        "righe": 239,
+        "segnali": 239,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.49372384937238495,
+        "capitale_delta": 0.002275938662801291
+      },
+      {
+        "mese": "1992-11",
+        "righe": 219,
+        "segnali": 219,
+        "filtrati": 6,
+        "successo": 0.5,
+        "accuratezza": 0.5114155251141552,
+        "capitale_delta": -0.001405512806962106
+      },
+      {
+        "mese": "1992-12",
+        "righe": 235,
+        "segnali": 235,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5276595744680851,
+        "capitale_delta": 0.0030378401466391036
+      },
+      {
+        "mese": "1993-01",
+        "righe": 215,
+        "segnali": 215,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4697674418604651,
+        "capitale_delta": 0.0009452509652509988
+      },
+      {
+        "mese": "1993-02",
+        "righe": 229,
+        "segnali": 229,
+        "filtrati": 6,
+        "successo": 0.5,
+        "accuratezza": 0.44541484716157204,
+        "capitale_delta": -0.0022564502907435058
+      },
+      {
+        "mese": "1993-03",
+        "righe": 273,
+        "segnali": 273,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.46886446886446886,
+        "capitale_delta": 0.001056187222411964
+      },
+      {
+        "mese": "1993-04",
+        "righe": 243,
+        "segnali": 243,
+        "filtrati": 4,
+        "successo": 0.5,
+        "accuratezza": 0.522633744855967,
+        "capitale_delta": 0.0005699608550497892
+      },
+      {
+        "mese": "1993-05",
+        "righe": 235,
+        "segnali": 235,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4808510638297872,
+        "capitale_delta": 0.0022521420709520346
+      },
+      {
+        "mese": "1993-06",
+        "righe": 258,
+        "segnali": 258,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.49224806201550386,
+        "capitale_delta": 0.0005652070107473595
+      },
+      {
+        "mese": "1993-07",
+        "righe": 255,
+        "segnali": 255,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.4627450980392157,
+        "capitale_delta": 0.0021147462119008864
+      },
+      {
+        "mese": "1993-08",
+        "righe": 257,
+        "segnali": 257,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.4357976653696498,
+        "capitale_delta": 0.003372248846283954
+      },
+      {
+        "mese": "1993-09",
+        "righe": 254,
+        "segnali": 254,
+        "filtrati": 15,
+        "successo": 0.4666666666666667,
+        "accuratezza": 0.5196850393700787,
+        "capitale_delta": -0.0014448464481136014
+      },
+      {
+        "mese": "1993-10",
+        "righe": 248,
+        "segnali": 248,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.40725806451612906,
+        "capitale_delta": 0.000427690857681462
+      },
+      {
+        "mese": "1993-11",
+        "righe": 248,
+        "segnali": 248,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5443548387096774,
+        "capitale_delta": 0.0027494571441799565
+      },
+      {
+        "mese": "1993-12",
+        "righe": 255,
+        "segnali": 255,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.41568627450980394,
+        "capitale_delta": 0.0004964781111658212
+      },
+      {
+        "mese": "1994-01",
+        "righe": 248,
+        "segnali": 248,
+        "filtrati": 9,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.43548387096774194,
+        "capitale_delta": 0.002916835355778691
+      },
+      {
+        "mese": "1994-02",
+        "righe": 231,
+        "segnali": 231,
+        "filtrati": 9,
+        "successo": 0.8888888888888888,
+        "accuratezza": 0.5670995670995671,
+        "capitale_delta": 0.006005257997788949
+      },
+      {
+        "mese": "1994-03",
+        "righe": 273,
+        "segnali": 273,
+        "filtrati": 21,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.575091575091575,
+        "capitale_delta": -0.004698296903718591
+      },
+      {
+        "mese": "1994-04",
+        "righe": 227,
+        "segnali": 227,
+        "filtrati": 8,
+        "successo": 0.875,
+        "accuratezza": 0.5154185022026432,
+        "capitale_delta": 0.00577915181913724
+      },
+      {
+        "mese": "1994-05",
+        "righe": 251,
+        "segnali": 251,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4900398406374502,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1994-06",
+        "righe": 260,
+        "segnali": 260,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5,
+        "capitale_delta": 0.0010990736336451423
+      },
+      {
+        "mese": "1994-07",
+        "righe": 243,
+        "segnali": 243,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.41975308641975306,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1994-08",
+        "righe": 272,
+        "segnali": 272,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.5404411764705882,
+        "capitale_delta": 0.00622024837527424
+      },
+      {
+        "mese": "1994-09",
+        "righe": 256,
+        "segnali": 256,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.55078125,
+        "capitale_delta": 0.009671295892481169
+      },
+      {
+        "mese": "1994-10",
+        "righe": 247,
+        "segnali": 247,
+        "filtrati": 4,
+        "successo": 0.25,
+        "accuratezza": 0.5303643724696356,
+        "capitale_delta": 0.001369674218069994
+      },
+      {
+        "mese": "1994-11",
+        "righe": 250,
+        "segnali": 250,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.572,
+        "capitale_delta": 0.00039394589552244064
+      },
+      {
+        "mese": "1994-12",
+        "righe": 248,
+        "segnali": 248,
+        "filtrati": 3,
+        "successo": 0.3333333333333333,
+        "accuratezza": 0.49193548387096775,
+        "capitale_delta": -0.0012861092681366593
+      },
+      {
+        "mese": "1995-01",
+        "righe": 251,
+        "segnali": 251,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.47410358565737054,
+        "capitale_delta": 0.0003747179560786851
+      },
+      {
+        "mese": "1995-02",
+        "righe": 232,
+        "segnali": 232,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4482758620689655,
+        "capitale_delta": 0.00024117843383386628
+      },
+      {
+        "mese": "1995-03",
+        "righe": 274,
+        "segnali": 274,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.4708029197080292,
+        "capitale_delta": 0.0004868604031482704
+      },
+      {
+        "mese": "1995-04",
+        "righe": 220,
+        "segnali": 220,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.42727272727272725,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1995-05",
+        "righe": 260,
+        "segnali": 260,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.48846153846153845,
+        "capitale_delta": 0.0006712413196290345
+      },
+      {
+        "mese": "1995-06",
+        "righe": 258,
+        "segnali": 258,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5658914728682171,
+        "capitale_delta": 0.0006633564379170398
+      },
+      {
+        "mese": "1995-07",
+        "righe": 257,
+        "segnali": 257,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.46303501945525294,
+        "capitale_delta": 0.0009046088193456203
+      },
+      {
+        "mese": "1995-08",
+        "righe": 297,
+        "segnali": 297,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5151515151515151,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1995-09",
+        "righe": 270,
+        "segnali": 270,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5074074074074074,
+        "capitale_delta": 0.0007086247332253048
+      },
+      {
+        "mese": "1995-10",
+        "righe": 287,
+        "segnali": 287,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5226480836236934,
+        "capitale_delta": 0.0021790027767878417
+      },
+      {
+        "mese": "1995-11",
+        "righe": 277,
+        "segnali": 277,
+        "filtrati": 4,
+        "successo": 0.5,
+        "accuratezza": 0.4657039711191336,
+        "capitale_delta": 0.0002620384388547503
+      },
+      {
+        "mese": "1995-12",
+        "righe": 256,
+        "segnali": 256,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4609375,
+        "capitale_delta": 0.0037818980536483693
+      },
+      {
+        "mese": "1996-01",
+        "righe": 287,
+        "segnali": 287,
+        "filtrati": 5,
+        "successo": 1.0,
+        "accuratezza": 0.44947735191637633,
+        "capitale_delta": 0.0022433962290548948
+      },
+      {
+        "mese": "1996-02",
+        "righe": 266,
+        "segnali": 266,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.5150375939849624,
+        "capitale_delta": 0.00015858587049133455
+      },
+      {
+        "mese": "1996-03",
+        "righe": 276,
+        "segnali": 276,
+        "filtrati": 14,
+        "successo": 0.8571428571428571,
+        "accuratezza": 0.4963768115942029,
+        "capitale_delta": 0.00607761427685416
+      },
+      {
+        "mese": "1996-04",
+        "righe": 268,
+        "segnali": 268,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4552238805970149,
+        "capitale_delta": 0.0007742824832974726
+      },
+      {
+        "mese": "1996-05",
+        "righe": 282,
+        "segnali": 282,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.5,
+        "capitale_delta": 0.0006367081472244962
+      },
+      {
+        "mese": "1996-06",
+        "righe": 260,
+        "segnali": 260,
+        "filtrati": 6,
+        "successo": 0.5,
+        "accuratezza": 0.49615384615384617,
+        "capitale_delta": -0.00014631200221804086
+      },
+      {
+        "mese": "1996-07",
+        "righe": 293,
+        "segnali": 293,
+        "filtrati": 26,
+        "successo": 0.6923076923076923,
+        "accuratezza": 0.5392491467576792,
+        "capitale_delta": 0.0019558162008885827
+      },
+      {
+        "mese": "1996-08",
+        "righe": 286,
+        "segnali": 286,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5104895104895105,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1996-09",
+        "righe": 287,
+        "segnali": 287,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.44947735191637633,
+        "capitale_delta": 0.0008811331691009894
+      },
+      {
+        "mese": "1996-10",
+        "righe": 321,
+        "segnali": 321,
+        "filtrati": 14,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.514018691588785,
+        "capitale_delta": -0.00013398253822438644
+      },
+      {
+        "mese": "1996-11",
+        "righe": 286,
+        "segnali": 286,
+        "filtrati": 4,
+        "successo": 0.25,
+        "accuratezza": 0.4090909090909091,
+        "capitale_delta": -0.0007009330375594702
+      },
+      {
+        "mese": "1996-12",
+        "righe": 286,
+        "segnali": 286,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.513986013986014,
+        "capitale_delta": 0.005395940158152701
+      },
+      {
+        "mese": "1997-01",
+        "righe": 307,
+        "segnali": 307,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.46254071661237783,
+        "capitale_delta": 0.0032481035567009098
+      },
+      {
+        "mese": "1997-02",
+        "righe": 274,
+        "segnali": 274,
+        "filtrati": 11,
+        "successo": 0.8181818181818182,
+        "accuratezza": 0.49635036496350365,
+        "capitale_delta": 0.0031356197038410194
+      },
+      {
+        "mese": "1997-03",
+        "righe": 278,
+        "segnali": 278,
+        "filtrati": 20,
+        "successo": 0.7,
+        "accuratezza": 0.579136690647482,
+        "capitale_delta": 0.0005425664028637645
+      },
+      {
+        "mese": "1997-04",
+        "righe": 307,
+        "segnali": 307,
+        "filtrati": 18,
+        "successo": 0.7222222222222222,
+        "accuratezza": 0.4560260586319218,
+        "capitale_delta": 0.0033545268110282134
+      },
+      {
+        "mese": "1997-05",
+        "righe": 291,
+        "segnali": 291,
+        "filtrati": 7,
+        "successo": 0.8571428571428571,
+        "accuratezza": 0.46735395189003437,
+        "capitale_delta": 0.0019370199820576417
+      },
+      {
+        "mese": "1997-06",
+        "righe": 294,
+        "segnali": 294,
+        "filtrati": 21,
+        "successo": 0.6190476190476191,
+        "accuratezza": 0.45918367346938777,
+        "capitale_delta": 0.0016268901055989105
+      },
+      {
+        "mese": "1997-07",
+        "righe": 313,
+        "segnali": 313,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.4728434504792332,
+        "capitale_delta": 0.00271908256954001
+      },
+      {
+        "mese": "1997-08",
+        "righe": 293,
+        "segnali": 293,
+        "filtrati": 18,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.590443686006826,
+        "capitale_delta": 0.001707888715039907
+      },
+      {
+        "mese": "1997-09",
+        "righe": 301,
+        "segnali": 301,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.45182724252491696,
+        "capitale_delta": 0.002538657775902342
+      },
+      {
+        "mese": "1997-10",
+        "righe": 315,
+        "segnali": 315,
+        "filtrati": 24,
+        "successo": 0.5833333333333334,
+        "accuratezza": 0.5841269841269842,
+        "capitale_delta": 0.0054071426634225705
+      },
+      {
+        "mese": "1997-11",
+        "righe": 273,
+        "segnali": 273,
+        "filtrati": 7,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.5018315018315018,
+        "capitale_delta": -0.00016938379096864686
+      },
+      {
+        "mese": "1997-12",
+        "righe": 299,
+        "segnali": 299,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.49498327759197325,
+        "capitale_delta": 0.0006542062576344598
+      },
+      {
+        "mese": "1998-01",
+        "righe": 284,
+        "segnali": 284,
+        "filtrati": 18,
+        "successo": 0.6111111111111112,
+        "accuratezza": 0.46830985915492956,
+        "capitale_delta": 0.0019043613768523482
+      },
+      {
+        "mese": "1998-02",
+        "righe": 277,
+        "segnali": 277,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4368231046931408,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "1998-03",
+        "righe": 310,
+        "segnali": 310,
+        "filtrati": 10,
+        "successo": 0.7,
+        "accuratezza": 0.4645161290322581,
+        "capitale_delta": 0.0036562923192675623
+      },
+      {
+        "mese": "1998-04",
+        "righe": 290,
+        "segnali": 290,
+        "filtrati": 21,
+        "successo": 0.8095238095238095,
+        "accuratezza": 0.5482758620689655,
+        "capitale_delta": 0.012021279501271742
+      },
+      {
+        "mese": "1998-05",
+        "righe": 282,
+        "segnali": 282,
+        "filtrati": 25,
+        "successo": 0.68,
+        "accuratezza": 0.574468085106383,
+        "capitale_delta": -2.411585695916152e-06
+      },
+      {
+        "mese": "1998-06",
+        "righe": 305,
+        "segnali": 305,
+        "filtrati": 29,
+        "successo": 0.7931034482758621,
+        "accuratezza": 0.5311475409836065,
+        "capitale_delta": 0.020241735141476758
+      },
+      {
+        "mese": "1998-07",
+        "righe": 316,
+        "segnali": 316,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5316455696202531,
+        "capitale_delta": 0.0003137848850147673
+      },
+      {
+        "mese": "1998-08",
+        "righe": 296,
+        "segnali": 296,
+        "filtrati": 29,
+        "successo": 0.5862068965517241,
+        "accuratezza": 0.6385135135135135,
+        "capitale_delta": 0.0074007557389976775
+      },
+      {
+        "mese": "1998-09",
+        "righe": 306,
+        "segnali": 306,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5065359477124183,
+        "capitale_delta": 0.0050709099297781
+      },
+      {
+        "mese": "1998-10",
+        "righe": 302,
+        "segnali": 302,
+        "filtrati": 11,
+        "successo": 0.5454545454545454,
+        "accuratezza": 0.44039735099337746,
+        "capitale_delta": 0.009443413116514199
+      },
+      {
+        "mese": "1998-11",
+        "righe": 288,
+        "segnali": 288,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4756944444444444,
+        "capitale_delta": 0.0005308513125257264
+      },
+      {
+        "mese": "1998-12",
+        "righe": 304,
+        "segnali": 304,
+        "filtrati": 19,
+        "successo": 0.8421052631578947,
+        "accuratezza": 0.47368421052631576,
+        "capitale_delta": 0.010957875759852298
+      },
+      {
+        "mese": "1999-01",
+        "righe": 291,
+        "segnali": 291,
+        "filtrati": 19,
+        "successo": 0.631578947368421,
+        "accuratezza": 0.49140893470790376,
+        "capitale_delta": 0.002918176016554863
+      },
+      {
+        "mese": "1999-02",
+        "righe": 287,
+        "segnali": 287,
+        "filtrati": 19,
+        "successo": 0.5263157894736842,
+        "accuratezza": 0.5679442508710801,
+        "capitale_delta": 0.0002438244119677968
+      },
+      {
+        "mese": "1999-03",
+        "righe": 340,
+        "segnali": 340,
+        "filtrati": 26,
+        "successo": 0.7307692307692307,
+        "accuratezza": 0.4676470588235294,
+        "capitale_delta": 0.012336039080379502
+      },
+      {
+        "mese": "1999-04",
+        "righe": 303,
+        "segnali": 303,
+        "filtrati": 15,
+        "successo": 0.7333333333333333,
+        "accuratezza": 0.38943894389438943,
+        "capitale_delta": 0.004028947432893837
+      },
+      {
+        "mese": "1999-05",
+        "righe": 307,
+        "segnali": 307,
+        "filtrati": 39,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5863192182410424,
+        "capitale_delta": 0.010470373326253668
+      },
+      {
+        "mese": "1999-06",
+        "righe": 347,
+        "segnali": 347,
+        "filtrati": 20,
+        "successo": 0.95,
+        "accuratezza": 0.43515850144092216,
+        "capitale_delta": 0.009358123181950617
+      },
+      {
+        "mese": "1999-07",
+        "righe": 343,
+        "segnali": 343,
+        "filtrati": 43,
+        "successo": 0.5813953488372093,
+        "accuratezza": 0.5335276967930029,
+        "capitale_delta": 0.0030929923906455326
+      },
+      {
+        "mese": "1999-08",
+        "righe": 349,
+        "segnali": 349,
+        "filtrati": 27,
+        "successo": 0.5925925925925926,
+        "accuratezza": 0.47564469914040114,
+        "capitale_delta": 0.005252932406651478
+      },
+      {
+        "mese": "1999-09",
+        "righe": 342,
+        "segnali": 342,
+        "filtrati": 22,
+        "successo": 0.6818181818181818,
+        "accuratezza": 0.564327485380117,
+        "capitale_delta": 0.0003140207200129641
+      },
+      {
+        "mese": "1999-10",
+        "righe": 333,
+        "segnali": 333,
+        "filtrati": 15,
+        "successo": 0.5333333333333333,
+        "accuratezza": 0.5315315315315315,
+        "capitale_delta": 0.0027464265048169345
+      },
+      {
+        "mese": "1999-11",
+        "righe": 336,
+        "segnali": 336,
+        "filtrati": 5,
+        "successo": 0.6,
+        "accuratezza": 0.38392857142857145,
+        "capitale_delta": 0.0008457116276379129
+      },
+      {
+        "mese": "1999-12",
+        "righe": 336,
+        "segnali": 336,
+        "filtrati": 17,
+        "successo": 0.7058823529411765,
+        "accuratezza": 0.39880952380952384,
+        "capitale_delta": 0.003464406897904171
+      },
+      {
+        "mese": "2000-01",
+        "righe": 319,
+        "segnali": 319,
+        "filtrati": 15,
+        "successo": 0.8,
+        "accuratezza": 0.5266457680250783,
+        "capitale_delta": 0.00569526178448343
+      },
+      {
+        "mese": "2000-02",
+        "righe": 326,
+        "segnali": 326,
+        "filtrati": 15,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.450920245398773,
+        "capitale_delta": 0.004564143735815485
+      },
+      {
+        "mese": "2000-03",
+        "righe": 363,
+        "segnali": 363,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.5068870523415978,
+        "capitale_delta": -0.001148616160314253
+      },
+      {
+        "mese": "2000-04",
+        "righe": 295,
+        "segnali": 295,
+        "filtrati": 12,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.5423728813559322,
+        "capitale_delta": 0.014388491637008949
+      },
+      {
+        "mese": "2000-05",
+        "righe": 349,
+        "segnali": 349,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.5128939828080229,
+        "capitale_delta": 0.000921628295340593
+      },
+      {
+        "mese": "2000-06",
+        "righe": 347,
+        "segnali": 347,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.43804034582132567,
+        "capitale_delta": 0.0007653968519891752
+      },
+      {
+        "mese": "2000-07",
+        "righe": 323,
+        "segnali": 323,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.5139318885448917,
+        "capitale_delta": 0.0028000884506056423
+      },
+      {
+        "mese": "2000-08",
+        "righe": 365,
+        "segnali": 365,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4273972602739726,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2000-09",
+        "righe": 326,
+        "segnali": 326,
+        "filtrati": 10,
+        "successo": 0.8,
+        "accuratezza": 0.5858895705521472,
+        "capitale_delta": 0.008846933683053226
+      },
+      {
+        "mese": "2000-10",
+        "righe": 345,
+        "segnali": 345,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.553623188405797,
+        "capitale_delta": 0.012470510916552602
+      },
+      {
+        "mese": "2000-11",
+        "righe": 337,
+        "segnali": 337,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5400593471810089,
+        "capitale_delta": 0.003982338857485335
+      },
+      {
+        "mese": "2000-12",
+        "righe": 309,
+        "segnali": 309,
+        "filtrati": 7,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.5080906148867314,
+        "capitale_delta": -0.00012445169496089203
+      },
+      {
+        "mese": "2001-01",
+        "righe": 338,
+        "segnali": 338,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4378698224852071,
+        "capitale_delta": 0.0016227847734837653
+      },
+      {
+        "mese": "2001-02",
+        "righe": 308,
+        "segnali": 308,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.6201298701298701,
+        "capitale_delta": 0.0013509404039295791
+      },
+      {
+        "mese": "2001-03",
+        "righe": 349,
+        "segnali": 349,
+        "filtrati": 24,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.5787965616045845,
+        "capitale_delta": 0.019433872448055167
+      },
+      {
+        "mese": "2001-04",
+        "righe": 308,
+        "segnali": 308,
+        "filtrati": 5,
+        "successo": 0.8,
+        "accuratezza": 0.42207792207792205,
+        "capitale_delta": 0.006904227474718638
+      },
+      {
+        "mese": "2001-05",
+        "righe": 352,
+        "segnali": 352,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5227272727272727,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2001-06",
+        "righe": 332,
+        "segnali": 332,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5542168674698795,
+        "capitale_delta": 0.0004884450163489262
+      },
+      {
+        "mese": "2001-07",
+        "righe": 342,
+        "segnali": 342,
+        "filtrati": 7,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.5526315789473685,
+        "capitale_delta": 0.00035928572801857683
+      },
+      {
+        "mese": "2001-08",
+        "righe": 362,
+        "segnali": 362,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.574585635359116,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2001-09",
+        "righe": 287,
+        "segnali": 287,
+        "filtrati": 53,
+        "successo": 0.5094339622641509,
+        "accuratezza": 0.5714285714285714,
+        "capitale_delta": 0.011701025456773317
+      },
+      {
+        "mese": "2001-10",
+        "righe": 359,
+        "segnali": 359,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.4401114206128134,
+        "capitale_delta": 0.0005438575894129993
+      },
+      {
+        "mese": "2001-11",
+        "righe": 339,
+        "segnali": 339,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.45132743362831856,
+        "capitale_delta": 0.0022171912459325593
+      },
+      {
+        "mese": "2001-12",
+        "righe": 299,
+        "segnali": 299,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4782608695652174,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2002-01",
+        "righe": 345,
+        "segnali": 345,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.5159420289855072,
+        "capitale_delta": 0.00042296788482842906
+      },
+      {
+        "mese": "2002-02",
+        "righe": 307,
+        "segnali": 307,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.48859934853420195,
+        "capitale_delta": 0.0006820275929075859
+      },
+      {
+        "mese": "2002-03",
+        "righe": 318,
+        "segnali": 318,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4559748427672956,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2002-04",
+        "righe": 342,
+        "segnali": 342,
+        "filtrati": 13,
+        "successo": 0.6923076923076923,
+        "accuratezza": 0.5497076023391813,
+        "capitale_delta": -0.0005791419692315891
+      },
+      {
+        "mese": "2002-05",
+        "righe": 352,
+        "segnali": 352,
+        "filtrati": 15,
+        "successo": 0.5333333333333333,
+        "accuratezza": 0.5426136363636364,
+        "capitale_delta": 0.004165555636089557
+      },
+      {
+        "mese": "2002-06",
+        "righe": 314,
+        "segnali": 314,
+        "filtrati": 18,
+        "successo": 0.8888888888888888,
+        "accuratezza": 0.6146496815286624,
+        "capitale_delta": 0.008666918097521403
+      },
+      {
+        "mese": "2002-07",
+        "righe": 351,
+        "segnali": 351,
+        "filtrati": 25,
+        "successo": 0.6,
+        "accuratezza": 0.6182336182336182,
+        "capitale_delta": 0.011605985613172276
+      },
+      {
+        "mese": "2002-08",
+        "righe": 348,
+        "segnali": 348,
+        "filtrati": 14,
+        "successo": 1.0,
+        "accuratezza": 0.5201149425287356,
+        "capitale_delta": 0.02352829203644502
+      },
+      {
+        "mese": "2002-09",
+        "righe": 327,
+        "segnali": 327,
+        "filtrati": 10,
+        "successo": 0.7,
+        "accuratezza": 0.5902140672782875,
+        "capitale_delta": 0.004417452147721823
+      },
+      {
+        "mese": "2002-10",
+        "righe": 365,
+        "segnali": 365,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5178082191780822,
+        "capitale_delta": 0.0033661878454698257
+      },
+      {
+        "mese": "2002-11",
+        "righe": 341,
+        "segnali": 341,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.45454545454545453,
+        "capitale_delta": -0.0002453865890014173
+      },
+      {
+        "mese": "2002-12",
+        "righe": 339,
+        "segnali": 339,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.5339233038348082,
+        "capitale_delta": 0.0012419944994090937
+      },
+      {
+        "mese": "2003-01",
+        "righe": 364,
+        "segnali": 364,
+        "filtrati": 11,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.5247252747252747,
+        "capitale_delta": 0.002793671643794182
+      },
+      {
+        "mese": "2003-02",
+        "righe": 330,
+        "segnali": 330,
+        "filtrati": 8,
+        "successo": 0.875,
+        "accuratezza": 0.5545454545454546,
+        "capitale_delta": 0.0031815121271554503
+      },
+      {
+        "mese": "2003-03",
+        "righe": 356,
+        "segnali": 356,
+        "filtrati": 10,
+        "successo": 0.6,
+        "accuratezza": 0.5842696629213483,
+        "capitale_delta": 0.005933925202494583
+      },
+      {
+        "mese": "2003-04",
+        "righe": 348,
+        "segnali": 348,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.42528735632183906,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2003-05",
+        "righe": 354,
+        "segnali": 354,
+        "filtrati": 13,
+        "successo": 0.5384615384615384,
+        "accuratezza": 0.4209039548022599,
+        "capitale_delta": 0.0042639188645510195
+      },
+      {
+        "mese": "2003-06",
+        "righe": 353,
+        "segnali": 353,
+        "filtrati": 33,
+        "successo": 0.7878787878787878,
+        "accuratezza": 0.509915014164306,
+        "capitale_delta": 0.01907051716870889
+      },
+      {
+        "mese": "2003-07",
+        "righe": 381,
+        "segnali": 381,
+        "filtrati": 23,
+        "successo": 0.782608695652174,
+        "accuratezza": 0.48556430446194226,
+        "capitale_delta": 0.005235260301162059
+      },
+      {
+        "mese": "2003-08",
+        "righe": 353,
+        "segnali": 353,
+        "filtrati": 53,
+        "successo": 0.7169811320754716,
+        "accuratezza": 0.44192634560906513,
+        "capitale_delta": 0.00933197764645044
+      },
+      {
+        "mese": "2003-09",
+        "righe": 363,
+        "segnali": 363,
+        "filtrati": 47,
+        "successo": 0.5957446808510638,
+        "accuratezza": 0.5702479338842975,
+        "capitale_delta": 0.006574368560052335
+      },
+      {
+        "mese": "2003-10",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 20,
+        "successo": 0.75,
+        "accuratezza": 0.4370179948586118,
+        "capitale_delta": 0.006776241729355537
+      },
+      {
+        "mese": "2003-11",
+        "righe": 329,
+        "segnali": 329,
+        "filtrati": 12,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.49544072948328266,
+        "capitale_delta": 0.0038138250339754265
+      },
+      {
+        "mese": "2003-12",
+        "righe": 354,
+        "segnali": 354,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.3954802259887006,
+        "capitale_delta": 0.000857629005750038
+      },
+      {
+        "mese": "2004-01",
+        "righe": 339,
+        "segnali": 339,
+        "filtrati": 22,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.5014749262536873,
+        "capitale_delta": 0.007530216552837032
+      },
+      {
+        "mese": "2004-02",
+        "righe": 332,
+        "segnali": 332,
+        "filtrati": 30,
+        "successo": 0.8,
+        "accuratezza": 0.463855421686747,
+        "capitale_delta": 0.010223196985387872
+      },
+      {
+        "mese": "2004-03",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 65,
+        "successo": 0.6923076923076923,
+        "accuratezza": 0.570694087403599,
+        "capitale_delta": 0.01043124614028157
+      },
+      {
+        "mese": "2004-04",
+        "righe": 354,
+        "segnali": 354,
+        "filtrati": 33,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.559322033898305,
+        "capitale_delta": 0.0010903921167215724
+      },
+      {
+        "mese": "2004-05",
+        "righe": 366,
+        "segnali": 366,
+        "filtrati": 39,
+        "successo": 0.8974358974358975,
+        "accuratezza": 0.5655737704918032,
+        "capitale_delta": 0.014051808786829989
+      },
+      {
+        "mese": "2004-06",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.465,
+        "capitale_delta": 0.002211737388110091
+      },
+      {
+        "mese": "2004-07",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 2,
+        "successo": 0.5,
+        "accuratezza": 0.5134474327628362,
+        "capitale_delta": 0.0003769342819881505
+      },
+      {
+        "mese": "2004-08",
+        "righe": 416,
+        "segnali": 416,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4639423076923077,
+        "capitale_delta": 0.0022750805904121485
+      },
+      {
+        "mese": "2004-09",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.42962962962962964,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2004-10",
+        "righe": 394,
+        "segnali": 394,
+        "filtrati": 5,
+        "successo": 1.0,
+        "accuratezza": 0.4796954314720812,
+        "capitale_delta": 0.002077570010315277
+      },
+      {
+        "mese": "2004-11",
+        "righe": 402,
+        "segnali": 402,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.4427860696517413,
+        "capitale_delta": 0.0016937581576523808
+      },
+      {
+        "mese": "2004-12",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 7,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.4433497536945813,
+        "capitale_delta": 0.0007064014956170706
+      },
+      {
+        "mese": "2005-01",
+        "righe": 384,
+        "segnali": 384,
+        "filtrati": 26,
+        "successo": 0.5769230769230769,
+        "accuratezza": 0.5260416666666666,
+        "capitale_delta": 0.0027403143887030357
+      },
+      {
+        "mese": "2005-02",
+        "righe": 366,
+        "segnali": 366,
+        "filtrati": 12,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.46994535519125685,
+        "capitale_delta": 0.0029776657793483263
+      },
+      {
+        "mese": "2005-03",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 17,
+        "successo": 0.5882352941176471,
+        "accuratezza": 0.48166259168704156,
+        "capitale_delta": 0.0017071635217000836
+      },
+      {
+        "mese": "2005-04",
+        "righe": 394,
+        "segnali": 394,
+        "filtrati": 27,
+        "successo": 0.7037037037037037,
+        "accuratezza": 0.5583756345177665,
+        "capitale_delta": 0.006527434894165296
+      },
+      {
+        "mese": "2005-05",
+        "righe": 403,
+        "segnali": 403,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.4094292803970223,
+        "capitale_delta": 0.0012822694750076469
+      },
+      {
+        "mese": "2005-06",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.4364508393285372,
+        "capitale_delta": 0.001277170492766988
+      },
+      {
+        "mese": "2005-07",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 41,
+        "successo": 0.8536585365853658,
+        "accuratezza": 0.43444730077120824,
+        "capitale_delta": 0.009179022162448591
+      },
+      {
+        "mese": "2005-08",
+        "righe": 433,
+        "segnali": 433,
+        "filtrati": 34,
+        "successo": 0.9411764705882353,
+        "accuratezza": 0.5773672055427251,
+        "capitale_delta": 0.011354608250099707
+      },
+      {
+        "mese": "2005-09",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 8,
+        "successo": 1.0,
+        "accuratezza": 0.4236453201970443,
+        "capitale_delta": 0.005371559453563046
+      },
+      {
+        "mese": "2005-10",
+        "righe": 395,
+        "segnali": 395,
+        "filtrati": 31,
+        "successo": 0.6774193548387096,
+        "accuratezza": 0.5974683544303797,
+        "capitale_delta": 0.0037544329639749296
+      },
+      {
+        "mese": "2005-11",
+        "righe": 403,
+        "segnali": 403,
+        "filtrati": 24,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.3920595533498759,
+        "capitale_delta": 0.012598681724155902
+      },
+      {
+        "mese": "2005-12",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 32,
+        "successo": 0.6875,
+        "accuratezza": 0.44974874371859297,
+        "capitale_delta": 0.007135518257593398
+      },
+      {
+        "mese": "2006-01",
+        "righe": 391,
+        "segnali": 391,
+        "filtrati": 88,
+        "successo": 0.625,
+        "accuratezza": 0.4961636828644501,
+        "capitale_delta": 0.00617223076022011
+      },
+      {
+        "mese": "2006-02",
+        "righe": 372,
+        "segnali": 372,
+        "filtrati": 30,
+        "successo": 0.7,
+        "accuratezza": 0.4838709677419355,
+        "capitale_delta": 0.0035602148939946066
+      },
+      {
+        "mese": "2006-03",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 37,
+        "successo": 0.8918918918918919,
+        "accuratezza": 0.47465437788018433,
+        "capitale_delta": 0.011115336147561106
+      },
+      {
+        "mese": "2006-04",
+        "righe": 352,
+        "segnali": 352,
+        "filtrati": 65,
+        "successo": 0.7384615384615385,
+        "accuratezza": 0.5198863636363636,
+        "capitale_delta": 0.013057654218038728
+      },
+      {
+        "mese": "2006-05",
+        "righe": 413,
+        "segnali": 413,
+        "filtrati": 66,
+        "successo": 0.6515151515151515,
+        "accuratezza": 0.5665859564164649,
+        "capitale_delta": 0.00854201360769502
+      },
+      {
+        "mese": "2006-06",
+        "righe": 416,
+        "segnali": 416,
+        "filtrati": 23,
+        "successo": 0.6086956521739131,
+        "accuratezza": 0.49278846153846156,
+        "capitale_delta": -0.009317962665652213
+      },
+      {
+        "mese": "2006-07",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 5,
+        "successo": 0.8,
+        "accuratezza": 0.5051546391752577,
+        "capitale_delta": 0.0015433202206107666
+      },
+      {
+        "mese": "2006-08",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 15,
+        "successo": 0.8,
+        "accuratezza": 0.46543778801843316,
+        "capitale_delta": 0.0016978251402894884
+      },
+      {
+        "mese": "2006-09",
+        "righe": 392,
+        "segnali": 392,
+        "filtrati": 72,
+        "successo": 0.6944444444444444,
+        "accuratezza": 0.5382653061224489,
+        "capitale_delta": 0.00385320857579341
+      },
+      {
+        "mese": "2006-10",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 72,
+        "successo": 0.75,
+        "accuratezza": 0.47317073170731705,
+        "capitale_delta": 0.010425574876062216
+      },
+      {
+        "mese": "2006-11",
+        "righe": 408,
+        "segnali": 408,
+        "filtrati": 79,
+        "successo": 0.6455696202531646,
+        "accuratezza": 0.49754901960784315,
+        "capitale_delta": 0.00657872217568678
+      },
+      {
+        "mese": "2006-12",
+        "righe": 372,
+        "segnali": 372,
+        "filtrati": 94,
+        "successo": 0.6276595744680851,
+        "accuratezza": 0.5268817204301075,
+        "capitale_delta": 0.011161550241198803
+      },
+      {
+        "mese": "2007-01",
+        "righe": 402,
+        "segnali": 402,
+        "filtrati": 89,
+        "successo": 0.6629213483146067,
+        "accuratezza": 0.5621890547263682,
+        "capitale_delta": 0.01100640709863332
+      },
+      {
+        "mese": "2007-02",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 77,
+        "successo": 0.6623376623376623,
+        "accuratezza": 0.5459459459459459,
+        "capitale_delta": -0.007744313877355413
+      },
+      {
+        "mese": "2007-03",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 91,
+        "successo": 0.6593406593406593,
+        "accuratezza": 0.5012048192771085,
+        "capitale_delta": 0.014082753479465415
+      },
+      {
+        "mese": "2007-04",
+        "righe": 371,
+        "segnali": 371,
+        "filtrati": 58,
+        "successo": 0.8103448275862069,
+        "accuratezza": 0.5040431266846361,
+        "capitale_delta": 0.010986881107703628
+      },
+      {
+        "mese": "2007-05",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 79,
+        "successo": 0.7721518987341772,
+        "accuratezza": 0.5194174757281553,
+        "capitale_delta": 0.016390934061891516
+      },
+      {
+        "mese": "2007-06",
+        "righe": 396,
+        "segnali": 396,
+        "filtrati": 32,
+        "successo": 0.875,
+        "accuratezza": 0.6035353535353535,
+        "capitale_delta": 0.014866682513704488
+      },
+      {
+        "mese": "2007-07",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 35,
+        "successo": 0.6571428571428571,
+        "accuratezza": 0.4951219512195122,
+        "capitale_delta": 0.0034428306583971224
+      },
+      {
+        "mese": "2007-08",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 40,
+        "successo": 0.625,
+        "accuratezza": 0.46774193548387094,
+        "capitale_delta": 0.012744214323048064
+      },
+      {
+        "mese": "2007-09",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.4173441734417344,
+        "capitale_delta": 0.002295609653407915
+      },
+      {
+        "mese": "2007-10",
+        "righe": 432,
+        "segnali": 432,
+        "filtrati": 15,
+        "successo": 0.9333333333333333,
+        "accuratezza": 0.49537037037037035,
+        "capitale_delta": 0.008361925790536295
+      },
+      {
+        "mese": "2007-11",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 28,
+        "successo": 0.6071428571428571,
+        "accuratezza": 0.5606796116504854,
+        "capitale_delta": 0.010130004897229039
+      },
+      {
+        "mese": "2007-12",
+        "righe": 360,
+        "segnali": 360,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4666666666666667,
+        "capitale_delta": 0.00023621539047558038
+      },
+      {
+        "mese": "2008-01",
+        "righe": 408,
+        "segnali": 408,
+        "filtrati": 30,
+        "successo": 0.7666666666666667,
+        "accuratezza": 0.6004901960784313,
+        "capitale_delta": 0.025183091107859656
+      },
+      {
+        "mese": "2008-02",
+        "righe": 386,
+        "segnali": 386,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4689119170984456,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2008-03",
+        "righe": 371,
+        "segnali": 371,
+        "filtrati": 7,
+        "successo": 0.8571428571428571,
+        "accuratezza": 0.5309973045822103,
+        "capitale_delta": 0.004208003750115541
+      },
+      {
+        "mese": "2008-04",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.4441747572815534,
+        "capitale_delta": 0.0005409140506726917
+      },
+      {
+        "mese": "2008-05",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4648241206030151,
+        "capitale_delta": 0.0006474160460867573
+      },
+      {
+        "mese": "2008-06",
+        "righe": 396,
+        "segnali": 396,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.601010101010101,
+        "capitale_delta": 0.0019069810553575817
+      },
+      {
+        "mese": "2008-07",
+        "righe": 430,
+        "segnali": 430,
+        "filtrati": 15,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5116279069767442,
+        "capitale_delta": 0.00014830201480098282
+      },
+      {
+        "mese": "2008-08",
+        "righe": 394,
+        "segnali": 394,
+        "filtrati": 5,
+        "successo": 0.6,
+        "accuratezza": 0.5329949238578681,
+        "capitale_delta": 0.0016171308494368208
+      },
+      {
+        "mese": "2008-09",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 12,
+        "successo": 0.5833333333333334,
+        "accuratezza": 0.6206896551724138,
+        "capitale_delta": 0.005159524769639212
+      },
+      {
+        "mese": "2008-10",
+        "righe": 430,
+        "segnali": 430,
+        "filtrati": 20,
+        "successo": 0.85,
+        "accuratezza": 0.6209302325581395,
+        "capitale_delta": 0.06801299372406144
+      },
+      {
+        "mese": "2008-11",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 9,
+        "successo": 1.0,
+        "accuratezza": 0.5636856368563685,
+        "capitale_delta": 0.025992853602318844
+      },
+      {
+        "mese": "2008-12",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 11,
+        "successo": 0.9090909090909091,
+        "accuratezza": 0.4811083123425693,
+        "capitale_delta": 0.022350911910923532
+      },
+      {
+        "mese": "2009-01",
+        "righe": 383,
+        "segnali": 383,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.6031331592689295,
+        "capitale_delta": 0.001198671863891665
+      },
+      {
+        "mese": "2009-02",
+        "righe": 372,
+        "segnali": 372,
+        "filtrati": 6,
+        "successo": 0.5,
+        "accuratezza": 0.5860215053763441,
+        "capitale_delta": 0.0008781050019905923
+      },
+      {
+        "mese": "2009-03",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 31,
+        "successo": 0.8064516129032258,
+        "accuratezza": 0.45542168674698796,
+        "capitale_delta": 0.0221426961771114
+      },
+      {
+        "mese": "2009-04",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 28,
+        "successo": 0.8214285714285714,
+        "accuratezza": 0.45103092783505155,
+        "capitale_delta": 0.022889611568497337
+      },
+      {
+        "mese": "2009-05",
+        "righe": 379,
+        "segnali": 379,
+        "filtrati": 23,
+        "successo": 0.782608695652174,
+        "accuratezza": 0.45910290237467016,
+        "capitale_delta": 0.012592566191987009
+      },
+      {
+        "mese": "2009-06",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 82,
+        "successo": 0.6707317073170732,
+        "accuratezza": 0.565947242206235,
+        "capitale_delta": 0.01027204737922549
+      },
+      {
+        "mese": "2009-07",
+        "righe": 429,
+        "segnali": 429,
+        "filtrati": 143,
+        "successo": 0.7902097902097902,
+        "accuratezza": 0.5664335664335665,
+        "capitale_delta": 0.06014247354145197
+      },
+      {
+        "mese": "2009-08",
+        "righe": 399,
+        "segnali": 399,
+        "filtrati": 74,
+        "successo": 0.7567567567567568,
+        "accuratezza": 0.5889724310776943,
+        "capitale_delta": 0.023422728007475913
+      },
+      {
+        "mese": "2009-09",
+        "righe": 407,
+        "segnali": 407,
+        "filtrati": 125,
+        "successo": 0.712,
+        "accuratezza": 0.601965601965602,
+        "capitale_delta": 0.04126489174677528
+      },
+      {
+        "mese": "2009-10",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 92,
+        "successo": 0.6630434782608695,
+        "accuratezza": 0.5898058252427184,
+        "capitale_delta": 0.020127622379329635
+      },
+      {
+        "mese": "2009-11",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 54,
+        "successo": 0.8888888888888888,
+        "accuratezza": 0.5089974293059126,
+        "capitale_delta": 0.03621202019598946
+      },
+      {
+        "mese": "2009-12",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 74,
+        "successo": 0.8243243243243243,
+        "accuratezza": 0.5272277227722773,
+        "capitale_delta": 0.025557450728644238
+      },
+      {
+        "mese": "2010-01",
+        "righe": 371,
+        "segnali": 371,
+        "filtrati": 96,
+        "successo": 0.6458333333333334,
+        "accuratezza": 0.628032345013477,
+        "capitale_delta": 0.018857711744898475
+      },
+      {
+        "mese": "2010-02",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 24,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.47297297297297297,
+        "capitale_delta": 0.008619786384804318
+      },
+      {
+        "mese": "2010-03",
+        "righe": 433,
+        "segnali": 433,
+        "filtrati": 30,
+        "successo": 0.9,
+        "accuratezza": 0.4341801385681293,
+        "capitale_delta": 0.009903888549726236
+      },
+      {
+        "mese": "2010-04",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 15,
+        "successo": 0.8,
+        "accuratezza": 0.46272493573264784,
+        "capitale_delta": 0.002699380386747219
+      },
+      {
+        "mese": "2010-05",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 107,
+        "successo": 0.616822429906542,
+        "accuratezza": 0.6907216494845361,
+        "capitale_delta": 0.061311431851374776
+      },
+      {
+        "mese": "2010-06",
+        "righe": 413,
+        "segnali": 413,
+        "filtrati": 22,
+        "successo": 0.8181818181818182,
+        "accuratezza": 0.5254237288135594,
+        "capitale_delta": 0.015428616935813766
+      },
+      {
+        "mese": "2010-07",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 30,
+        "successo": 0.7333333333333333,
+        "accuratezza": 0.4278728606356968,
+        "capitale_delta": 0.009192163457498514
+      },
+      {
+        "mese": "2010-08",
+        "righe": 418,
+        "segnali": 418,
+        "filtrati": 26,
+        "successo": 0.6538461538461539,
+        "accuratezza": 0.5980861244019139,
+        "capitale_delta": 0.007269087372161032
+      },
+      {
+        "mese": "2010-09",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.44938271604938274,
+        "capitale_delta": 0.0021550815739501683
+      },
+      {
+        "mese": "2010-10",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 43,
+        "successo": 0.813953488372093,
+        "accuratezza": 0.5188916876574308,
+        "capitale_delta": 0.020637245325118236
+      },
+      {
+        "mese": "2010-11",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 48,
+        "successo": 0.6875,
+        "accuratezza": 0.5158924205378973,
+        "capitale_delta": 0.014618925363150126
+      },
+      {
+        "mese": "2010-12",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 88,
+        "successo": 0.7045454545454546,
+        "accuratezza": 0.486810551558753,
+        "capitale_delta": 0.01481927413484474
+      },
+      {
+        "mese": "2011-01",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 45,
+        "successo": 0.7111111111111111,
+        "accuratezza": 0.5,
+        "capitale_delta": 0.009853321289004624
+      },
+      {
+        "mese": "2011-02",
+        "righe": 368,
+        "segnali": 368,
+        "filtrati": 27,
+        "successo": 0.7777777777777778,
+        "accuratezza": 0.49184782608695654,
+        "capitale_delta": 0.0053500006967530656
+      },
+      {
+        "mese": "2011-03",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 33,
+        "successo": 0.7878787878787878,
+        "accuratezza": 0.5023041474654378,
+        "capitale_delta": 0.009026511224500933
+      },
+      {
+        "mese": "2011-04",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4173441734417344,
+        "capitale_delta": 0.0007688408203936348
+      },
+      {
+        "mese": "2011-05",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 7,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.5481481481481482,
+        "capitale_delta": 0.005840535743925512
+      },
+      {
+        "mese": "2011-06",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 11,
+        "successo": 0.5454545454545454,
+        "accuratezza": 0.4987951807228916,
+        "capitale_delta": -0.0002449512699352896
+      },
+      {
+        "mese": "2011-07",
+        "righe": 391,
+        "segnali": 391,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5549872122762148,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2011-08",
+        "righe": 431,
+        "segnali": 431,
+        "filtrati": 90,
+        "successo": 0.7333333333333333,
+        "accuratezza": 0.5986078886310905,
+        "capitale_delta": 0.04875199066991742
+      },
+      {
+        "mese": "2011-09",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 43,
+        "successo": 0.6511627906976745,
+        "accuratezza": 0.5925925925925926,
+        "capitale_delta": 0.014278003554538898
+      },
+      {
+        "mese": "2011-10",
+        "righe": 394,
+        "segnali": 394,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.44416243654822335,
+        "capitale_delta": 0.006567224144406136
+      },
+      {
+        "mese": "2011-11",
+        "righe": 408,
+        "segnali": 408,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5416666666666666,
+        "capitale_delta": 0.004002920374587271
+      },
+      {
+        "mese": "2011-12",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.5163727959697733,
+        "capitale_delta": 0.0005657974973491964
+      },
+      {
+        "mese": "2012-01",
+        "righe": 393,
+        "segnali": 393,
+        "filtrati": 29,
+        "successo": 0.7241379310344828,
+        "accuratezza": 0.47837150127226463,
+        "capitale_delta": -0.0005065630661899023
+      },
+      {
+        "mese": "2012-02",
+        "righe": 392,
+        "segnali": 392,
+        "filtrati": 12,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.4489795918367347,
+        "capitale_delta": 0.004445300022676069
+      },
+      {
+        "mese": "2012-03",
+        "righe": 416,
+        "segnali": 416,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5072115384615384,
+        "capitale_delta": 0.0009393053961481712
+      },
+      {
+        "mese": "2012-04",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 25,
+        "successo": 0.72,
+        "accuratezza": 0.5609756097560976,
+        "capitale_delta": 0.007299775212306958
+      },
+      {
+        "mese": "2012-05",
+        "righe": 421,
+        "segnali": 421,
+        "filtrati": 19,
+        "successo": 0.5789473684210527,
+        "accuratezza": 0.6603325415676959,
+        "capitale_delta": 0.001920576769072202
+      },
+      {
+        "mese": "2012-06",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 19,
+        "successo": 0.8947368421052632,
+        "accuratezza": 0.45591939546599497,
+        "capitale_delta": 0.012354092762073332
+      },
+      {
+        "mese": "2012-07",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5146341463414634,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2012-08",
+        "righe": 433,
+        "segnali": 433,
+        "filtrati": 7,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.46882217090069284,
+        "capitale_delta": 0.002068690602897938
+      },
+      {
+        "mese": "2012-09",
+        "righe": 373,
+        "segnali": 373,
+        "filtrati": 22,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.48525469168900803,
+        "capitale_delta": 0.006301860780275392
+      },
+      {
+        "mese": "2012-10",
+        "righe": 423,
+        "segnali": 423,
+        "filtrati": 26,
+        "successo": 0.6538461538461539,
+        "accuratezza": 0.5460992907801419,
+        "capitale_delta": 0.0007195007137419385
+      },
+      {
+        "mese": "2012-11",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.4792176039119804,
+        "capitale_delta": 0.0013677436120878017
+      },
+      {
+        "mese": "2012-12",
+        "righe": 365,
+        "segnali": 365,
+        "filtrati": 16,
+        "successo": 0.875,
+        "accuratezza": 0.4575342465753425,
+        "capitale_delta": 0.00787877613770216
+      },
+      {
+        "mese": "2013-01",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.4767726161369193,
+        "capitale_delta": 0.0010696572343735777
+      },
+      {
+        "mese": "2013-02",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 31,
+        "successo": 0.6774193548387096,
+        "accuratezza": 0.5474254742547425,
+        "capitale_delta": 0.004576604745850199
+      },
+      {
+        "mese": "2013-03",
+        "righe": 379,
+        "segnali": 379,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.503957783641161,
+        "capitale_delta": 0.0024275405322586874
+      },
+      {
+        "mese": "2013-04",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.508641975308642,
+        "capitale_delta": 0.00386932153829056
+      },
+      {
+        "mese": "2013-05",
+        "righe": 421,
+        "segnali": 421,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.4655581947743468,
+        "capitale_delta": 0.0014918415964022547
+      },
+      {
+        "mese": "2013-06",
+        "righe": 377,
+        "segnali": 377,
+        "filtrati": 54,
+        "successo": 0.7777777777777778,
+        "accuratezza": 0.6312997347480106,
+        "capitale_delta": 0.024374297556609692
+      },
+      {
+        "mese": "2013-07",
+        "righe": 429,
+        "segnali": 429,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.40326340326340326,
+        "capitale_delta": 0.0002767826438256904
+      },
+      {
+        "mese": "2013-08",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.4951219512195122,
+        "capitale_delta": 0.0018014478428023395
+      },
+      {
+        "mese": "2013-09",
+        "righe": 385,
+        "segnali": 385,
+        "filtrati": 5,
+        "successo": 0.8,
+        "accuratezza": 0.4597402597402597,
+        "capitale_delta": -8.88492117158135e-05
+      },
+      {
+        "mese": "2013-10",
+        "righe": 430,
+        "segnali": 430,
+        "filtrati": 25,
+        "successo": 0.72,
+        "accuratezza": 0.4813953488372093,
+        "capitale_delta": 0.0077252721498424215
+      },
+      {
+        "mese": "2013-11",
+        "righe": 391,
+        "segnali": 391,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.49872122762148335,
+        "capitale_delta": 0.0005950533907919109
+      },
+      {
+        "mese": "2013-12",
+        "righe": 385,
+        "segnali": 385,
+        "filtrati": 31,
+        "successo": 0.8387096774193549,
+        "accuratezza": 0.5428571428571428,
+        "capitale_delta": 0.011594090044314331
+      },
+      {
+        "mese": "2014-01",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 22,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.5812807881773399,
+        "capitale_delta": 0.0035438253930972774
+      },
+      {
+        "mese": "2014-02",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 55,
+        "successo": 0.8,
+        "accuratezza": 0.4702702702702703,
+        "capitale_delta": 0.019857746389602138
+      },
+      {
+        "mese": "2014-03",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 70,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.542713567839196,
+        "capitale_delta": 0.019382115225475838
+      },
+      {
+        "mese": "2014-04",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 12,
+        "successo": 0.5833333333333334,
+        "accuratezza": 0.4793814432989691,
+        "capitale_delta": 0.003421332394914378
+      },
+      {
+        "mese": "2014-05",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.4475,
+        "capitale_delta": 0.0007551149144684466
+      },
+      {
+        "mese": "2014-06",
+        "righe": 395,
+        "segnali": 395,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.4582278481012658,
+        "capitale_delta": -0.00017081161751597573
+      },
+      {
+        "mese": "2014-07",
+        "righe": 428,
+        "segnali": 428,
+        "filtrati": 13,
+        "successo": 0.8461538461538461,
+        "accuratezza": 0.5537383177570093,
+        "capitale_delta": 0.004100082910288405
+      },
+      {
+        "mese": "2014-08",
+        "righe": 395,
+        "segnali": 395,
+        "filtrati": 10,
+        "successo": 0.8,
+        "accuratezza": 0.4430379746835443,
+        "capitale_delta": 0.0030144016854445344
+      },
+      {
+        "mese": "2014-09",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 10,
+        "successo": 0.6,
+        "accuratezza": 0.5886699507389163,
+        "capitale_delta": 0.0009167574972077652
+      },
+      {
+        "mese": "2014-10",
+        "righe": 426,
+        "segnali": 426,
+        "filtrati": 39,
+        "successo": 0.6410256410256411,
+        "accuratezza": 0.5328638497652582,
+        "capitale_delta": 0.011824062224775167
+      },
+      {
+        "mese": "2014-11",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 5,
+        "successo": 0.6,
+        "accuratezza": 0.45135135135135135,
+        "capitale_delta": 0.002058655884425331
+      },
+      {
+        "mese": "2014-12",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 28,
+        "successo": 0.4642857142857143,
+        "accuratezza": 0.5247524752475248,
+        "capitale_delta": 0.003520757595418589
+      },
+      {
+        "mese": "2015-01",
+        "righe": 390,
+        "segnali": 390,
+        "filtrati": 31,
+        "successo": 0.5806451612903226,
+        "accuratezza": 0.4512820512820513,
+        "capitale_delta": 0.004105010883879601
+      },
+      {
+        "mese": "2015-02",
+        "righe": 368,
+        "segnali": 368,
+        "filtrati": 26,
+        "successo": 0.6923076923076923,
+        "accuratezza": 0.421195652173913,
+        "capitale_delta": 0.007074582997765866
+      },
+      {
+        "mese": "2015-03",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 13,
+        "successo": 0.7692307692307693,
+        "accuratezza": 0.5419664268585132,
+        "capitale_delta": 0.003952178605648671
+      },
+      {
+        "mese": "2015-04",
+        "righe": 390,
+        "segnali": 390,
+        "filtrati": 10,
+        "successo": 0.9,
+        "accuratezza": 0.4666666666666667,
+        "capitale_delta": 0.004122220427692058
+      },
+      {
+        "mese": "2015-05",
+        "righe": 378,
+        "segnali": 378,
+        "filtrati": 11,
+        "successo": 0.8181818181818182,
+        "accuratezza": 0.5238095238095238,
+        "capitale_delta": 0.0013995414736540646
+      },
+      {
+        "mese": "2015-06",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.5467625899280576,
+        "capitale_delta": 0.0038190277906471337
+      },
+      {
+        "mese": "2015-07",
+        "righe": 429,
+        "segnali": 429,
+        "filtrati": 10,
+        "successo": 0.6,
+        "accuratezza": 0.5104895104895105,
+        "capitale_delta": -7.207624290972436e-05
+      },
+      {
+        "mese": "2015-08",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 30,
+        "successo": 0.7333333333333333,
+        "accuratezza": 0.6457286432160804,
+        "capitale_delta": 0.028013269113296824
+      },
+      {
+        "mese": "2015-09",
+        "righe": 402,
+        "segnali": 402,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.4975124378109453,
+        "capitale_delta": 0.0031534050744121966
+      },
+      {
+        "mese": "2015-10",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.4174757281553398,
+        "capitale_delta": 0.0007074490785645704
+      },
+      {
+        "mese": "2015-11",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 5,
+        "successo": 0.4,
+        "accuratezza": 0.5309278350515464,
+        "capitale_delta": 0.0006369686122471574
+      },
+      {
+        "mese": "2015-12",
+        "righe": 411,
+        "segnali": 411,
+        "filtrati": 9,
+        "successo": 0.5555555555555556,
+        "accuratezza": 0.6058394160583942,
+        "capitale_delta": 0.0012159968460416781
+      },
+      {
+        "mese": "2016-01",
+        "righe": 372,
+        "segnali": 372,
+        "filtrati": 17,
+        "successo": 0.6470588235294118,
+        "accuratezza": 0.553763440860215,
+        "capitale_delta": 0.008588028040121598
+      },
+      {
+        "mese": "2016-02",
+        "righe": 386,
+        "segnali": 386,
+        "filtrati": 38,
+        "successo": 0.9210526315789473,
+        "accuratezza": 0.6062176165803109,
+        "capitale_delta": 0.03679210511733877
+      },
+      {
+        "mese": "2016-03",
+        "righe": 408,
+        "segnali": 408,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.47794117647058826,
+        "capitale_delta": 0.0008727216609003552
+      },
+      {
+        "mese": "2016-04",
+        "righe": 392,
+        "segnali": 392,
+        "filtrati": 11,
+        "successo": 0.8181818181818182,
+        "accuratezza": 0.45408163265306123,
+        "capitale_delta": 0.0030408040083123034
+      },
+      {
+        "mese": "2016-05",
+        "righe": 405,
+        "segnali": 405,
+        "filtrati": 11,
+        "successo": 0.5454545454545454,
+        "accuratezza": 0.5135802469135803,
+        "capitale_delta": 0.00014477772557275337
+      },
+      {
+        "mese": "2016-06",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 33,
+        "successo": 0.7575757575757576,
+        "accuratezza": 0.4602409638554217,
+        "capitale_delta": 0.013376670852486505
+      },
+      {
+        "mese": "2016-07",
+        "righe": 390,
+        "segnali": 390,
+        "filtrati": 9,
+        "successo": 0.7777777777777778,
+        "accuratezza": 0.4564102564102564,
+        "capitale_delta": 0.0024052632757369796
+      },
+      {
+        "mese": "2016-08",
+        "righe": 432,
+        "segnali": 432,
+        "filtrati": 17,
+        "successo": 0.5882352941176471,
+        "accuratezza": 0.4861111111111111,
+        "capitale_delta": 0.00012097138770394977
+      },
+      {
+        "mese": "2016-09",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 23,
+        "successo": 0.6956521739130435,
+        "accuratezza": 0.5024752475247525,
+        "capitale_delta": 0.0065844214040888804
+      },
+      {
+        "mese": "2016-10",
+        "righe": 392,
+        "segnali": 392,
+        "filtrati": 16,
+        "successo": 0.625,
+        "accuratezza": 0.5688775510204082,
+        "capitale_delta": 0.007780998501169423
+      },
+      {
+        "mese": "2016-11",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 21,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.46943765281173594,
+        "capitale_delta": 0.006800457404163129
+      },
+      {
+        "mese": "2016-12",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 37,
+        "successo": 0.918918918918919,
+        "accuratezza": 0.5,
+        "capitale_delta": 0.015910452725934165
+      },
+      {
+        "mese": "2017-01",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 14,
+        "successo": 0.7857142857142857,
+        "accuratezza": 0.5,
+        "capitale_delta": 0.006651874071664565
+      },
+      {
+        "mese": "2017-02",
+        "righe": 368,
+        "segnali": 368,
+        "filtrati": 21,
+        "successo": 0.6190476190476191,
+        "accuratezza": 0.42934782608695654,
+        "capitale_delta": 0.0032700968186856194
+      },
+      {
+        "mese": "2017-03",
+        "righe": 429,
+        "segnali": 429,
+        "filtrati": 15,
+        "successo": 0.5333333333333333,
+        "accuratezza": 0.47785547785547783,
+        "capitale_delta": 0.0017517266770974427
+      },
+      {
+        "mese": "2017-04",
+        "righe": 345,
+        "segnali": 345,
+        "filtrati": 22,
+        "successo": 0.8181818181818182,
+        "accuratezza": 0.5101449275362319,
+        "capitale_delta": 0.0036590227531401176
+      },
+      {
+        "mese": "2017-05",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 35,
+        "successo": 0.6285714285714286,
+        "accuratezza": 0.47044334975369456,
+        "capitale_delta": 0.003680016571963707
+      },
+      {
+        "mese": "2017-06",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 50,
+        "successo": 0.62,
+        "accuratezza": 0.5693069306930693,
+        "capitale_delta": 0.0037146631287494625
+      },
+      {
+        "mese": "2017-07",
+        "righe": 383,
+        "segnali": 383,
+        "filtrati": 20,
+        "successo": 0.85,
+        "accuratezza": 0.45691906005221933,
+        "capitale_delta": 0.003878317098573225
+      },
+      {
+        "mese": "2017-08",
+        "righe": 424,
+        "segnali": 424,
+        "filtrati": 40,
+        "successo": 0.775,
+        "accuratezza": 0.5377358490566038,
+        "capitale_delta": 0.0034037045570480817
+      },
+      {
+        "mese": "2017-09",
+        "righe": 381,
+        "segnali": 381,
+        "filtrati": 12,
+        "successo": 0.5833333333333334,
+        "accuratezza": 0.4330708661417323,
+        "capitale_delta": -0.00021258246222521926
+      },
+      {
+        "mese": "2017-10",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 97,
+        "successo": 0.7525773195876289,
+        "accuratezza": 0.5012594458438288,
+        "capitale_delta": 0.012414200734415681
+      },
+      {
+        "mese": "2017-11",
+        "righe": 401,
+        "segnali": 401,
+        "filtrati": 31,
+        "successo": 0.5483870967741935,
+        "accuratezza": 0.5486284289276808,
+        "capitale_delta": 0.002694216436670782
+      },
+      {
+        "mese": "2017-12",
+        "righe": 363,
+        "segnali": 363,
+        "filtrati": 61,
+        "successo": 0.6229508196721312,
+        "accuratezza": 0.5399449035812672,
+        "capitale_delta": 0.006256576784873458
+      },
+      {
+        "mese": "2018-01",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 75,
+        "successo": 0.6933333333333334,
+        "accuratezza": 0.4825,
+        "capitale_delta": 0.009341123728439982
+      },
+      {
+        "mese": "2018-02",
+        "righe": 358,
+        "segnali": 358,
+        "filtrati": 49,
+        "successo": 0.5918367346938775,
+        "accuratezza": 0.5865921787709497,
+        "capitale_delta": 0.0020202968009419564
+      },
+      {
+        "mese": "2018-03",
+        "righe": 387,
+        "segnali": 387,
+        "filtrati": 13,
+        "successo": 0.5384615384615384,
+        "accuratezza": 0.4909560723514212,
+        "capitale_delta": 0.002164171572922813
+      },
+      {
+        "mese": "2018-04",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.39210526315789473,
+        "capitale_delta": 0.0003348225954291628
+      },
+      {
+        "mese": "2018-05",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.5012224938875306,
+        "capitale_delta": 0.0019535401253871765
+      },
+      {
+        "mese": "2018-06",
+        "righe": 384,
+        "segnali": 384,
+        "filtrati": 8,
+        "successo": 1.0,
+        "accuratezza": 0.5546875,
+        "capitale_delta": 0.004785420986805233
+      },
+      {
+        "mese": "2018-07",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.44,
+        "capitale_delta": 0.0005905339894296535
+      },
+      {
+        "mese": "2018-08",
+        "righe": 421,
+        "segnali": 421,
+        "filtrati": 5,
+        "successo": 0.6,
+        "accuratezza": 0.48931116389548696,
+        "capitale_delta": 0.0025249192494261052
+      },
+      {
+        "mese": "2018-09",
+        "righe": 356,
+        "segnali": 356,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.43820224719101125,
+        "capitale_delta": 0.0012152576651074387
+      },
+      {
+        "mese": "2018-10",
+        "righe": 421,
+        "segnali": 421,
+        "filtrati": 26,
+        "successo": 0.5769230769230769,
+        "accuratezza": 0.6294536817102138,
+        "capitale_delta": 0.0021607829294423286
+      },
+      {
+        "mese": "2018-11",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5175879396984925,
+        "capitale_delta": 0.00024385504510804346
+      },
+      {
+        "mese": "2018-12",
+        "righe": 353,
+        "segnali": 353,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.5750708215297451,
+        "capitale_delta": 0.012974805545438839
+      },
+      {
+        "mese": "2019-01",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4175,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2019-02",
+        "righe": 356,
+        "segnali": 356,
+        "filtrati": 9,
+        "successo": 0.7777777777777778,
+        "accuratezza": 0.42696629213483145,
+        "capitale_delta": 0.001395889895410507
+      },
+      {
+        "mese": "2019-03",
+        "righe": 385,
+        "segnali": 385,
+        "filtrati": 21,
+        "successo": 1.0,
+        "accuratezza": 0.4935064935064935,
+        "capitale_delta": 0.006221396272340307
+      },
+      {
+        "mese": "2019-04",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 9,
+        "successo": 1.0,
+        "accuratezza": 0.41578947368421054,
+        "capitale_delta": 0.0021257011978541573
+      },
+      {
+        "mese": "2019-05",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 48,
+        "successo": 0.7083333333333334,
+        "accuratezza": 0.6059113300492611,
+        "capitale_delta": 0.003843205351108603
+      },
+      {
+        "mese": "2019-06",
+        "righe": 367,
+        "segnali": 367,
+        "filtrati": 23,
+        "successo": 0.8695652173913043,
+        "accuratezza": 0.4604904632152589,
+        "capitale_delta": 0.0062308318237755955
+      },
+      {
+        "mese": "2019-07",
+        "righe": 420,
+        "segnali": 420,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.5023809523809524,
+        "capitale_delta": 0.0007396046551877422
+      },
+      {
+        "mese": "2019-08",
+        "righe": 403,
+        "segnali": 403,
+        "filtrati": 88,
+        "successo": 0.6477272727272727,
+        "accuratezza": 0.5508684863523573,
+        "capitale_delta": 0.005818462034909322
+      },
+      {
+        "mese": "2019-09",
+        "righe": 378,
+        "segnali": 378,
+        "filtrati": 17,
+        "successo": 0.8235294117647058,
+        "accuratezza": 0.4708994708994709,
+        "capitale_delta": 0.0024607004474719307
+      },
+      {
+        "mese": "2019-10",
+        "righe": 419,
+        "segnali": 419,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.39618138424821003,
+        "capitale_delta": 0.000863252620160404
+      },
+      {
+        "mese": "2019-11",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.48947368421052634,
+        "capitale_delta": -4.344393860944429e-05
+      },
+      {
+        "mese": "2019-12",
+        "righe": 376,
+        "segnali": 376,
+        "filtrati": 16,
+        "successo": 0.8125,
+        "accuratezza": 0.43351063829787234,
+        "capitale_delta": 0.0040818838523883905
+      },
+      {
+        "mese": "2020-01",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 37,
+        "successo": 0.6756756756756757,
+        "accuratezza": 0.5475,
+        "capitale_delta": 0.0058794661304018
+      },
+      {
+        "mese": "2020-02",
+        "righe": 354,
+        "segnali": 354,
+        "filtrati": 32,
+        "successo": 0.46875,
+        "accuratezza": 0.519774011299435,
+        "capitale_delta": -0.0042456173316447465
+      },
+      {
+        "mese": "2020-03",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 105,
+        "successo": 0.6952380952380952,
+        "accuratezza": 0.6609756097560976,
+        "capitale_delta": 0.0732993384373144
+      },
+      {
+        "mese": "2020-04",
+        "righe": 368,
+        "segnali": 368,
+        "filtrati": 39,
+        "successo": 0.7692307692307693,
+        "accuratezza": 0.49184782608695654,
+        "capitale_delta": 0.032465560563641915
+      },
+      {
+        "mese": "2020-05",
+        "righe": 373,
+        "segnali": 373,
+        "filtrati": 167,
+        "successo": 0.7065868263473054,
+        "accuratezza": 0.5817694369973191,
+        "capitale_delta": 0.05924781868904483
+      },
+      {
+        "mese": "2020-06",
+        "righe": 395,
+        "segnali": 395,
+        "filtrati": 155,
+        "successo": 0.7225806451612903,
+        "accuratezza": 0.6050632911392405,
+        "capitale_delta": 0.03871222900003035
+      },
+      {
+        "mese": "2020-07",
+        "righe": 422,
+        "segnali": 422,
+        "filtrati": 74,
+        "successo": 0.7432432432432432,
+        "accuratezza": 0.5545023696682464,
+        "capitale_delta": 0.026841510464004514
+      },
+      {
+        "mese": "2020-08",
+        "righe": 376,
+        "segnali": 376,
+        "filtrati": 33,
+        "successo": 0.7878787878787878,
+        "accuratezza": 0.48936170212765956,
+        "capitale_delta": 0.009562097312190154
+      },
+      {
+        "mese": "2020-09",
+        "righe": 390,
+        "segnali": 390,
+        "filtrati": 56,
+        "successo": 0.6607142857142857,
+        "accuratezza": 0.5641025641025641,
+        "capitale_delta": 0.006554564905499216
+      },
+      {
+        "mese": "2020-10",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 40,
+        "successo": 0.75,
+        "accuratezza": 0.5297029702970297,
+        "capitale_delta": 0.012431406318917704
+      },
+      {
+        "mese": "2020-11",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 15,
+        "successo": 0.9333333333333333,
+        "accuratezza": 0.372972972972973,
+        "capitale_delta": 0.007097835940178765
+      },
+      {
+        "mese": "2020-12",
+        "righe": 412,
+        "segnali": 412,
+        "filtrati": 39,
+        "successo": 0.8205128205128205,
+        "accuratezza": 0.4587378640776699,
+        "capitale_delta": 0.013369264667320024
+      },
+      {
+        "mese": "2021-01",
+        "righe": 373,
+        "segnali": 373,
+        "filtrati": 53,
+        "successo": 0.7735849056603774,
+        "accuratezza": 0.546916890080429,
+        "capitale_delta": 0.01997056373164252
+      },
+      {
+        "mese": "2021-02",
+        "righe": 369,
+        "segnali": 369,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.46070460704607047,
+        "capitale_delta": 0.006378019346029662
+      },
+      {
+        "mese": "2021-03",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 45,
+        "successo": 0.7777777777777778,
+        "accuratezza": 0.5161290322580645,
+        "capitale_delta": 0.02302761143743215
+      },
+      {
+        "mese": "2021-04",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 93,
+        "successo": 0.7204301075268817,
+        "accuratezza": 0.5372750642673522,
+        "capitale_delta": 0.016622475258741387
+      },
+      {
+        "mese": "2021-05",
+        "righe": 386,
+        "segnali": 386,
+        "filtrati": 100,
+        "successo": 0.65,
+        "accuratezza": 0.4948186528497409,
+        "capitale_delta": 0.014265078812568888
+      },
+      {
+        "mese": "2021-06",
+        "righe": 416,
+        "segnali": 416,
+        "filtrati": 74,
+        "successo": 0.7837837837837838,
+        "accuratezza": 0.5480769230769231,
+        "capitale_delta": 0.019821945511767858
+      },
+      {
+        "mese": "2021-07",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 33,
+        "successo": 0.8787878787878788,
+        "accuratezza": 0.5183374083129584,
+        "capitale_delta": 0.01878637638642977
+      },
+      {
+        "mese": "2021-08",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 13,
+        "successo": 0.8461538461538461,
+        "accuratezza": 0.43614457831325304,
+        "capitale_delta": 0.004681810478872395
+      },
+      {
+        "mese": "2021-09",
+        "righe": 406,
+        "segnali": 406,
+        "filtrati": 15,
+        "successo": 0.9333333333333333,
+        "accuratezza": 0.5566502463054187,
+        "capitale_delta": 0.00432975774269595
+      },
+      {
+        "mese": "2021-10",
+        "righe": 394,
+        "segnali": 394,
+        "filtrati": 8,
+        "successo": 0.75,
+        "accuratezza": 0.4263959390862944,
+        "capitale_delta": 0.0023703087533779588
+      },
+      {
+        "mese": "2021-11",
+        "righe": 408,
+        "segnali": 408,
+        "filtrati": 29,
+        "successo": 0.8275862068965517,
+        "accuratezza": 0.553921568627451,
+        "capitale_delta": 0.015110610934778945
+      },
+      {
+        "mese": "2021-12",
+        "righe": 418,
+        "segnali": 418,
+        "filtrati": 12,
+        "successo": 0.9166666666666666,
+        "accuratezza": 0.47368421052631576,
+        "capitale_delta": 0.004789999634916109
+      },
+      {
+        "mese": "2022-01",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 17,
+        "successo": 0.7647058823529411,
+        "accuratezza": 0.5103092783505154,
+        "capitale_delta": 0.0023395560166308282
+      },
+      {
+        "mese": "2022-02",
+        "righe": 368,
+        "segnali": 368,
+        "filtrati": 6,
+        "successo": 1.0,
+        "accuratezza": 0.5489130434782609,
+        "capitale_delta": 0.010050944022318653
+      },
+      {
+        "mese": "2022-03",
+        "righe": 432,
+        "segnali": 432,
+        "filtrati": 16,
+        "successo": 0.5,
+        "accuratezza": 0.4722222222222222,
+        "capitale_delta": 0.015757333552678165
+      },
+      {
+        "mese": "2022-04",
+        "righe": 361,
+        "segnali": 361,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5263157894736842,
+        "capitale_delta": 0.0002311463948911907
+      },
+      {
+        "mese": "2022-05",
+        "righe": 396,
+        "segnali": 396,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.49242424242424243,
+        "capitale_delta": 0.0020122509232776142
+      },
+      {
+        "mese": "2022-06",
+        "righe": 399,
+        "segnali": 399,
+        "filtrati": 7,
+        "successo": 0.42857142857142855,
+        "accuratezza": 0.5839598997493735,
+        "capitale_delta": 0.001342096300150919
+      },
+      {
+        "mese": "2022-07",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 4,
+        "successo": 1.0,
+        "accuratezza": 0.4263157894736842,
+        "capitale_delta": 0.002852483125191929
+      },
+      {
+        "mese": "2022-08",
+        "righe": 423,
+        "segnali": 423,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.524822695035461,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2022-09",
+        "righe": 395,
+        "segnali": 395,
+        "filtrati": 6,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5670886075949367,
+        "capitale_delta": 0.0011885062427547943
+      },
+      {
+        "mese": "2022-10",
+        "righe": 385,
+        "segnali": 385,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.4779220779220779,
+        "capitale_delta": -6.973616341632294e-05
+      },
+      {
+        "mese": "2022-11",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4175,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2022-12",
+        "righe": 373,
+        "segnali": 373,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.5844504021447721,
+        "capitale_delta": 0.0
+      }
+    ],
+    "totale": {
+      "mese": "Totale",
+      "righe": 138088,
+      "segnali": 138088,
+      "filtrati": 8032,
+      "successo": 0.7196215139442231,
+      "accuratezza": 0.5059889345924338,
+      "capitale_delta": 9.789800423598951
+    }
+  },
+  "test": {
+    "mesi": [
+      {
+        "mese": "2023-01",
+        "righe": 387,
+        "segnali": 387,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.3488372093023256,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2023-02",
+        "righe": 366,
+        "segnali": 366,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.5273224043715847,
+        "capitale_delta": -0.00015430630791957167
+      },
+      {
+        "mese": "2023-03",
+        "righe": 423,
+        "segnali": 423,
+        "filtrati": 14,
+        "successo": 1.0,
+        "accuratezza": 0.44208037825059104,
+        "capitale_delta": 0.011745487820170597
+      },
+      {
+        "mese": "2023-04",
+        "righe": 343,
+        "segnali": 343,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4227405247813411,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2023-05",
+        "righe": 409,
+        "segnali": 409,
+        "filtrati": 3,
+        "successo": 0.3333333333333333,
+        "accuratezza": 0.5232273838630807,
+        "capitale_delta": -0.0006048173050160477
+      },
+      {
+        "mese": "2023-06",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.4375,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2023-07",
+        "righe": 382,
+        "segnali": 382,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.43717277486910994,
+        "capitale_delta": 0.0003021843308774752
+      },
+      {
+        "mese": "2023-08",
+        "righe": 425,
+        "segnali": 425,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.5247058823529411,
+        "capitale_delta": 0.0006131806103646387
+      },
+      {
+        "mese": "2023-09",
+        "righe": 378,
+        "segnali": 378,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.58994708994709,
+        "capitale_delta": 9.801669975306737e-05
+      },
+      {
+        "mese": "2023-10",
+        "righe": 402,
+        "segnali": 402,
+        "filtrati": 9,
+        "successo": 0.5555555555555556,
+        "accuratezza": 0.5049751243781094,
+        "capitale_delta": 0.002032994989562331
+      },
+      {
+        "mese": "2023-11",
+        "righe": 400,
+        "segnali": 400,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.38,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2023-12",
+        "righe": 364,
+        "segnali": 364,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.43956043956043955,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2024-01",
+        "righe": 401,
+        "segnali": 401,
+        "filtrati": 9,
+        "successo": 0.8888888888888888,
+        "accuratezza": 0.513715710723192,
+        "capitale_delta": 0.0020761561790232363
+      },
+      {
+        "mese": "2024-02",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.4026315789473684,
+        "capitale_delta": -0.0008901056556869236
+      },
+      {
+        "mese": "2024-03",
+        "righe": 370,
+        "segnali": 370,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.44594594594594594,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2024-04",
+        "righe": 396,
+        "segnali": 396,
+        "filtrati": 20,
+        "successo": 0.5,
+        "accuratezza": 0.49747474747474746,
+        "capitale_delta": 0.0001700797183477043
+      },
+      {
+        "mese": "2024-05",
+        "righe": 410,
+        "segnali": 410,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.424390243902439,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2024-06",
+        "righe": 361,
+        "segnali": 361,
+        "filtrati": 6,
+        "successo": 0.8333333333333334,
+        "accuratezza": 0.4986149584487535,
+        "capitale_delta": 0.0019995375265613458
+      },
+      {
+        "mese": "2024-07",
+        "righe": 419,
+        "segnali": 419,
+        "filtrati": 18,
+        "successo": 0.3888888888888889,
+        "accuratezza": 0.5011933174224343,
+        "capitale_delta": -0.0033559615839269252
+      },
+      {
+        "mese": "2024-08",
+        "righe": 404,
+        "segnali": 404,
+        "filtrati": 20,
+        "successo": 0.85,
+        "accuratezza": 0.4158415841584158,
+        "capitale_delta": 0.015271507541546603
+      },
+      {
+        "mese": "2024-09",
+        "righe": 379,
+        "segnali": 379,
+        "filtrati": 12,
+        "successo": 0.5,
+        "accuratezza": 0.44854881266490765,
+        "capitale_delta": -0.0005278264270146549
+      },
+      {
+        "mese": "2024-10",
+        "righe": 422,
+        "segnali": 422,
+        "filtrati": 25,
+        "successo": 0.4,
+        "accuratezza": 0.490521327014218,
+        "capitale_delta": -0.009048825116458215
+      },
+      {
+        "mese": "2024-11",
+        "righe": 379,
+        "segnali": 379,
+        "filtrati": 16,
+        "successo": 0.5625,
+        "accuratezza": 0.48021108179419525,
+        "capitale_delta": 0.002797038731118029
+      },
+      {
+        "mese": "2024-12",
+        "righe": 375,
+        "segnali": 375,
+        "filtrati": 23,
+        "successo": 0.2608695652173913,
+        "accuratezza": 0.496,
+        "capitale_delta": -0.003611288471558116
+      },
+      {
+        "mese": "2025-01",
+        "righe": 388,
+        "segnali": 388,
+        "filtrati": 7,
+        "successo": 0.5714285714285714,
+        "accuratezza": 0.4175257731958763,
+        "capitale_delta": 0.005377743315103656
+      },
+      {
+        "mese": "2025-02",
+        "righe": 363,
+        "segnali": 363,
+        "filtrati": 2,
+        "successo": 1.0,
+        "accuratezza": 0.44352617079889806,
+        "capitale_delta": 0.0016196898778240154
+      },
+      {
+        "mese": "2025-03",
+        "righe": 387,
+        "segnali": 387,
+        "filtrati": 22,
+        "successo": 0.7272727272727273,
+        "accuratezza": 0.5116279069767442,
+        "capitale_delta": 0.00550594812038252
+      },
+      {
+        "mese": "2025-04",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 50,
+        "successo": 0.52,
+        "accuratezza": 0.4263157894736842,
+        "capitale_delta": 0.006554274088373724
+      },
+      {
+        "mese": "2025-05",
+        "righe": 389,
+        "segnali": 389,
+        "filtrati": 5,
+        "successo": 0.6,
+        "accuratezza": 0.44473007712082263,
+        "capitale_delta": -0.0004704864486970717
+      },
+      {
+        "mese": "2025-06",
+        "righe": 380,
+        "segnali": 380,
+        "filtrati": 10,
+        "successo": 0.6,
+        "accuratezza": 0.47368421052631576,
+        "capitale_delta": 0.0004953199870203484
+      },
+      {
+        "mese": "2025-07",
+        "righe": 421,
+        "segnali": 421,
+        "filtrati": 1,
+        "successo": 1.0,
+        "accuratezza": 0.49406175771971494,
+        "capitale_delta": 0.0009100723389596777
+      },
+      {
+        "mese": "2025-08",
+        "righe": 384,
+        "segnali": 384,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.421875,
+        "capitale_delta": 0.0010917738068469962
+      },
+      {
+        "mese": "2025-09",
+        "righe": 403,
+        "segnali": 403,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.3920595533498759,
+        "capitale_delta": 0.0005146348901083897
+      },
+      {
+        "mese": "2025-10",
+        "righe": 417,
+        "segnali": 417,
+        "filtrati": 4,
+        "successo": 0.75,
+        "accuratezza": 0.4580335731414868,
+        "capitale_delta": 0.001745628992230186
+      },
+      {
+        "mese": "2025-11",
+        "righe": 365,
+        "segnali": 365,
+        "filtrati": 16,
+        "successo": 0.6875,
+        "accuratezza": 0.4986301369863014,
+        "capitale_delta": 0.004008465714605558
+      },
+      {
+        "mese": "2025-12",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 3,
+        "successo": 0.6666666666666666,
+        "accuratezza": 0.45591939546599497,
+        "capitale_delta": 0.0011150428457369355
+      },
+      {
+        "mese": "2026-01",
+        "righe": 393,
+        "segnali": 393,
+        "filtrati": 8,
+        "successo": 0.625,
+        "accuratezza": 0.42748091603053434,
+        "capitale_delta": 0.002453911786684637
+      },
+      {
+        "mese": "2026-02",
+        "righe": 373,
+        "segnali": 373,
+        "filtrati": 3,
+        "successo": 1.0,
+        "accuratezza": 0.450402144772118,
+        "capitale_delta": 0.00342340607988878
+      },
+      {
+        "mese": "2026-03",
+        "righe": 418,
+        "segnali": 418,
+        "filtrati": 35,
+        "successo": 0.4857142857142857,
+        "accuratezza": 0.5311004784688995,
+        "capitale_delta": 0.006250278641395823
+      },
+      {
+        "mese": "2026-04",
+        "righe": 397,
+        "segnali": 397,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.5037783375314862,
+        "capitale_delta": -1.5479105748728017e-05
+      },
+      {
+        "mese": "2026-05",
+        "righe": 381,
+        "segnali": 381,
+        "filtrati": 0,
+        "successo": null,
+        "accuratezza": 0.44881889763779526,
+        "capitale_delta": 0.0
+      },
+      {
+        "mese": "2026-06",
+        "righe": 413,
+        "segnali": 413,
+        "filtrati": 13,
+        "successo": 0.6923076923076923,
+        "accuratezza": 0.5060532687651331,
+        "capitale_delta": 0.0032223458183173737
+      },
+      {
+        "mese": "2026-07",
+        "righe": 434,
+        "segnali": 434,
+        "filtrati": 14,
+        "successo": 0.7142857142857143,
+        "accuratezza": 0.45161290322580644,
+        "capitale_delta": 0.014426125956346736
+      },
+      {
+        "mese": "2026-08",
+        "righe": 403,
+        "segnali": 403,
+        "filtrati": 5,
+        "successo": 0.8,
+        "accuratezza": 0.5037220843672456,
+        "capitale_delta": 0.000906146206060221
+      },
+      {
+        "mese": "2026-09",
+        "righe": 411,
+        "segnali": 411,
+        "filtrati": 9,
+        "successo": 1.0,
+        "accuratezza": 0.5523114355231143,
+        "capitale_delta": 0.002453099644086354
+      },
+      {
+        "mese": "2026-10",
+        "righe": 415,
+        "segnali": 415,
+        "filtrati": 10,
+        "successo": 0.7,
+        "accuratezza": 0.4843373493975904,
+        "capitale_delta": -0.00023314979072364128
+      },
+      {
+        "mese": "2026-11",
+        "righe": 398,
+        "segnali": 398,
+        "filtrati": 23,
+        "successo": 0.5217391304347826,
+        "accuratezza": 0.5150753768844221,
+        "capitale_delta": 0.010601537378144732
+      },
+      {
+        "mese": "2026-12",
+        "righe": 211,
+        "segnali": 211,
+        "filtrati": 1,
+        "successo": 0.0,
+        "accuratezza": 0.5829383886255924,
+        "capitale_delta": -1.4100507046310717e-05
+      }
+    ],
+    "totale": {
+      "mese": "Totale",
+      "righe": 18696,
+      "segnali": 18696,
+      "filtrati": 433,
+      "successo": 0.5958429561200924,
+      "accuratezza": 0.4699400941377835,
+      "capitale_delta": 0.09455446753493213
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 **Progetto:** CryptoTraderJules (`C:\\Users\\matti\\projects\\cryptotraderjules`)
 **Data:** 17 dicembre 2026
-**Aggiornato:** 19 dicembre 2026 — aggiunta la sezione 22 (strategia **giornaliera** su 19 indici e commodity, macro FRED point-in-time; validation AUC 0,515, +42,4 bps per segnale su 433 segnali), e prima la sezione 21 (separazione delle leve: passo 72 ore con i parametri della sezione 19 — validazione AUC 0,447, filtro peggiora), la sezione 20 (regolarizzazione forte e passo 72 ore) e la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
+**Aggiornato:** 19 dicembre 2026 — aggiunta la sezione 23 (tabella di riepilogo del test giornaliero a 20 slot: train +979%, test +9,5%; e il difetto righe = segnali, con i conteggi degli incroci EMA 8/21: 390 in test), e prima la sezione 22 (strategia **giornaliera** su 19 indici e commodity, macro FRED point-in-time; validation AUC 0,515, +42,4 bps per segnale su 433 segnali), e prima la sezione 21 (separazione delle leve: passo 72 ore con i parametri della sezione 19 — validazione AUC 0,447, filtro peggiora), la sezione 20 (regolarizzazione forte e passo 72 ore) e la sezione 18 (filtro Random Forest sul bias di escursione, 36 colonne senza regime: addestramento, validazione, portafoglio e sweep della soglia), e prima la sezione 17 (filtro Random Forest a modello unico sulla crescita della volatilita'), e prima la sezione 16 (filtro Random Forest "tabella proposta", quattro modelli per regime, feature multi-orizzonte lette dal DB), la sezione 15 (candele 1m del motore scritte anche su MySQL in parallelo a Redis), la sezione 14 (repository dal DB) e prima la sezione 12 (filtro Random Forest a modello unico, 28 caratteristiche su 4 mesi insieme) e, prima, la sezione 11 (filtro per regime, con il conto dei trade bloccati) e la sezione 10 (Punto 1: turnover, portafoglio, verifica fuori campione)
 **Autore:** Mattia (con assistente Hermes)
 **Script:** `scripts/eval_story.py` (parallelo a `scripts/strategy_eval.py`, che resta invariato)
 **Dati grezzi:** `reports/eval_story_results.json`
@@ -1625,5 +1625,53 @@ PY=/c/Users/matti/AppData/Local/Programs/Python/Python311/python.exe
 env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/valuta_giornaliero.py --train-fino 2022-12-31 --validation-da 2023-01-01
 env -u PYTHONPATH -u VIRTUAL_ENV $PY -m pytest tests/test_giornaliero.py -q
 #   -> reports/giornaliero_rf.json, data/market/giornaliero/dataset.parquet
+```
+
+## 23. Tabella di riepilogo del test giornaliero (20 slot) — e un difetto di disegno
+
+### 23.1 La forma nuova
+
+Il 19/12 Mattia ha fissato la forma della tabella di riepilogo dei test: una tabella per
+set (Train, Test), righe = mesi, colonne **Righe · Segnali · Filtrati dal modello · % successo
+· Accuratezza · Capitale Δ%**, riga Totale in fondo. La vecchia «tabella canonica» a quattro
+colonne e' stata cancellata da `references/filtro-random-forest.md` (skill
+cryptotraderjules-progetto) e sostituita dalla regola nuova. Script:
+`scripts/tabella_riepilogo_giornaliero.py`, uscita `reports/tabella_riepilogo_giornaliero.json`
+(48 mesi di test + 396 di train).
+
+### 23.2 I numeri (soglia 0,55 · costo 4 bps · 20 acquisti paralleli)
+
+| Set | Righe | Segnali | Filtrati | % successo | Accuratezza | Capitale Δ% |
+|---|---:|---:|---:|---:|---:|---:|
+| Train 1990-2022 (396 mesi) | 138.088 | 138.088 | 8.032 | 72,0% | 50,6% | +979% |
+| Test 2023-2026 (48 mesi) | 18.696 | 18.696 | 433 | 59,6% | 47,0% | **+9,5%** |
+
+Test da 100 € a 109,46 € in ~4 anni. 11 mesi su 48 in perdita; peggiore 2024-10 (−0,9%),
+migliore 2024-08 (+1,5%); 8 mesi su 48 senza alcun segnale filtrato. Ogni slot = capitale/20,
+una posizione dura un giorno, quindi il limite 20 non morde mai (al massimo 19 strumenti
+nella stessa data).
+
+### 23.3 Il difetto: righe = segnali
+
+Nella giornaliera **non c'e' una regola d'ingresso**: il modello decide su ogni barra e il
+trade parte a p >= 0,55. Per questo «segnali» coincide con «righe» (colonna inutile). Nel bot
+a minuti il segnale nasce dalla strategia (`EMACrossoverStrategy`, `strategy.py` 117-157:
+BUY quando EMA 8 incrocia al rialzo EMA 21, separazione >= 3 bps) e il Random Forest e' solo
+filtro. Con quella stessa regola sulle candele giornaliere:
+
+| Set | Righe | Incroci BUY (EMA 8/21) | Quota |
+|---|---:|---:|---:|
+| Train | 138.107 | 2.674 | 1,9% |
+| Test | 18.696 | 390 | 2,1% |
+
+390 segnali in 4 anni = 8 al mese: il filtro va riaddestrato sui soli incroci (non su tutte
+le righe) e la soglia ricalibrata. Scelte aperte, in attesa di Mattia: (1) incrocio EMA 8/21
+come nel bot, (2) media diversa (es. SMA 50/200), (3) modello «puro» senza incrocio.
+
+### 23.4 Riproducibilita'
+
+```bash
+env -u PYTHONPATH -u VIRTUAL_ENV $PY scripts/tabella_riepilogo_giornaliero.py --usa-cache
+#   -> reports/tabella_riepilogo_giornaliero.json
 ```
 
