@@ -1,6 +1,12 @@
 # Trasparenza, Stato Attuale e Limiti Noti
 
-## 1. Analisi di Redditività di `EMACrossoverStrategy`
+## 1. Analisi di Redditività dell'incrocio EMA (`EMACrossoverStrategy`)
+
+> **Stato attuale (dicembre 2026)**: la classe `EMACrossoverStrategy` non viene piu' istanziata
+> dal motore dal vivo. Le sue medie (8/21 per la corsia A, 5/13 per la B) sono solo il **filtro
+> di direzione** delle corsie `MomentumBurstStrategy`, che con `Breakout1m` e' l'ingresso vero
+> (`docs/02-logica-di-trading.md` §2). L'analisi che segue resta la misura storica
+> dell'incrocio usato come strategia a se'.
 
 L'analisi quantitativa condotta su un campione esteso di **30,000 candele REALI 1m di mercato (~21 giorni continuativi)** ha dimostrato in modo statisticamente inconfutabile l'assenza di redditività costante per la strategia `EMACrossoverStrategy` nella configurazione attuale:
 
@@ -24,7 +30,7 @@ L'analisi quantitativa condotta su un campione esteso di **30,000 candele REALI 
 Il gate `NotImplementedError` in `order_executor/live_engine.py` e `order_executor/cryptocom_rest.py` **RESTA BLOCCATO**.
 
 ### Cosa Manca per l'Eventuale Sblocco:
-1. **Decisione sulla Strategia**: Modifica ed introduzione di un filtro di regime di trend per evitare i periodi di chop o scelta di una strategia alternativa con edge dimostrato.
+1. **Decisione sulla Strategia**: Modifica ed introduzione di un filtro di regime di trend per evitare i periodi di chop o scelta di una strategia alternativa con edge dimostrato. Oggi esistono il filtro di direzione EMA (>= 3 bps) e i filtri di mercato (spread, ATR%, volume, chop) davanti a `MomentumBurstStrategy`, ma l'edge resta da dimostrare.
 2. **WebSocket Privato (Livello 1)**: Implementazione del feed WebSocket privato per la ricezione istantanea dei fill dagli user data stream di Crypto.com, affiancando il loop di riconciliazione REST a 15s (Livello 2).
 3. **Approvazione Esplicita dell'Utente**: Convalida finale manuale prima di qualsiasi chiamata reale in Testnet o produzione.
 
@@ -43,6 +49,11 @@ Il gate `NotImplementedError` in `order_executor/live_engine.py` e `order_execut
 ## 4. Strategie Mantenute vs Rimosse nella Fase A
 
 ### 🟢 Strategie MANTENUTE (non rimosse dal codice):
+* **`MomentumBurstStrategy`**: **ATTIVA** (corsie A e B), motore dell'ingresso dal vivo insieme a
+  `Breakout1m` (rottura della candela da 1 minuto): vedi `docs/02-logica-di-trading.md` §2.
+* **`EMACrossoverStrategy`**: **ATTIVA in `config.yaml` solo come fornitrice dei periodi EMA**
+  (8/21 per A, 5/13 per B) al filtro di direzione delle corsie MomentumBurst; la classe non
+  viene istanziata dal motore.
 * **`OrderBookImbalanceStrategy`**: **MANTENUTA** (disattivata in `config.yaml`). Non è stata cancellata perché richiede un feed di profondità d'ordine L2/L3 in tempo reale; i test condotti su sole candele 1m non sono quantitativamente attendibili.
 * **`MicroStructureBreakoutStrategy`**: **MANTENUTA** (disattivata in `config.yaml`). Non è stata cancellata perché richiede il nastro dei singoli tick L3; le barre 1m non consentono un test accurato della microstruttura.
 
